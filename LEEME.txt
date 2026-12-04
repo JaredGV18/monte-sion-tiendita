@@ -1,0 +1,51 @@
+MONTE DE SION · TIENDA
+Versión 9 — aplicación web instalable
+
+NOVEDADES DE ESTA VERSIÓN
+- En toda la interfaz, el nombre se actualizó de “tiendita” a “tienda”.
+- En Inventario puedes eliminar cualquier producto, incluso si ya aparece en ventas anteriores. Las compras históricas conservan el nombre, presentación, precio y cantidades guardados en el momento de la venta.
+- En Ventas aparece “Personas externas · Eventos u iglesia externa”. Al seleccionar esta opción, la lista de productos cambia automáticamente al Inventario externo. Cada venta externa se registra como Persona 1, Persona 2, Persona 3 y así sucesivamente.
+- Las ventas y pagos de personas externas se muestran en el Corte diario, en cuentas por cobrar, en los reportes PDF/CSV y en los movimientos recientes.
+- El contador de personas externas queda guardado y no reutiliza números anteriores aunque se elimine una venta.
+
+QUÉ INCLUYE
+1. Inventario: productos, categorías, precios, existencias y alertas.
+2. Productos de Agua y Refrescos: tamaño en ml o L; para Refrescos, empresa Coca-Cola, Pepsi o Avía.
+3. Inventario externo: productos, categorías, precios y existencias separados del inventario principal. Se utiliza exclusivamente para las compras de personas externas.
+4. Directorio: hermanos, hermanas y pastoras; edición y eliminación sin perder el historial de compras.
+5. Ventas: selección de personas del directorio o compradores externos, con varios productos y cantidades.
+6. Pagos: pago inicial, abonos y liquidación de adeudos.
+7. Corte diario: ventas, pagos recibidos, saldo pendiente, exportación PDF/CSV y eliminación de registros con confirmación.
+8. Respaldos: exportar e importar los dos inventarios, personas, ventas y pagos en JSON.
+
+IMPORTANTE SOBRE LOS DATOS
+- La información se guarda en el almacenamiento local del navegador de ese dispositivo.
+- No hay sincronización automática entre computadora y celular.
+- Descarga respaldos periódicos. Los respaldos contienen nombres, compras y pagos; consérvalos en privado.
+- La aplicación no tiene contraseña ni perfiles de usuario.
+
+ACTUALIZAR EN GITHUB PAGES
+1. Descarga este ZIP y extrae su contenido.
+2. En el mismo repositorio de GitHub, abre Add file → Upload files.
+3. Sube los archivos que están dentro de la carpeta extraída y confirma con Commit changes.
+4. Conserva la misma dirección de GitHub Pages.
+5. En el celular, cierra y vuelve a abrir la aplicación; actualiza la página para que se cargue la nueva versión.
+
+INSTALAR EN ANDROID
+Publica el contenido del ZIP en una dirección HTTPS, abre esa dirección con Chrome en Android y elige Instalar aplicación o Agregar a pantalla principal.
+
+NOTA
+Es una PWA, no un APK nativo. Puede abrirse como aplicación desde el icono y utilizarse sin conexión después de que los archivos se hayan cargado y guardado en caché.
+
+
+INVENTARIO EXTERNO (VERSIÓN 7)
+- Se agregó una sección de navegación llamada “Inventario externo”.
+- Es un inventario independiente: sus precios, existencias, categorías y productos no modifican el Inventario principal.
+- Al elegir “Personas externas · Eventos u iglesia externa” en Ventas, el selector muestra automáticamente solo los productos del Inventario externo.
+- Las ventas externas descuentan existencias únicamente del Inventario externo y quedan incluidas en el Corte diario, cuentas por cobrar y reportes PDF/CSV.
+- Cambiar de inventario mientras se prepara una compra muestra una confirmación y vacía el carrito para evitar mezclar productos de ambos inventarios.
+- Los respaldos incluyen ambos inventarios. Los datos guardados antes de esta actualización se mantienen; en instalaciones existentes, el Inventario externo comienza vacío.
+
+NOVEDAD VISUAL DE LA VERSIÓN 9
+- El encabezado muestra la animación cósmica a todo lo ancho, sin bloque ni tinte verde. La cita de Colosenses 3:23 aparece encima con un degradado azul marino discreto, sombra y alto contraste para facilitar la lectura. La animación local conserva los colores azules, morados, rosas y dorados.
+- La animación se guarda localmente dentro del paquete y funciona sin cargar recursos de terceros.
