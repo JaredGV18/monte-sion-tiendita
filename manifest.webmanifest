@@ -3,7 +3,7 @@
   "short_name": "Monte de Sion",
   "description": "Control de inventarios, ventas y adeudos de la tienda de Iglesia Monte de Sion.",
   "lang": "es-MX",
-  "start_url": "./index.html",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
