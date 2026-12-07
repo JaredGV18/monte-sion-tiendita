@@ -5,8 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#183f3c">
   <link rel="manifest" href="./manifest.webmanifest">
-  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
-  <link rel="apple-touch-icon" href="./icon-192.png">
   <meta name="description" content="Control personal de inventario, ventas y adeudos de la tienda de Iglesia Monte de Sion.">
   <title>Monte de Sion · Tienda</title>
   <style>
@@ -194,7 +192,76 @@
     .pay-input-row input{flex:1 1 auto;min-width:0}
     .pay-full-btn{flex:0 0 auto;white-space:nowrap;min-height:44px;padding-left:15px;padding-right:15px}
     @media(max-width:520px){.pay-input-row{flex-wrap:wrap}.pay-input-row input{flex-basis:100%}.pay-full-btn{width:100%;min-height:42px}}
-</style>
+
+    /* Módulo profesional de caja diaria */
+    .cash-panel{margin-top:15px}
+    .cash-panel .panel-head{align-items:flex-start}
+    .cash-status{display:inline-flex;align-items:center;gap:7px;border-radius:999px;padding:7px 11px;font-size:11px;font-weight:750;white-space:nowrap;background:#edf1ed;color:#66736c}
+    .cash-status.open{background:#e4f3e9;color:#267347}
+    .cash-status.closed{background:#e9edf8;color:#405b91}
+    .cash-status.warning{background:#fbf2df;color:#87652b}
+    .cash-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:13px 0}
+    .cash-metric{border:1px solid var(--line);background:#f8faf7;border-radius:15px;padding:13px;min-width:0}
+    .cash-metric span{display:block;color:var(--muted);font-size:11px;font-weight:650;margin-bottom:7px}
+    .cash-metric strong{font-family:Georgia,serif;font-size:22px;color:var(--forest);font-weight:500;overflow-wrap:anywhere}
+    .cash-metric.positive strong{color:#247449}.cash-metric.negative strong{color:#b84d45}
+    .cash-opening-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:end}
+    .cash-denom-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:10px 0 14px}
+    .cash-denom{border:1px solid var(--line);background:#fff;border-radius:13px;padding:10px;display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}
+    .cash-denom label{font-size:12px;font-weight:750;color:var(--forest);white-space:nowrap}
+    .cash-denom input{width:74px;min-width:0;padding:8px;border:1px solid var(--line);border-radius:9px;text-align:center}
+    .cash-count-footer{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:#f0f5f1;border-radius:14px;padding:13px;margin:12px 0}
+    .cash-count-footer strong{font-family:Georgia,serif;font-size:24px;color:var(--forest)}
+    .cash-actions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 15px}
+    .cash-actions .btn{min-height:40px}
+    .cash-two-col{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+    .cash-inline-note{font-size:12px;color:var(--muted);line-height:1.55;margin:7px 0 0}
+    .cash-result{border-radius:14px;padding:14px;background:#f5f7f4;border:1px solid var(--line);display:grid;grid-template-columns:1fr auto;gap:7px 15px;align-items:center}
+    .cash-result .label{font-size:12px;color:var(--muted)}.cash-result .value{font-weight:750;color:var(--forest);text-align:right}
+    .cash-result .big{font-family:Georgia,serif;font-size:25px;font-weight:500}
+    .cash-result .diff.good{color:#247449}.cash-result .diff.bad{color:#b84d45}
+    .cash-locked{padding:14px 16px;border-radius:14px;background:#f1f5f2;border:1px solid #dce8df;color:#475a51;font-size:13px;line-height:1.55}
+    .cash-locked strong{color:var(--forest)}
+    .cash-section-title{font-family:Georgia,serif;font-size:18px;color:var(--forest);margin:0}
+    .cash-small{font-size:11px;color:var(--muted)}
+    .cash-badge{padding:5px 8px;border-radius:999px;background:#edf2ed;color:#52675d;font-size:10px;font-weight:750}
+    .cash-log-detail{max-width:440px;white-space:normal;line-height:1.4}
+    .cash-modal-help{background:#f3f6f2;padding:11px 12px;border-radius:11px;color:#65756c;font-size:12px;line-height:1.5}
+    .cash-return-line{display:grid;grid-template-columns:minmax(0,1fr) 90px 110px;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+    .cash-return-line:last-child{border-bottom:0}
+    .cash-return-line input{width:100%;min-width:0}
+    .cash-return-line strong{font-size:12px;text-align:right}
+    .cash-check{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink)}
+    .cash-check input{width:17px;height:17px;accent-color:var(--forest)}
+    .cash-toolbar{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+    @media(max-width:820px){.cash-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.cash-denom-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+    @media(max-width:560px){.cash-opening-grid,.cash-two-col{grid-template-columns:1fr}.cash-denom-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.cash-return-line{grid-template-columns:1fr 76px}.cash-return-line strong{grid-column:1/-1;text-align:left}}
+
+
+    /* Calculadora auxiliar del módulo de ventas */
+    .sales-calculator{margin-top:15px;border:1px solid var(--line);border-radius:15px;background:#fbfcfa;overflow:hidden}
+    .sales-calculator summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;cursor:pointer;color:var(--forest);font-weight:750;font-size:12px}
+    .sales-calculator summary::-webkit-details-marker{display:none}
+    .sales-calculator summary:after{content:'＋';font-size:17px;color:var(--forest-2);margin-left:auto}
+    .sales-calculator[open] summary:after{content:'−'}
+    .calc-summary-title{display:flex;align-items:center;gap:7px}
+    .calc-summary-hint{font-size:10px;color:var(--muted);font-weight:550;margin-left:auto}
+    .calc-inner{padding:0 13px 13px}
+    .calc-display{background:#183f3c;color:#fff;border-radius:12px;padding:11px 13px;margin-bottom:9px;text-align:right;min-width:0}
+    .calc-expression{height:17px;font-size:10px;color:rgba(255,255,255,.68);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .calc-number{display:block;font-family:Georgia,serif;font-size:27px;line-height:1.2;letter-spacing:.2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .calc-keypad{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+    .calc-key{border:1px solid #e7ebe5;background:#fff;border-radius:10px;min-height:39px;color:var(--ink);font-weight:750;font-size:14px;box-shadow:0 1px 2px rgba(31,55,48,.035)}
+    .calc-key:hover{border-color:#b8cfc0;background:#f6faf6}
+    .calc-key.utility{background:#f0f3ee;color:#53645c}
+    .calc-key.operator{background:#edf4ef;color:var(--forest);border-color:#dce8df;font-size:17px}
+    .calc-key.equals{background:var(--forest);border-color:var(--forest);color:#fff;font-size:17px}
+    .calc-key.equals:hover{background:var(--forest-2)}
+    .calc-key.zero{grid-column:span 1}
+    .calc-footnote{font-size:10px;color:var(--muted);line-height:1.45;margin:9px 1px 0}
+    @media(max-width:520px){.calc-keypad{gap:6px}.calc-key{min-height:42px}.calc-summary-hint{display:none}}
+
+  </style>
 </head>
 <body>
 <div class="app-shell">
@@ -258,6 +325,38 @@
           <div class="field pay-field" style="margin-top:13px"><label for="salePaid">Cantidad que paga ahora</label><div class="pay-input-row"><input id="salePaid" type="number" min="0" step="0.01" value="0" inputmode="decimal" placeholder="0.00"><button class="btn gold pay-full-btn" id="payFullBtn" type="button" title="Rellenar el total de la compra como pago completo">✓ Pago completo</button></div><span class="hint">Escribe 0 si queda pendiente o selecciona “Pago completo”. Puedes registrar abonos después.</span></div>
           <div class="pay-status" id="saleBalancePreview">Falta por pagar: $0.00</div>
           <button class="btn" id="saveSaleBtn" style="width:100%;margin-top:12px" disabled>Guardar venta</button>
+          <details class="sales-calculator" id="salesCalculator">
+            <summary><span class="calc-summary-title">🧮 Calculadora rápida</span><span class="calc-summary-hint">Abrir calculadora</span></summary>
+            <div class="calc-inner">
+              <div class="calc-display" aria-live="polite" aria-atomic="true">
+                <div class="calc-expression" id="calculatorExpression">Operaciones auxiliares</div>
+                <output class="calc-number" id="calculatorDisplay">0</output>
+              </div>
+              <div class="calc-keypad" aria-label="Teclado de calculadora">
+                <button type="button" class="calc-key utility" data-calc-key="clear">AC</button>
+                <button type="button" class="calc-key utility" data-calc-key="sign">±</button>
+                <button type="button" class="calc-key utility" data-calc-key="percent">%</button>
+                <button type="button" class="calc-key operator" data-calc-key="÷">÷</button>
+                <button type="button" class="calc-key" data-calc-key="7">7</button>
+                <button type="button" class="calc-key" data-calc-key="8">8</button>
+                <button type="button" class="calc-key" data-calc-key="9">9</button>
+                <button type="button" class="calc-key operator" data-calc-key="×">×</button>
+                <button type="button" class="calc-key" data-calc-key="4">4</button>
+                <button type="button" class="calc-key" data-calc-key="5">5</button>
+                <button type="button" class="calc-key" data-calc-key="6">6</button>
+                <button type="button" class="calc-key operator" data-calc-key="−">−</button>
+                <button type="button" class="calc-key" data-calc-key="1">1</button>
+                <button type="button" class="calc-key" data-calc-key="2">2</button>
+                <button type="button" class="calc-key" data-calc-key="3">3</button>
+                <button type="button" class="calc-key operator" data-calc-key="+">+</button>
+                <button type="button" class="calc-key utility" data-calc-key="backspace" aria-label="Borrar último dígito">⌫</button>
+                <button type="button" class="calc-key zero" data-calc-key="0">0</button>
+                <button type="button" class="calc-key" data-calc-key="decimal">.</button>
+                <button type="button" class="calc-key equals" data-calc-key="equals">=</button>
+              </div>
+              <p class="calc-footnote">Calculadora auxiliar: las operaciones no cambian los productos, el total ni el pago de la venta.</p>
+            </div>
+          </details>
         </section>
       </div>
       <section class="panel" style="margin-top:16px">
@@ -288,7 +387,7 @@
     </section>
 
     <section class="view" id="view-corte">
-      <div class="section-head"><div><div class="eyebrow">Resumen de caja</div><h2>Corte diario</h2><p class="section-desc">Consulta las ventas y los pagos recibidos por fecha.</p></div><div class="report-actions"><button class="btn" id="exportPdfBtn" type="button">▤ Descargar PDF</button></div></div>
+      <div class="section-head"><div><div class="eyebrow">Resumen de caja</div><h2>Corte diario</h2><p class="section-desc">Control de efectivo, ventas, gastos, devoluciones y cierre diario.</p></div><div class="report-actions"><button class="btn" id="exportPdfBtn" type="button">▤ Descargar PDF</button></div></div>
       <section class="panel">
         <div class="toolbar" style="justify-content:space-between;margin-bottom:5px"><div class="field report-date"><label for="reportDate">Día del corte</label><input type="date" id="reportDate"></div><span class="tag brother" id="reportSalesCount">0 ventas</span></div>
         <div class="report-summary">
@@ -298,9 +397,19 @@
         </div>
         <div class="subtle" id="reportUnits">0 artículos vendidos en esta fecha.</div>
       </section>
+      <section class="panel cash-panel" id="cashControlPanel">
+        <div class="panel-head"><div><h3 class="panel-title">Apertura y cierre de caja</h3><p class="cash-inline-note">Registra el fondo inicial, cuenta el efectivo al finalizar y compara el resultado automáticamente.</p></div><span id="cashSessionBadge" class="cash-status warning">Sin apertura</span></div>
+        <div id="cashControlContent"></div>
+      </section>
       <section class="panel" style="margin-top:15px"><div class="panel-head"><h3 class="panel-title">Ventas del día</h3></div><div id="dailySalesList"></div></section>
       <section class="panel" style="margin-top:15px"><div class="panel-head"><h3 class="panel-title">Pagos recibidos en el día</h3></div><div id="dailyPaymentsList"></div></section>
-      <div class="notice">“Vendido en el día” suma las compras registradas en esa fecha. “Cobrado en el día” suma los pagos y abonos que realmente se recibieron ese día. El saldo pendiente incluye todas las ventas que aún no se liquidan. Puedes eliminar ventas o pagos individuales; el sistema recalculará los saldos automáticamente.</div>
+      <section class="panel cash-panel"><div class="panel-head"><div><h3 class="panel-title">Gastos y salidas de efectivo</h3><p class="cash-inline-note">Registra compras, gastos autorizados o retiros de efectivo de la caja.</p></div><button class="btn secondary" data-cash-action="expense">＋ Registrar salida</button></div><div id="cashMovementsList"></div></section>
+      <section class="panel cash-panel"><div class="panel-head"><div><h3 class="panel-title">Devoluciones</h3><p class="cash-inline-note">Registra productos devueltos, reingrésalos al inventario y calcula el efectivo reembolsado o el adeudo ajustado.</p></div><button class="btn secondary" data-cash-action="return">＋ Registrar devolución</button></div><div id="cashReturnsList"></div></section>
+      <section class="panel cash-panel"><div class="panel-head"><div><h3 class="panel-title">Mercancía recibida</h3><p class="cash-inline-note">Registra reposiciones de inventario. Si se pagaron con efectivo de caja, se registrará también la salida.</p></div><button class="btn secondary" data-cash-action="stock">＋ Registrar mercancía</button></div><div id="stockReceiptsList"></div></section>
+      <section class="panel cash-panel"><div class="panel-head"><div><h3 class="panel-title">Cuentas pendientes por cobrar</h3><p class="cash-inline-note">Saldo de todas las ventas que todavía no han sido liquidadas, incluyendo días anteriores.</p></div><span class="tag debt" id="cashDebtsBadge">0 pendientes</span></div><div id="cashDebtsList"></div></section>
+      <section class="panel cash-panel"><div class="panel-head"><div><h3 class="panel-title">Historial de cortes</h3><p class="cash-inline-note">Consulta periodos de caja. Puedes mantener un mismo periodo abierto durante varios días o meses y cerrarlo manualmente cuando decidas.</p></div></div><div id="cashHistoryList"></div></section>
+      <section class="panel cash-panel"><div class="panel-head"><div><h3 class="panel-title">Historial de correcciones</h3><p class="cash-inline-note">Registro de anulaciones, ajustes, reaperturas y movimientos de caja. Puedes quitar entradas individuales; esto no revierte la operación ni modifica ventas, pagos o efectivo.</p></div></div><div id="cashAuditList"></div></section>
+      <div class="notice">“Vendido” corresponde al valor de las compras registradas; “Cobrado” suma los pagos y abonos efectivamente recibidos. La caja permanece abierta durante el periodo que decidas; el efectivo esperado se calcula acumulando fondo inicial + cobros − gastos − retiros − reembolsos desde la apertura. El conteo físico debe coincidir con ese resultado.</div>
     </section>
   </main>
   <div class="footer-note">Monte de Sion · Control interno de la tienda</div>
@@ -340,20 +449,146 @@
   const productExtra = (item) => [volumeLabel(item?.volumeValue,item?.volumeUnit),item?.brand||''].filter(Boolean).join(' · ');
   const saleItemLabel = (item) => `${item?.name||'Producto'}${productExtra(item)?` (${productExtra(item)})`:''}`;
   let state = loadState();
+  state.cashSessions=Array.isArray(state.cashSessions)?state.cashSessions:[];state.cashMovements=Array.isArray(state.cashMovements)?state.cashMovements:[];state.cashReturns=Array.isArray(state.cashReturns)?state.cashReturns:[];state.stockReceipts=Array.isArray(state.stockReceipts)?state.stockReceipts:[];state.auditLog=Array.isArray(state.auditLog)?state.auditLog:[];
+  applyOneTime132Opening();
   let cart = [];
   let stockFilter = 'all';
   let externalStockFilter = 'all';
   let cartInventoryType = 'main';
   let peopleFilter = 'all';
   let toastTimer;
+  const calculatorState = {display:'0', stored:null, operator:null, waiting:false, expression:'Operaciones auxiliares'};
+
+  function calculatorFormat(value){
+    if(!Number.isFinite(value))return 'Error';
+    const rounded=Math.round((value+Number.EPSILON)*1e8)/1e8;
+    return String(rounded);
+  }
+  function calculatorRender(){
+    const display=$('calculatorDisplay'),expression=$('calculatorExpression');
+    if(display)display.textContent=calculatorState.display.length>16?Number(calculatorState.display).toPrecision(10):calculatorState.display;
+    if(expression)expression.textContent=calculatorState.expression;
+  }
+  function calculatorOperate(a,b,op){
+    if(op==='+')return a+b;
+    if(op==='−')return a-b;
+    if(op==='×')return a*b;
+    if(op==='÷'){if(Math.abs(b)<1e-12){toast('No se puede dividir entre cero.');return null}return a/b}
+    return b;
+  }
+  function calculatorPress(key){
+    const c=calculatorState;
+    if(/^\d$/.test(key)){
+      if(c.waiting||c.display==='Error'){c.display=key;c.waiting=false}
+      else c.display=c.display==='0'?key:(c.display.length<16?c.display+key:c.display);
+      calculatorRender();return;
+    }
+    if(key==='decimal'){
+      if(c.waiting||c.display==='Error'){c.display='0.';c.waiting=false}
+      else if(!c.display.includes('.'))c.display+='.';
+      calculatorRender();return;
+    }
+    if(key==='clear'){
+      c.display='0';c.stored=null;c.operator=null;c.waiting=false;c.expression='Operaciones auxiliares';calculatorRender();return;
+    }
+    if(key==='backspace'){
+      if(c.waiting||c.display==='Error'){c.display='0';c.waiting=false}
+      else c.display=c.display.length>1?c.display.slice(0,-1):'0';
+      if(c.display==='-')c.display='0';
+      calculatorRender();return;
+    }
+    if(key==='sign'){
+      if(c.display!=='0'&&c.display!=='Error')c.display=c.display.startsWith('-')?c.display.slice(1):'-'+c.display;
+      calculatorRender();return;
+    }
+    if(key==='percent'){
+      if(c.display!=='Error')c.display=calculatorFormat(Number(c.display)/100);
+      calculatorRender();return;
+    }
+    if(['+','−','×','÷'].includes(key)){
+      const current=Number(c.display);
+      if(c.operator&&c.stored!==null&&!c.waiting){
+        const result=calculatorOperate(c.stored,current,c.operator);if(result===null)return;
+        c.display=calculatorFormat(result);c.stored=result;
+      }else c.stored=current;
+      c.operator=key;c.waiting=true;c.expression=`${c.display} ${key}`;calculatorRender();return;
+    }
+    if(key==='equals'&&c.operator&&c.stored!==null){
+      const left=c.stored,right=Number(c.display),op=c.operator;
+      const result=calculatorOperate(left,right,op);if(result===null)return;
+      c.expression=`${calculatorFormat(left)} ${op} ${calculatorFormat(right)} =`;
+      c.display=calculatorFormat(result);c.stored=null;c.operator=null;c.waiting=true;calculatorRender();
+    }
+  }
+
+  function applyOneTime132Opening(){
+    const migrationKey='monteSion.cashOpening132.migration.v1';
+    try{
+      if(localStorage.getItem(migrationKey)==='done') return;
+      const today=localDateKey();
+      state.cashSessions=Array.isArray(state.cashSessions)?state.cashSessions:[];
+      state.auditLog=Array.isArray(state.auditLog)?state.auditLog:[];
+      let session=state.cashSessions.filter(x=>!x.closedAt).sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')))[0];
+      let created=false, reopened=false;
+      if(!session){
+        // If a period for today was already closed, preserve its closure in the history and reopen it.
+        session=state.cashSessions.find(x=>x.date===today&&x.closedAt);
+        if(session){
+          session.closureHistory=Array.isArray(session.closureHistory)?session.closureHistory:[];
+          session.closureHistory.push({
+            closedAt:session.closedAt,closedDate:session.closedDate||today,
+            countedCash:session.countedCash,expectedCash:session.expectedCash,
+            difference:session.difference,closingNote:session.closingNote,
+            closedBy:session.closedBy,
+            denominationCounts:JSON.parse(JSON.stringify(session.denominationCounts||{})),
+            dailyCounts:JSON.parse(JSON.stringify(session.dailyCounts||{})),
+            countedDate:session.countedDate,
+            migratedAt:new Date().toISOString(),
+            migrationNote:'Cierre anterior conservado al habilitar el periodo abierto con fondo inicial de $132.'
+          });
+          session.closedAt=null;session.closedDate=null;session.countedCash=null;
+          session.countedDate=null;session.expectedCash=null;session.difference=null;
+          session.closingNote='';session.denominationCounts={};session.dailyCounts={};
+          session.periodMode=true;session.lastReopenedAt=new Date().toISOString();
+          session.lastReopenReason='Reapertura inicial por actualización de Monte de Sion.';
+          reopened=true;
+        }else{
+          session={
+            id:uid(),date:today,periodMode:true,closedDate:null,
+            openingAmount:132,openedAt:new Date().toISOString(),
+            cashierName:'Encargado/a de tienda',
+            openingNote:'Fondo inicial de $132 establecido en la actualización. Los registros anteriores se conservaron.',
+            closedAt:null,denominationCounts:{},dailyCounts:{},closureHistory:[]
+          };
+          state.cashSessions.push(session);created=true;
+        }
+      }
+      const previous=Number(session.openingAmount)||0;
+      session.openingAmount=132;
+      session.periodMode=true;
+      if(!session.date)session.date=today;
+      if(!session.openedAt)session.openedAt=new Date().toISOString();
+      if(!session.cashierName)session.cashierName='Encargado/a de tienda';
+      if(created){
+        addAudit('Apertura de caja por actualización','Fondo inicial $132.00. Se conservaron las ventas, pagos, inventarios y demás registros existentes.',today);
+      }else if(reopened){
+        addAudit('Reapertura de caja por actualización','Se reabrió el periodo con fondo inicial $132.00. El cierre anterior quedó guardado en el historial; se conservaron los movimientos.',today);
+      }else if(Math.abs(previous-132)>0.005){
+        addAudit('Ajuste de fondo inicial por actualización',`Fondo inicial actualizado de ${money(previous)} a ${money(132)} según lo solicitado. Las ventas y pagos existentes se conservaron.`,today);
+      }
+      if(persist())localStorage.setItem(migrationKey,'done');
+    }catch(error){
+      console.warn('No se pudo completar la configuración inicial de caja de $132:',error);
+    }
+  }
 
   function loadState(){
     try{
       const raw=localStorage.getItem(STORE_KEY);
-      if(!raw)return {products:[],externalProducts:[],people:[],sales:[],externalSequence:0};
+      if(!raw)return {products:[],externalProducts:[],people:[],sales:[],externalSequence:0,cashSessions:[],cashMovements:[],cashReturns:[],stockReceipts:[],auditLog:[]};
       const parsed=JSON.parse(raw);
-      return {products:Array.isArray(parsed.products)?parsed.products:[],externalProducts:Array.isArray(parsed.externalProducts)?parsed.externalProducts:[],people:Array.isArray(parsed.people)?parsed.people:[],sales:Array.isArray(parsed.sales)?parsed.sales:[],externalSequence:Number(parsed.externalSequence)||0};
-    }catch(e){return {products:[],externalProducts:[],people:[],sales:[],externalSequence:0}}
+      return {products:Array.isArray(parsed.products)?parsed.products:[],externalProducts:Array.isArray(parsed.externalProducts)?parsed.externalProducts:[],people:Array.isArray(parsed.people)?parsed.people:[],sales:Array.isArray(parsed.sales)?parsed.sales:[],externalSequence:Number(parsed.externalSequence)||0,cashSessions:Array.isArray(parsed.cashSessions)?parsed.cashSessions:[],cashMovements:Array.isArray(parsed.cashMovements)?parsed.cashMovements:[],cashReturns:Array.isArray(parsed.cashReturns)?parsed.cashReturns:[],stockReceipts:Array.isArray(parsed.stockReceipts)?parsed.stockReceipts:[],auditLog:Array.isArray(parsed.auditLog)?parsed.auditLog:[]};
+    }catch(e){return {products:[],externalProducts:[],people:[],sales:[],externalSequence:0,cashSessions:[],cashMovements:[],cashReturns:[],stockReceipts:[],auditLog:[]}}
   }
   function persist(){
     try{localStorage.setItem(STORE_KEY,JSON.stringify(state));return true}
@@ -387,12 +622,216 @@
     state.externalSequence=nums.length?Math.max(...nums):0;
   }
   function totalPaid(s){return (s.payments||[]).reduce((a,p)=>a+(Number(p.amount)||0),0)}
-  function balance(s){return Math.max(0,Number(s.total)-totalPaid(s))}
+  function returnedSaleValue(s){return (state.cashReturns||[]).filter(r=>r.saleId===s.id&&!r.voided).reduce((a,r)=>a+(Number(r.amount)||0),0)}
+  function balance(s){return Math.max(0,Number(s.total)-returnedSaleValue(s)-totalPaid(s))}
   function isPaid(s){return balance(s)<0.005}
   function saleDate(s){return localDateKey(new Date(s.createdAt))}
   function activeSales(){return state.sales.filter(s=>!s.voided)}
   function sum(arr,fn){return arr.reduce((a,x)=>a+fn(x),0)}
   function paymentsOn(date){return activeSales().flatMap(s=>(s.payments||[]).map(p=>({...p,saleId:s.id,personId:s.personId}))).filter(p=>localDateKey(new Date(p.date))===date)}
+
+  const CASH_DENOMINATIONS=[1000,500,200,100,50,20,10,5,2,1,0.5];
+  function cashSessionFor(date){
+    const sessions=state.cashSessions||[];
+    const exact=sessions.find(s=>s.date===date);if(exact)return exact;
+    // Una caja abierta representa un periodo continuo: puede abarcar varios días o meses.
+    const period=sessions.filter(s=>s.date<=date&&(!s.closedAt||!!s.periodMode&&!!s.closedDate&&date<=s.closedDate))
+      .sort((a,b)=>b.date.localeCompare(a.date))[0];
+    if(period&&(!period.closedAt||!!period.periodMode&&!!period.closedDate&&date<=period.closedDate))return period;
+    return null;
+  }
+  function isCashDayClosed(date){return !!cashSessionFor(date)?.closedAt}
+  function canOperateCash(date=localDateKey(),notify=true){const session=cashSessionFor(date);if(!session){if(notify)toast('Primero debes abrir la caja en Corte diario y registrar el fondo inicial.');return false}if(session.closedAt){if(notify)toast('Este periodo de caja está cerrado. Reábrelo con un motivo para registrar correcciones.');return false}return true}
+  function addAudit(action,detail,date=localDateKey()){
+    state.auditLog=Array.isArray(state.auditLog)?state.auditLog:[];
+    state.auditLog.push({id:uid(),date,createdAt:new Date().toISOString(),action,detail:String(detail||''),cashier:cashSessionFor(date)?.cashierName||'Encargado/a de tienda'});
+    if(state.auditLog.length>500)state.auditLog=state.auditLog.slice(-500);
+  }
+  function cashMovementsOn(date){return (state.cashMovements||[]).filter(m=>m.date===date&&!m.voided)}
+  function cashReturnsOn(date){return (state.cashReturns||[]).filter(r=>r.date===date&&!r.voided)}
+  function stockReceiptsOn(date){return (state.stockReceipts||[]).filter(r=>r.date===date&&!r.voided)}
+  function denominationTotal(counts={}){return CASH_DENOMINATIONS.reduce((a,d)=>a+(Number(d)*Math.max(0,Number(counts[String(d)])||0)),0)}
+  function cashMetrics(date){
+    const session=cashSessionFor(date);const collected=sum(paymentsOn(date),p=>Number(p.amount)||0);const moves=cashMovementsOn(date);
+    const expenses=sum(moves.filter(m=>m.type==='expense'),m=>Number(m.amount)||0);
+    const withdrawals=sum(moves.filter(m=>m.type==='withdrawal'),m=>Number(m.amount)||0);
+    const refunds=sum(moves.filter(m=>m.type==='refund'),m=>Number(m.amount)||0);
+    const opening=Number(session?.openingAmount)||0;
+    const periodStart=session?.date||date;
+    const inPeriod=d=>d>=periodStart&&d<=date;
+    const periodCollected=sum(activeSales().flatMap(s=>(s.payments||[]).map(p=>({...p,_date:localDateKey(new Date(p.date))}))).filter(p=>inPeriod(p._date)),p=>Number(p.amount)||0);
+    const periodMoves=(state.cashMovements||[]).filter(m=>!m.voided&&inPeriod(m.date));
+    const periodExpenses=sum(periodMoves.filter(m=>m.type==='expense'),m=>Number(m.amount)||0);
+    const periodWithdrawals=sum(periodMoves.filter(m=>m.type==='withdrawal'),m=>Number(m.amount)||0);
+    const periodRefunds=sum(periodMoves.filter(m=>m.type==='refund'),m=>Number(m.amount)||0);
+    const expected=opening+periodCollected-periodExpenses-periodWithdrawals-periodRefunds;
+    const returnsValue=sum(cashReturnsOn(date),r=>Number(r.amount)||0);
+    const gross=sum(activeSales().filter(s=>saleDate(s)===date),s=>Number(s.total)||0);
+    const debt=sum(activeSales(),balance);
+    const snapshot=session?.dailyCounts?.[date]||((session?.countedDate===date||!session?.dailyCounts&&session?.date===date)&&session?.denominationCounts?{counts:session.denominationCounts,countedCash:session.countedCash}:null);
+    const counted=snapshot?Number(snapshot.countedCash??denominationTotal(snapshot.counts||{})):0;
+    return {session,collected,expenses,withdrawals,refunds,opening,expected,returnsValue,gross,netSales:Math.max(0,gross-returnsValue),debt,counted,difference:counted-expected,movements:moves,periodCollected,periodExpenses,periodWithdrawals,periodRefunds,periodStart};
+  }
+  function countInputsFromPanel(){const counts={};document.querySelectorAll('[data-cash-denom]').forEach(input=>{counts[input.dataset.cashDenom]=Math.max(0,Math.floor(Number(input.value)||0))});return counts}
+  function updateCashCountPreview(){
+    const date=$('reportDate')?.value||localDateKey();const session=cashSessionFor(date);if(!session||session.closedAt)return;
+    const counts=countInputsFromPanel();const counted=denominationTotal(counts);const expected=cashMetrics(date).expected;const diff=counted-expected;
+    const countEl=$('cashCountedPreview'),expectedEl=$('cashExpectedPreview'),diffEl=$('cashDifferencePreview');
+    if(countEl)countEl.textContent=money(counted);const bottom=$('cashCountedPreviewBottom');if(bottom)bottom.textContent=money(counted);if(expectedEl)expectedEl.textContent=money(expected);
+    if(diffEl){diffEl.textContent=(diff>0.005?'+':'')+money(diff);diffEl.className='value big diff '+(Math.abs(diff)<0.005?'good':'bad')}
+  }
+  function openCashSession(){
+    const date=$('reportDate').value||localDateKey();if(date!==localDateKey()){toast('La apertura de un nuevo periodo solo se registra para el día de hoy.');return}
+    const active=(state.cashSessions||[]).filter(x=>!x.closedAt).sort((a,b)=>b.date.localeCompare(a.date))[0];
+    if(active){active.periodMode=true;persist();renderReport();toast(`La caja ya está abierta desde ${dateLabel(active.date)}. Continúa usando el mismo fondo hasta que decidas cerrarla.`);return}
+    if(cashSessionFor(date)){toast('Ya existe un corte para esta fecha. Revisa el historial o reabre el periodo con un motivo.');return}
+    const amount=Number($('cashOpeningAmount').value);const cashier=$('cashOpeningCashier').value.trim()||'Encargado/a de tienda';const note=$('cashOpeningNote').value.trim();
+    if(!Number.isFinite(amount)||amount<0){toast('Escribe un fondo inicial válido.');return}
+    const backup=JSON.stringify(state);state.cashSessions.push({id:uid(),date,periodMode:true,closedDate:null,openingAmount:Math.round(amount*100)/100,openedAt:new Date().toISOString(),cashierName:cashier,openingNote:note,closedAt:null,denominationCounts:{},dailyCounts:{},closureHistory:[]});
+    addAudit('Apertura de caja',`Fondo inicial ${money(amount)}. Periodo abierto hasta cierre manual. ${note}`.trim(),date);
+    if(!persist()){state=JSON.parse(backup);return}renderReport();toast('Caja abierta. Permanecerá abierta aunque cambie el día; solo se cerrará cuando tú lo decidas.');
+  }
+  function saveCashCount(){const date=$('reportDate').value||localDateKey();if(!canOperateCash(date))return;const session=cashSessionFor(date);const counts=countInputsFromPanel();const counted=denominationTotal(counts);const backup=JSON.stringify(state);session.periodMode=true;session.dailyCounts=session.dailyCounts||{};session.dailyCounts[date]={counts,countedCash:counted,countedAt:new Date().toISOString()};session.denominationCounts=counts;session.countedCash=counted;session.countedDate=date;session.countedAt=new Date().toISOString();addAudit('Conteo provisional guardado',`Efectivo contado: ${money(counted)}. Periodo iniciado ${dateLabel(session.date)}.`,date);if(persist()){renderReport();toast('Conteo provisional guardado. La caja continúa abierta.')}else state=JSON.parse(backup)}
+  function closeCashSession(){
+    const date=$('reportDate').value||localDateKey();if(date!==localDateKey()){toast('Para cerrar el periodo, selecciona la fecha de hoy. Los cortes diarios anteriores pueden consultarse sin cerrar la caja.');return}if(!canOperateCash(date))return;const session=cashSessionFor(date);const counts=countInputsFromPanel();const counted=denominationTotal(counts);const metrics=cashMetrics(date);const diff=counted-metrics.expected;const note=$('cashClosingNote').value.trim();
+    if(Math.abs(diff)>0.005&&!note){toast('Escribe una observación para explicar la diferencia de caja.');$('cashClosingNote').focus();return}
+    const message=`Vas a cerrar el periodo de caja iniciado el ${dateLabel(session.date)} y terminado el ${dateLabel(date)}.\n\nEfectivo esperado acumulado: ${money(metrics.expected)}\nEfectivo contado: ${money(counted)}\nDiferencia: ${money(diff)}\n\nSe bloquearán los movimientos del periodo completo. ¿Confirmas el cierre?`;
+    if(!confirm(message))return;
+    const backup=JSON.stringify(state);session.periodMode=true;session.closedDate=date;session.dailyCounts=session.dailyCounts||{};session.dailyCounts[date]={counts,countedCash:counted,countedAt:new Date().toISOString()};session.denominationCounts=counts;session.countedCash=counted;session.countedDate=date;session.expectedCash=metrics.expected;session.difference=diff;session.closingNote=note;session.closedAt=new Date().toISOString();session.closedBy=session.cashierName||'Encargado/a';
+    addAudit('Cierre de caja',`Periodo ${dateLabel(session.date)} al ${dateLabel(date)} · esperado ${money(metrics.expected)} · contado ${money(counted)} · diferencia ${money(diff)}. ${note}`.trim(),date);
+    if(!persist()){state=JSON.parse(backup);return}renderReport();renderDashboard();toast('Periodo de caja cerrado y guardado correctamente.');
+  }
+  function reopenCashSession(){
+    const date=$('reportDate').value||localDateKey();const session=cashSessionFor(date);if(!session?.closedAt){toast('No hay un periodo cerrado para reabrir.');return}
+    const reason=prompt('Escribe el motivo por el que necesitas reabrir este periodo de caja:');if(!reason||!reason.trim()){toast('Se necesita un motivo para reabrir la caja.');return}
+    if(!confirm('El periodo completo volverá a permitir movimientos. El cierre anterior quedará guardado en el historial. ¿Continuar?'))return;
+    const backup=JSON.stringify(state);session.closureHistory=Array.isArray(session.closureHistory)?session.closureHistory:[];session.closureHistory.push({closedAt:session.closedAt,closedDate:session.closedDate||date,countedCash:session.countedCash,expectedCash:session.expectedCash,difference:session.difference,closingNote:session.closingNote,closedBy:session.closedBy});session.lastReopenedAt=new Date().toISOString();session.lastReopenReason=reason.trim();session.closedAt=null;session.closedDate=null;session.countedCash=null;session.countedDate=null;session.expectedCash=null;session.difference=null;session.closingNote='';session.denominationCounts={};session.dailyCounts={};session.periodMode=true;
+    addAudit('Reapertura de caja',`Periodo iniciado ${dateLabel(session.date)}. ${reason.trim()}`,date);if(!persist()){state=JSON.parse(backup);return}renderReport();toast('Periodo de caja reabierto. Puedes continuar operando hasta que decidas cerrarlo.');
+  }
+  function resetCashHistorySession(id){
+    const session=(state.cashSessions||[]).find(x=>x.id===id);if(!session){toast('No se encontró el corte seleccionado.');return}
+    const otherOpen=(state.cashSessions||[]).find(x=>x.id!==id&&!x.closedAt);if(session.closedAt&&otherOpen){toast(`No puedes reiniciar este periodo mientras haya otra caja abierta desde ${dateLabel(otherOpen.date)}.`);return}
+    const reason=prompt('Escribe el motivo para reiniciar el esperado, el contado y el estado de este periodo:');if(!reason||!reason.trim()){toast('Se necesita un motivo para reiniciar el corte.');return}
+    if(!confirm(`¿Reiniciar el resultado del periodo iniciado el ${dateLabel(session.date)}?\n\nSe limpiarán el esperado guardado, el contado, la diferencia y el estado de cierre. Los movimientos reales (ventas, pagos, gastos, retiros, devoluciones y fondo inicial) NO se eliminarán; el esperado se volverá a calcular con esos movimientos.\n\nEl cierre actual se conservará en el historial interno. ¿Continuar?`))return;
+    const backup=JSON.stringify(state);session.closureHistory=Array.isArray(session.closureHistory)?session.closureHistory:[];
+    if(session.closedAt)session.closureHistory.push({closedAt:session.closedAt,closedDate:session.closedDate||session.date,countedCash:session.countedCash,expectedCash:session.expectedCash,difference:session.difference,closingNote:session.closingNote,closedBy:session.closedBy,resetAt:new Date().toISOString(),resetReason:reason.trim()});
+    session.closedAt=null;session.closedDate=null;session.closedBy=null;session.countedCash=null;session.countedDate=null;session.expectedCash=null;session.difference=null;session.closingNote='';session.denominationCounts={};session.dailyCounts={};session.periodMode=true;session.lastReopenedAt=new Date().toISOString();session.lastReopenReason=reason.trim();
+    addAudit('Reinicio de corte',`Se reiniciaron esperado guardado, contado y estado. Se conservaron todos los movimientos. Motivo: ${reason.trim()}`,localDateKey());
+    if(!persist()){state=JSON.parse(backup);return}renderReport();renderDashboard();toast('Corte reiniciado. La caja quedó abierta; el efectivo esperado se recalcula desde los movimientos conservados.');
+  }
+  function renderCashControl(date){
+    const content=$('cashControlContent'),badge=$('cashSessionBadge');if(!content||!badge)return;
+    const session=cashSessionFor(date);const today=date===localDateKey();const m=cashMetrics(date);
+    if(!session){badge.className='cash-status warning';badge.textContent='Sin apertura';
+      if(!today){content.innerHTML='<div class="cash-locked">No existe un periodo de caja que incluya esta fecha. Los datos históricos se muestran en las tablas; puedes abrir un periodo nuevo únicamente para el día actual.</div>';return}
+      content.innerHTML=`<div class="cash-modal-help">Registra el fondo inicial una sola vez. La caja permanecerá abierta al cambiar de día o de mes; los cortes diarios seguirán disponibles y el cierre definitivo solo se realizará cuando tú lo decidas.</div><div class="cash-opening-grid" style="margin-top:13px"><div class="field"><label for="cashOpeningAmount">Fondo inicial de caja ($)</label><input id="cashOpeningAmount" type="number" min="0" step="0.01" value="0" inputmode="decimal" placeholder="0.00"></div><div class="field"><label for="cashOpeningCashier">Encargado/a de caja</label><input id="cashOpeningCashier" maxlength="60" value="Encargado/a de tienda" placeholder="Nombre de quien atiende"></div><div class="field" style="grid-column:1/-1"><label for="cashOpeningNote">Observaciones de apertura (opcional)</label><input id="cashOpeningNote" maxlength="180" placeholder="Ej. Fondo recibido para dar cambio"></div></div><div style="margin-top:12px"><button class="btn" data-cash-action="open">Abrir caja del periodo</button></div>`;return;
+    }
+    const snap=session.dailyCounts?.[date]||((session.countedDate===date||!session.dailyCounts&&session.date===date)&&session.denominationCounts?{counts:session.denominationCounts,countedCash:session.countedCash}:null);
+    const countsMap=snap?.counts||{};const countValue=snap?Number(snap.countedCash??denominationTotal(countsMap)):null;
+    if(session.closedAt){badge.className='cash-status closed';badge.textContent='Periodo cerrado';
+      const expectedValue=date===(session.closedDate||session.date)?Number(session.expectedCash)||0:m.expected;const countedValue=countValue===null?(date===(session.closedDate||session.date)?session.countedCash:null):countValue;const diff=countedValue===null?null:Number(countedValue)-expectedValue;
+      const counts=CASH_DENOMINATIONS.map(d=>`<div class="cash-denom"><label>${money(d)}</label><strong>${Number(countsMap[String(d)]||0)} piezas</strong></div>`).join('');
+      content.innerHTML=`<div class="cash-grid"><div class="cash-metric"><span>Fondo inicial del periodo</span><strong>${money(session.openingAmount)}</strong></div><div class="cash-metric"><span>Efectivo esperado</span><strong>${money(expectedValue)}</strong></div><div class="cash-metric"><span>Efectivo contado</span><strong>${countedValue===null?'—':money(countedValue)}</strong></div><div class="cash-metric ${diff!==null&&Math.abs(diff)<0.005?'positive':'negative'}"><span>Diferencia</span><strong>${diff===null?'—':money(diff)}</strong></div></div><div class="cash-locked"><strong>Periodo cerrado del ${dateLabel(session.date)} al ${dateLabel(session.closedDate||session.date)}.</strong> Cierre registrado ${timeLabel(session.closedAt)}. Encargado/a: ${esc(session.closedBy||session.cashierName||'No indicado')}. ${session.closingNote?`Observación: ${esc(session.closingNote)}`:''} No se permiten nuevos movimientos hasta reabrir el periodo con un motivo.</div><h4 class="cash-section-title" style="margin-top:16px">Conteo registrado por denominación</h4><div class="cash-denom-grid">${counts}</div><button class="btn secondary" data-cash-action="reopen">Reabrir periodo con motivo</button>`;return;
+    }
+    badge.className='cash-status open';badge.textContent='Caja abierta · periodo';
+    const denoms=CASH_DENOMINATIONS.map(d=>`<div class="cash-denom"><label>${money(d)}</label><input data-cash-denom="${d}" type="number" min="0" step="1" value="${Number(countsMap[String(d)]||0)}" ${today?'':'disabled'} aria-label="Cantidad de piezas de ${money(d)}"></div>`).join('');
+    const canCount=today;
+    content.innerHTML=`<div class="cash-grid"><div class="cash-metric"><span>Fondo inicial del periodo</span><strong>${money(m.opening)}</strong></div><div class="cash-metric"><span>Cobros desde apertura</span><strong>${money(m.periodCollected)}</strong></div><div class="cash-metric"><span>Gastos y retiros desde apertura</span><strong>${money(m.periodExpenses+m.periodWithdrawals)}</strong></div><div class="cash-metric"><span>Reembolsos desde apertura</span><strong>${money(m.periodRefunds)}</strong></div></div><div class="cash-result"><span class="label">Efectivo esperado acumulado en caja</span><span class="value big" id="cashExpectedPreview">${money(m.expected)}</span><span class="label">Efectivo contado en ${dateLabel(date)}</span><span class="value big" id="cashCountedPreview">${countValue===null?'—':money(countValue)}</span><span class="label">Diferencia (contado − esperado)</span><span class="value big diff ${countValue===null?'':Math.abs((countValue||0)-m.expected)<0.005?'good':'bad'}" id="cashDifferencePreview">${countValue===null?'—':money((countValue||0)-m.expected)}</span><span class="label">Venta neta de este día</span><span class="value">${money(m.netSales)}</span></div><div class="cash-actions"><button class="btn secondary" data-cash-action="expense" ${today?'':'disabled'}>＋ Gasto o retiro</button><button class="btn secondary" data-cash-action="return" ${today?'':'disabled'}>↩ Devolución</button><button class="btn secondary" data-cash-action="stock" ${today?'':'disabled'}>＋ Mercancía recibida</button></div><h4 class="cash-section-title">Conteo físico de billetes y monedas</h4><p class="cash-inline-note">${today?'Cuenta el efectivo que realmente hay en caja. Escribe cuántas piezas tienes de cada denominación; el total se calculará automáticamente.':'Este es un día anterior del periodo. El conteo se puede registrar o actualizar solamente para la fecha de hoy.'}</p><div class="cash-denom-grid">${denoms}</div><div class="cash-count-footer"><div><span class="cash-small">Total contado</span><br><strong id="cashCountedPreviewBottom">${countValue===null?money(0):money(countValue)}</strong></div><span class="cash-badge">MXN · Efectivo</span></div>${today?`<div class="field"><label for="cashClosingNote">Observaciones del cierre${Math.abs(m.difference)>0.005?' (obligatorio si hay diferencia)':''}</label><input id="cashClosingNote" maxlength="240" placeholder="Ej. Diferencia explicada por cambio o ajuste autorizado"></div><div style="display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="btn secondary" data-cash-action="save-count">Guardar conteo provisional</button><button class="btn" data-cash-action="close">Cerrar caja y periodo</button></div><p class="cash-inline-note">El cierre es manual y cierra todo el periodo iniciado el ${dateLabel(session.date)}. Hasta ese momento puedes seguir registrando ventas en los días siguientes.</p>`:'<div class="cash-locked">Los movimientos de este día son históricos. Para seguir operando, selecciona la fecha actual.</div>'}`;
+    if(today)updateCashCountPreview();
+  }
+
+  function openCashMovementModal(){
+    if(!canOperateCash())return;
+    const body=`<div class="modal-form"><div class="field"><label for="cashMovementType">Tipo de movimiento</label><select id="cashMovementType"><option value="expense">Gasto de caja</option><option value="withdrawal">Retiro de efectivo</option></select></div><div class="field"><label for="cashMovementConcept">Concepto o motivo</label><input id="cashMovementConcept" maxlength="100" required placeholder="Ej. Compra de bolsas, limpieza, retiro autorizado"></div><div class="field"><label for="cashMovementAmount">Importe ($)</label><input id="cashMovementAmount" type="number" min="0.01" step="0.01" required placeholder="0.00"></div><div class="field"><label for="cashMovementNote">Observaciones (opcional)</label><input id="cashMovementNote" maxlength="180" placeholder="Detalle adicional"></div><div class="cash-modal-help">Este importe se descontará del efectivo esperado al finalizar el corte.</div></div>`;
+    modalOpen('Registrar gasto o salida de efectivo',body,`<button class="btn secondary" data-modal-cancel>Cancelar</button><button class="btn" id="saveCashMovement">Guardar movimiento</button>`);
+    $('saveCashMovement').onclick=()=>{const type=$('cashMovementType').value,concept=$('cashMovementConcept').value.trim(),amount=Number($('cashMovementAmount').value),note=$('cashMovementNote').value.trim();if(!concept||!Number.isFinite(amount)||amount<=0){toast('Escribe un concepto y un importe mayor a cero.');return}const date=localDateKey();if(!canOperateCash(date))return;const backup=JSON.stringify(state);state.cashMovements.push({id:uid(),date,createdAt:new Date().toISOString(),type,concept,amount:Math.round(amount*100)/100,note,cashier:cashSessionFor(date)?.cashierName||'Encargado/a'});addAudit(type==='expense'?'Gasto de caja registrado':'Retiro de efectivo registrado',`${concept}: ${money(amount)}. ${note}`.trim(),date);if(persist()){modalClose();renderReport();renderDashboard();toast('Movimiento de caja registrado.')}else state=JSON.parse(backup)};
+  }
+  function deleteCashMovement(id){const m=(state.cashMovements||[]).find(x=>x.id===id&&!x.voided);if(!m||m.stockReceiptId||m.returnId)return; if(!canOperateCash(m.date))return;if(!confirm(`¿Eliminar el movimiento “${m.concept}” por ${money(m.amount)}? Se registrará la corrección en el historial.`))return;const backup=JSON.stringify(state);state.cashMovements=state.cashMovements.filter(x=>x.id!==id);addAudit('Movimiento de caja eliminado',`${m.concept}: ${money(m.amount)}`,m.date);if(persist()){renderReport();toast('Movimiento eliminado y corrección registrada.')}else state=JSON.parse(backup)}
+  function renderCashMovements(date){const rows=cashMovementsOn(date).filter(m=>m.type!=='refund').sort((a,b)=>new Date(a.createdAt)-new Date(b.createdAt));$('cashMovementsList').innerHTML=rows.length?`<div class="table-wrap"><table style="min-width:620px"><thead><tr><th>Hora</th><th>Tipo</th><th>Concepto</th><th>Importe</th><th>Registro</th></tr></thead><tbody>${rows.map(m=>`<tr><td>${timeLabel(m.createdAt)}</td><td><span class="tag ${m.type==='expense'?'debt':'brother'}">${m.type==='expense'?'Gasto':'Retiro'}</span></td><td><strong>${esc(m.concept)}</strong>${m.note?`<div class="subtle">${esc(m.note)}</div>`:''}</td><td><strong>${money(m.amount)}</strong></td><td style="text-align:right">${m.stockReceiptId?'<span class="cash-badge">Vinculado a mercancía</span>':`<button class="delete-record-btn" data-delete-cash-movement="${esc(m.id)}">Eliminar</button>`}</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">No hay gastos ni retiros registrados en esta fecha.</div>'}
+
+  function openReturnModal(){
+    if(!canOperateCash())return;
+    const options=activeSales().filter(s=>(s.items||[]).some((it,index)=>Number(it.qty)>returnedQtyFor(s.id,index))).sort((a,b)=>new Date(b.createdAt)-new Date(a.createdAt));
+    if(!options.length){toast('No hay ventas con productos disponibles para devolver.');return}
+    const body=`<div class="modal-form"><div class="field"><label for="returnSaleSelect">Venta original</label><select id="returnSaleSelect">${options.map(s=>`<option value="${esc(s.id)}">${esc(personName(s.personId))} · ${dateLabel(saleDate(s))} · ${money(s.total)}</option>`).join('')}</select></div><div class="field"><label>Productos y cantidades que se devuelven</label><div id="returnItemsFields"></div></div><div class="field"><label for="returnReason">Motivo de la devolución</label><input id="returnReason" maxlength="180" placeholder="Ej. Producto defectuoso o compra cancelada"></div><div class="cash-result"><span class="label">Valor total devuelto</span><strong class="value big" id="returnTotalPreview">$0.00</strong><span class="label">Reembolso estimado en efectivo</span><strong class="value" id="returnCashPreview">$0.00</strong><span class="label">Reducción de saldo pendiente</span><strong class="value" id="returnDebtPreview">$0.00</strong></div><div class="cash-modal-help">El importe correspondiente a pagos ya recibidos se devolverá en efectivo. La parte que todavía estaba pendiente reducirá la deuda. Puedes reingresar los productos al inventario marcando la casilla correspondiente.</div></div>`;
+    modalOpen('Registrar devolución',body,`<button class="btn secondary" data-modal-cancel>Cancelar</button><button class="btn" id="saveCashReturn">Guardar devolución</button>`);
+    const update=()=>renderReturnItemsFields($('returnSaleSelect').value);
+    $('returnSaleSelect').addEventListener('change',update);update();
+    $('saveCashReturn').onclick=saveCashReturn;
+  }
+  function returnedQtyFor(saleId,itemIndex){return (state.cashReturns||[]).filter(r=>r.saleId===saleId&&!r.voided).reduce((a,r)=>a+sum(r.items||[],it=>Number(it.itemIndex)===itemIndex?(Number(it.qty)||0):0),0)}
+  function renderReturnItemsFields(saleId){
+    const sale=state.sales.find(s=>s.id===saleId);if(!sale)return;
+    $('returnItemsFields').innerHTML=(sale.items||[]).map((it,index)=>{const available=Math.max(0,Number(it.qty)-returnedQtyFor(sale.id,index));return `<div class="cash-return-line"><div><strong>${esc(saleItemLabel(it))}</strong><div class="subtle">${money(it.price)} por pieza · ${available} disponibles para devolución</div></div><input type="number" min="0" max="${available}" step="1" value="0" data-return-qty="${index}" aria-label="Cantidad devuelta de ${esc(it.name)}" ${available<=0?'disabled':''}><label class="cash-check"><input type="checkbox" data-return-restock="${index}" checked ${available<=0?'disabled':''}> Reingresar</label></div>`}).join('');
+    document.querySelectorAll('[data-return-qty]').forEach(el=>el.addEventListener('input',updateReturnPreview));updateReturnPreview();
+  }
+  function updateReturnPreview(){
+    const sale=state.sales.find(s=>s.id===$('returnSaleSelect')?.value);if(!sale)return;let amount=0;
+    document.querySelectorAll('[data-return-qty]').forEach(input=>{const it=sale.items[Number(input.dataset.returnQty)];amount+=(Number(input.value)||0)*Number(it?.price||0)});
+    const refundedBefore=sum((state.cashReturns||[]).filter(r=>r.saleId===sale.id),r=>Number(r.refundAmount)||0);const cashRefund=Math.min(amount,Math.max(0,totalPaid(sale)-refundedBefore));
+    $('returnTotalPreview').textContent=money(amount);$('returnCashPreview').textContent=money(cashRefund);$('returnDebtPreview').textContent=money(Math.max(0,amount-cashRefund));
+  }
+  function saveCashReturn(){
+    const sale=state.sales.find(s=>s.id===$('returnSaleSelect').value&&!s.voided);if(!sale){toast('Selecciona una venta válida.');return}
+    const returnedItems=[];let amount=0;let invalidQuantity=false;
+    document.querySelectorAll('[data-return-qty]').forEach(input=>{const index=Number(input.dataset.returnQty),qty=Math.floor(Number(input.value)||0),item=sale.items[index],available=Number(item.qty)-returnedQtyFor(sale.id,index);if(qty>available||qty<0)invalidQuantity=true;if(qty>0&&qty<=available){const lineAmount=qty*Number(item.price);amount+=lineAmount;returnedItems.push({itemIndex:index,productId:item.productId,name:item.name,qty,unitPrice:Number(item.price),lineTotal:lineAmount,inventoryType:item.inventoryType||sale.inventoryType||'main',restock:!!document.querySelector(`[data-return-restock="${index}"]`)?.checked})}});
+    if(invalidQuantity){toast('La cantidad devuelta supera las piezas disponibles.');return}
+    if(!returnedItems.length){toast('Indica al menos una pieza para devolver.');return}
+    const reason=$('returnReason').value.trim();if(!reason){toast('Escribe el motivo de la devolución.');return}
+    const priorRefund=sum((state.cashReturns||[]).filter(r=>r.saleId===sale.id),r=>Number(r.refundAmount)||0);const cashRefund=Math.min(amount,Math.max(0,totalPaid(sale)-priorRefund));const debtReduction=Math.max(0,amount-cashRefund);const date=localDateKey();if(!canOperateCash(date))return;
+    if(!confirm(`Registrar devolución por ${money(amount)} para ${personName(sale.personId)}.\n\nReembolso en efectivo: ${money(cashRefund)}\nReducción de deuda: ${money(debtReduction)}\n\n¿Continuar?`))return;
+    const backup=JSON.stringify(state);const id=uid();const record={id,saleId:sale.id,personId:sale.personId,date,createdAt:new Date().toISOString(),amount:Math.round(amount*100)/100,refundAmount:Math.round(cashRefund*100)/100,debtReduction:Math.round(debtReduction*100)/100,reason,items:returnedItems};state.cashReturns.push(record);
+    returnedItems.filter(it=>it.restock).forEach(it=>{const p=productFromInventory(it.productId,it.inventoryType);if(p)p.stock=Number(p.stock||0)+it.qty});
+    if(cashRefund>0)state.cashMovements.push({id:uid(),date,createdAt:new Date().toISOString(),type:'refund',amount:cashRefund,concept:`Reembolso por devolución · ${personName(sale.personId)}`,note:reason,returnId:id,cashier:cashSessionFor(date)?.cashierName||'Encargado/a'});
+    addAudit('Devolución registrada',`${personName(sale.personId)} · valor ${money(amount)} · reembolso ${money(cashRefund)} · ajuste de deuda ${money(debtReduction)}. ${reason}`,date);
+    if(persist()){modalClose();renderAll();toast('Devolución registrada; inventario, caja y saldo actualizados.')}else state=JSON.parse(backup);
+  }
+  function deleteCashReturn(id){
+    const r=(state.cashReturns||[]).find(x=>x.id===id&&!x.voided);if(!r||!canOperateCash(r.date))return;
+    if(!confirm(`¿Anular la devolución por ${money(r.amount)} de ${personName(r.personId)}? Se revertirá el reembolso y se ajustará nuevamente el saldo.`))return;
+    const backup=JSON.stringify(state);
+    for(const it of (r.items||[]).filter(x=>x.restock)){const p=productFromInventory(it.productId,it.inventoryType);if(p){if(Number(p.stock||0)<Number(it.qty||0)){toast(`No se puede anular: el inventario de ${it.name} ya no tiene suficientes piezas para revertir la devolución.`);return}p.stock=Math.max(0,Number(p.stock||0)-Number(it.qty||0))}}
+    state.cashReturns=state.cashReturns.filter(x=>x.id!==id);state.cashMovements=state.cashMovements.filter(m=>m.returnId!==id);addAudit('Devolución anulada',`${personName(r.personId)} · ${money(r.amount)} · ${r.reason||''}`,r.date);
+    if(persist()){renderAll();toast('Devolución anulada; se revirtieron caja, saldo e inventario.')}else state=JSON.parse(backup);
+  }
+  function renderCashReturns(date){const rows=cashReturnsOn(date).sort((a,b)=>new Date(a.createdAt)-new Date(b.createdAt));$('cashReturnsList').innerHTML=rows.length?`<div class="table-wrap"><table style="min-width:760px"><thead><tr><th>Hora</th><th>Persona</th><th>Productos devueltos</th><th>Valor devuelto</th><th>Efectivo reembolsado</th><th>Saldo reducido</th><th>Acción</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${timeLabel(r.createdAt)}</td><td><strong>${esc(personName(r.personId))}</strong></td><td>${(r.items||[]).map(it=>`${esc(it.name)} × ${it.qty}`).join(', ')}<div class="subtle">${esc(r.reason||'')}</div></td><td>${money(r.amount)}</td><td><strong>${money(r.refundAmount)}</strong></td><td>${money(r.debtReduction)}</td><td>${isCashDayClosed(date)?'<span class="cash-badge">Corte cerrado</span>':`<button class="delete-record-btn" data-delete-cash-return="${esc(r.id)}">Anular</button>`}</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">No hay devoluciones registradas en esta fecha.</div>'}
+
+  function openStockReceiptModal(){
+    if(!canOperateCash())return;
+    const products=[...state.products.map(p=>({...p,_type:'main'})),...state.externalProducts.map(p=>({...p,_type:'external'}))];if(!products.length){toast('Primero registra productos en el inventario principal o externo.');return}
+    const body=`<div class="modal-form"><div class="field"><label for="receiptProduct">Producto e inventario</label><select id="receiptProduct">${products.map(p=>`<option value="${esc(p.id)}" data-inventory="${p._type}">${p._type==='external'?'Externo':'Principal'} · ${esc(p.name)} (${p.stock} disponibles)</option>`).join('')}</select></div><div class="field-grid"><div class="field"><label for="receiptQty">Cantidad recibida</label><input id="receiptQty" type="number" min="1" step="1" value="1"></div><div class="field"><label for="receiptUnitCost">Costo por unidad ($)</label><input id="receiptUnitCost" type="number" min="0" step="0.01" value="0" placeholder="0.00"></div></div><div class="field"><label for="receiptSupplier">Proveedor o procedencia (opcional)</label><input id="receiptSupplier" maxlength="100" placeholder="Nombre del proveedor"></div><label class="cash-check"><input id="receiptPaidFromCash" type="checkbox"> La mercancía se pagó con efectivo de la caja</label><div class="cash-modal-help">Al guardar, las piezas se sumarán al inventario indicado. Si marcas que se pagó con efectivo, el costo total se registrará también como gasto y reducirá el efectivo esperado.</div></div>`;
+    modalOpen('Registrar mercancía recibida',body,`<button class="btn secondary" data-modal-cancel>Cancelar</button><button class="btn" id="saveStockReceipt">Guardar entrada</button>`);
+    $('saveStockReceipt').onclick=saveStockReceipt;
+  }
+  function saveStockReceipt(){
+    const select=$('receiptProduct'),option=select.options[select.selectedIndex],productId=select.value,type=option?.dataset.inventory||'main',p=productFromInventory(productId,type),qty=Number($('receiptQty').value),unitCost=Number($('receiptUnitCost').value)||0,supplier=$('receiptSupplier').value.trim(),paid=!!$('receiptPaidFromCash').checked;
+    if(!p||!Number.isInteger(qty)||qty<=0||!Number.isFinite(unitCost)||unitCost<0){toast('Revisa el producto, la cantidad y el costo.');return}
+    if(paid&&unitCost<=0){toast('Indica el costo por unidad cuando se pagó con efectivo.');return}
+    const date=localDateKey();if(!canOperateCash(date))return;const totalCost=Math.round(qty*unitCost*100)/100;const backup=JSON.stringify(state);const id=uid();p.stock=Number(p.stock||0)+qty;
+    state.stockReceipts.push({id,date,createdAt:new Date().toISOString(),productId,productName:p.name,inventoryType:type,qty,unitCost,totalCost,supplier,paidFromCash:paid});
+    if(paid)state.cashMovements.push({id:uid(),date,createdAt:new Date().toISOString(),type:'expense',amount:totalCost,concept:`Compra de mercancía: ${p.name} × ${qty}`,note:supplier?`Proveedor: ${supplier}`:'',stockReceiptId:id,cashier:cashSessionFor(date)?.cashierName||'Encargado/a'});
+    addAudit('Mercancía recibida',`${p.name} · ${qty} piezas · inventario ${type==='external'?'externo':'principal'}${paid?` · pagado en efectivo ${money(totalCost)}`:''}`,date);
+    if(persist()){modalClose();renderReport();renderInventory(type);renderDashboard();toast('Existencias actualizadas y entrada registrada.')}else state=JSON.parse(backup);
+  }
+  function deleteStockReceipt(id){const r=(state.stockReceipts||[]).find(x=>x.id===id&&!x.voided);if(!r||!canOperateCash(r.date))return;if(!confirm(`¿Anular la entrada de ${r.qty} piezas de ${r.productName}? Se revertirá la existencia y, si se pagó desde caja, también se quitará la salida asociada.`))return;const backup=JSON.stringify(state);const p=productFromInventory(r.productId,r.inventoryType);if(p)p.stock=Math.max(0,Number(p.stock||0)-Number(r.qty||0));state.stockReceipts=state.stockReceipts.filter(x=>x.id!==id);state.cashMovements=state.cashMovements.filter(m=>m.stockReceiptId!==id);addAudit('Entrada de mercancía anulada',`${r.productName} · ${r.qty} piezas`,r.date);if(persist()){renderReport();renderInventory(r.inventoryType);renderDashboard();toast('Entrada anulada y existencias corregidas.')}else state=JSON.parse(backup)}
+  function renderStockReceipts(date){const rows=stockReceiptsOn(date).sort((a,b)=>new Date(a.createdAt)-new Date(b.createdAt));$('stockReceiptsList').innerHTML=rows.length?`<div class="table-wrap"><table style="min-width:680px"><thead><tr><th>Hora</th><th>Producto</th><th>Inventario</th><th>Cantidad</th><th>Costo</th><th>Pago en caja</th><th>Acción</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${timeLabel(r.createdAt)}</td><td><strong>${esc(r.productName)}</strong>${r.supplier?`<div class="subtle">${esc(r.supplier)}</div>`:''}</td><td>${r.inventoryType==='external'?'Externo':'Principal'}</td><td>${r.qty}</td><td>${money(r.totalCost)}</td><td>${r.paidFromCash?'<span class="tag debt">Sí · salida</span>':'No'}</td><td><button class="delete-record-btn" data-delete-stock-receipt="${esc(r.id)}">Anular</button></td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">No hay entradas de mercancía registradas en esta fecha.</div>'}
+
+  function renderPendingDebts(){const rows=activeSales().filter(s=>balance(s)>0.005).sort((a,b)=>new Date(a.createdAt)-new Date(b.createdAt));$('cashDebtsBadge').textContent=`${rows.length} ${rows.length===1?'pendiente':'pendientes'}`;$('cashDebtsList').innerHTML=rows.length?`<div class="table-wrap"><table style="min-width:650px"><thead><tr><th>Fecha</th><th>Persona</th><th>Total ajustado</th><th>Abonado</th><th>Pendiente</th></tr></thead><tbody>${rows.map(s=>`<tr><td>${dateLabel(saleDate(s))}</td><td><strong>${esc(personName(s.personId))}</strong> ${personBadge(s.personId)}</td><td>${money(Math.max(0,Number(s.total)-returnedSaleValue(s)))}</td><td>${money(totalPaid(s))}</td><td><strong class="danger-text">${money(balance(s))}</strong></td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">No hay cuentas pendientes por cobrar.</div>'}
+  function renderCashHistory(){const rows=(state.cashSessions||[]).slice().sort((a,b)=>b.date.localeCompare(a.date)).slice(0,30);$('cashHistoryList').innerHTML=rows.length?`<div class="table-wrap"><table style="min-width:900px"><thead><tr><th>Periodo</th><th>Encargado/a</th><th>Fondo inicial</th><th>Esperado</th><th>Contado</th><th>Diferencia</th><th>Estado</th><th>Acción</th></tr></thead><tbody>${rows.map(s=>{const endDate=s.closedDate||(s.closedAt?s.date:localDateKey());const m=cashMetrics(endDate);const closed=!!s.closedAt;const expected=closed?Number(s.expectedCash)||0:m.expected;const countSnap=s.dailyCounts?.[endDate]||((s.countedDate===endDate||!s.dailyCounts&&s.date===endDate)&&s.denominationCounts?{countedCash:s.countedCash}:null);const counted=closed?(s.countedCash??null):(countSnap?.countedCash??null);const diff=counted===null?null:Number(counted)-expected;const status=closed?'<span class="tag paid">Cerrada</span>':s.lastReopenReason?'<span class="tag debt">Reabierta</span>':'<span class="tag debt">Abierta</span>';return `<tr><td><strong>${dateLabel(s.date)}</strong><div class="subtle">${closed?'al '+dateLabel(s.closedDate||s.date):'En curso · '+dateLabel(endDate)}</div></td><td>${esc(s.cashierName||'Encargado/a')}</td><td>${money(s.openingAmount)}</td><td>${money(expected)}</td><td>${counted===null?'—':money(counted)}</td><td>${diff===null?'—':money(diff)}</td><td>${status}</td><td><button class="btn small secondary" data-reset-cash-session="${esc(s.id)}" title="Reiniciar esperado, contado y estado; conservar los movimientos">Reiniciar</button></td></tr>`}).join('')}</tbody></table></div>`:'<div class="empty">Todavía no hay periodos de caja guardados. Al abrir la caja aparecerá aquí.</div>'}
+  function renderCashAudit(date){
+    const rows=(state.auditLog||[]).slice().filter(x=>x.date===date).sort((a,b)=>new Date(b.createdAt)-new Date(a.createdAt)).slice(0,40);
+    $('cashAuditList').innerHTML=rows.length?`<div class="table-wrap"><table style="min-width:790px"><thead><tr><th>Hora</th><th>Movimiento</th><th>Detalle</th><th>Encargado/a</th><th style="text-align:right">Acción</th></tr></thead><tbody>${rows.map(a=>`<tr><td>${timeLabel(a.createdAt)}</td><td><strong>${esc(a.action)}</strong></td><td class="cash-log-detail">${esc(a.detail)}</td><td>${esc(a.cashier||'Encargado/a')}</td><td><div class="table-actions"><button class="btn small danger" data-delete-audit="${esc(a.id)}" title="Quitar solo esta entrada del historial">Eliminar</button></div></td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">No hay correcciones o movimientos administrativos registrados en esta fecha.</div>';
+  }
+  function deleteAuditEntry(id){
+    const entry=(state.auditLog||[]).find(x=>x.id===id);
+    if(!entry){toast('La entrada ya no está disponible.');return}
+    const ok=confirm(`¿Eliminar esta entrada del historial de correcciones?\n\n${entry.action}\n${entry.detail||''}\n\nSolo se quitará esta línea del historial. No se eliminará ni modificará la venta, el pago, el inventario, los movimientos de caja o el corte relacionado.`);
+    if(!ok)return;
+    const snapshot=JSON.stringify(state);
+    state.auditLog=state.auditLog.filter(x=>x.id!==id);
+    if(!persist()){state=JSON.parse(snapshot);renderReport();return}
+    renderReport();toast('Entrada eliminada del historial. Los movimientos relacionados permanecen intactos.');
+  }
 
   function showView(view){
     document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id==='view-'+view));
@@ -474,33 +913,37 @@
     const pays=paymentsOn(date).slice().sort((a,b)=>new Date(a.date)-new Date(b.date));
     const allDebt=sum(activeSales(),balance);const gross=sum(sales,s=>Number(s.total)||0);const collected=sum(pays,p=>Number(p.amount)||0);const units=sum(sales,s=>sum(s.items||[],i=>Number(i.qty)||0));
     $('reportSalesCount').textContent=`${sales.length} ${sales.length===1?'venta':'ventas'}`;$('reportGross').textContent=money(gross);$('reportCollected').textContent=money(collected);$('reportDebt').textContent=money(allDebt);$('reportUnits').textContent=`${units} ${units===1?'artículo':'artículos'} vendidos el ${dateLabel(date)}.`;
-    $('dailySalesList').innerHTML=sales.length?`<div class="table-wrap"><table style="min-width:690px"><thead><tr><th>Hora</th><th>Persona</th><th>Productos</th><th>Total</th><th>Estado</th><th style="text-align:right">Acción</th></tr></thead><tbody>${sales.map(s=>`<tr><td>${timeLabel(s.createdAt)}</td><td><strong>${esc(personName(s.personId))}</strong> ${personBadge(s.personId)}</td><td>${(s.items||[]).map(i=>`${esc(saleItemLabel(i))} × ${i.qty}`).join(', ')}</td><td><strong>${money(s.total)}</strong></td><td><span class="tag ${isPaid(s)?'paid':'debt'}">${isPaid(s)?'Pagado':'Pendiente '+money(balance(s))}</span></td><td style="text-align:right"><button class="delete-record-btn" data-delete-sale="${esc(s.id)}" title="Eliminar esta venta">Eliminar</button></td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">No hay ventas registradas en esta fecha.</div>';
-    $('dailyPaymentsList').innerHTML=pays.length?`<div class="table-wrap"><table style="min-width:570px"><thead><tr><th>Hora</th><th>Persona</th><th>Concepto</th><th>Importe recibido</th><th style="text-align:right">Acción</th></tr></thead><tbody>${pays.map(p=>`<tr><td>${timeLabel(p.date)}</td><td><strong>${esc(personName(p.personId))}</strong> ${personBadge(p.personId)}</td><td>${paymentDescription(p)}</td><td><strong>${money(p.amount)}</strong></td><td style="text-align:right"><button class="delete-record-btn" data-delete-payment="${esc(p.id)}" data-sale-id="${esc(p.saleId)}" title="Eliminar este pago">Eliminar</button></td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">No se recibieron pagos en esta fecha.</div>';
+    $('dailySalesList').innerHTML=sales.length?`<div class="table-wrap"><table style="min-width:690px"><thead><tr><th>Hora</th><th>Persona</th><th>Productos</th><th>Total</th><th>Estado</th><th style="text-align:right">Acción</th></tr></thead><tbody>${sales.map(s=>`<tr><td>${timeLabel(s.createdAt)}</td><td><strong>${esc(personName(s.personId))}</strong> ${personBadge(s.personId)}</td><td>${(s.items||[]).map(i=>`${esc(saleItemLabel(i))} × ${i.qty}`).join(', ')}</td><td><strong>${money(s.total)}</strong></td><td><span class="tag ${isPaid(s)?'paid':'debt'}">${isPaid(s)?'Pagado':'Pendiente '+money(balance(s))}</span></td><td style="text-align:right">${isCashDayClosed(date)?'<span class="cash-badge">Corte cerrado</span>':`<button class="delete-record-btn" data-delete-sale="${esc(s.id)}" title="Eliminar esta venta">Eliminar</button>`}</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">No hay ventas registradas en esta fecha.</div>';
+    $('dailyPaymentsList').innerHTML=pays.length?`<div class="table-wrap"><table style="min-width:570px"><thead><tr><th>Hora</th><th>Persona</th><th>Concepto</th><th>Importe recibido</th><th style="text-align:right">Acción</th></tr></thead><tbody>${pays.map(p=>`<tr><td>${timeLabel(p.date)}</td><td><strong>${esc(personName(p.personId))}</strong> ${personBadge(p.personId)}</td><td>${paymentDescription(p)}</td><td><strong>${money(p.amount)}</strong></td><td style="text-align:right">${isCashDayClosed(localDateKey(new Date(p.date)))?'<span class="cash-badge">Corte cerrado</span>':`<button class="delete-record-btn" data-delete-payment="${esc(p.id)}" data-sale-id="${esc(p.saleId)}" title="Eliminar este pago">Eliminar</button>`}</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">No se recibieron pagos en esta fecha.</div>';
+    renderCashControl(date);renderCashMovements(date);renderCashReturns(date);renderStockReceipts(date);renderPendingDebts();renderCashHistory();renderCashAudit(date);
+    const canEditSelectedDate=date===localDateKey()&&!!cashSessionFor(date)&&!cashSessionFor(date).closedAt;document.querySelectorAll('[data-cash-action="expense"],[data-cash-action="return"],[data-cash-action="stock"]').forEach(btn=>{btn.disabled=!canEditSelectedDate;btn.title=canEditSelectedDate?'Registrar movimiento en la caja abierta':'Abre la caja del día actual para registrar movimientos';});
   }
 
   function deleteDailySale(id){
     const sale=state.sales.find(s=>s.id===id&&!s.voided);if(!sale)return;
+    const date=saleDate(sale);if(isCashDayClosed(date)){toast('Este corte está cerrado. Reábrelo con un motivo antes de corregir una venta.');return}
+    if((state.cashReturns||[]).some(r=>r.saleId===id&&!r.voided)){toast('Esta venta tiene devoluciones registradas. Anula primero la devolución correspondiente para conservar el historial.');return}
     const person=personName(sale.personId);const paid=totalPaid(sale);
-    const message=`¿Eliminar la venta de ${person} por ${money(sale.total)}?\n\nTambién se eliminarán sus pagos asociados (${money(paid)}) y se devolverán al inventario las piezas vendidas. Esta acción no se puede deshacer.`;
+    const message=`¿Eliminar la venta de ${person} por ${money(sale.total)}?\n\nTambién se eliminarán sus pagos asociados (${money(paid)}) y se devolverán al inventario las piezas vendidas. La corrección quedará en el historial. Esta acción no se puede deshacer.`;
     if(!confirm(message))return;
-    const backup=JSON.stringify(state);
-    const wasExternal=sale.isExternal===true||sale.inventoryType==='external'||Number(sale.externalNumber)>0;
+    const backup=JSON.stringify(state);const wasExternal=sale.isExternal===true||sale.inventoryType==='external'||Number(sale.externalNumber)>0;
     for(const item of (sale.items||[])){const type=item.inventoryType||sale.inventoryType||'main';const product=productFromInventory(item.productId,type);if(product)product.stock=Number(product.stock||0)+Number(item.qty||0)}
     state.sales=state.sales.filter(s=>s.id!==id);
-    // La persona sintética solo pertenece a esta compra externa; al eliminarla se limpia también.
     if(wasExternal)state.people=state.people.filter(p=>!(p.id===sale.personId&&p.isExternal));
-    syncExternalSequence();
+    syncExternalSequence();addAudit('Venta eliminada',`${person} · ${money(sale.total)} · se retiraron sus pagos asociados y se restituyó el inventario.`,date);
     if(!persist()){state=JSON.parse(backup);return}
     renderAll();renderReport();toast(wasExternal?'Venta externa eliminada; se actualizó la numeración del día y el inventario.':'Venta eliminada; el inventario fue actualizado.');
   }
 
   function deleteDailyPayment(saleId,paymentId){
-    const sale=state.sales.find(s=>s.id===saleId&&!s.voided);if(!sale)return;
-    const payment=(sale.payments||[]).find(p=>p.id===paymentId);if(!payment)return;
-    const message=`¿Eliminar el pago de ${money(payment.amount)} de ${personName(sale.personId)}?\n\nEl importe volverá a aparecer como saldo pendiente en esa cuenta. La venta se conservará.`;
+    const sale=state.sales.find(x=>x.id===saleId&&!x.voided);if(!sale)return;
+    const payment=(sale.payments||[]).find(p=>p.id===paymentId);if(!payment)return;const date=localDateKey(new Date(payment.date));
+    if((state.cashReturns||[]).some(r=>r.saleId===saleId&&!r.voided)){toast('Esta venta tiene devoluciones registradas; no se puede eliminar un pago asociado sin corregir primero la devolución.');return}
+    if(isCashDayClosed(date)){toast('El pago pertenece a un corte cerrado. Reábrelo con un motivo antes de corregirlo.');return}
+    const message=`¿Eliminar el pago de ${money(payment.amount)} de ${personName(sale.personId)}?\n\nEl importe volverá a aparecer como saldo pendiente. La corrección quedará registrada en el historial.`;
     if(!confirm(message))return;
-    const backup=JSON.stringify(state);
-    sale.payments=(sale.payments||[]).filter(p=>p.id!==paymentId);
+    const backup=JSON.stringify(state);sale.payments=(sale.payments||[]).filter(p=>p.id!==paymentId);
+    addAudit('Pago eliminado',`${personName(sale.personId)} · ${money(payment.amount)}. El saldo quedó pendiente nuevamente.`,date);
     if(!persist()){state=JSON.parse(backup);return}
     renderAll();renderReport();toast('Pago eliminado; el saldo pendiente fue recalculado.');
   }
@@ -587,6 +1030,7 @@
     renderProductPicker();renderCart();
   }
   function saveSale(){
+    if(!canOperateCash(localDateKey()))return;
     const selectedPerson=$('salePerson').value;const isExternal=selectedPerson===EXTERNAL_OPTION;const inventoryType=isExternal?'external':'main';const products=inventoryProducts(inventoryType);
     if(!selectedPerson){toast('Selecciona quién realizó la compra.');return}
     if(!isExternal&&!state.people.some(p=>p.id===selectedPerson&&p.active!==false&&!p.isExternal)){toast('Selecciona una persona activa o elige Personas externas.');return}
@@ -605,6 +1049,7 @@
     }else{state=JSON.parse(backup)}
   }
   function openPaymentModal(saleId){
+    if(!canOperateCash(localDateKey()))return;
     const s=state.sales.find(x=>x.id===saleId);if(!s)return;const due=balance(s);if(due<=0.005)return;
     const body=`<div class="modal-form"><div class="pay-status">Cuenta de <strong>${esc(personName(s.personId))}</strong><br>Total: <strong>${money(s.total)}</strong> · Abonado: <strong>${money(totalPaid(s))}</strong><br>Falta por pagar: <strong style="color:#916519">${money(due)}</strong></div><div class="field"><label for="paymentAmount">Cantidad que está pagando ahora ($)</label><input id="paymentAmount" type="number" min="0.01" max="${due.toFixed(2)}" step="0.01" value="${due.toFixed(2)}" inputmode="decimal"></div><button class="btn gold" id="payExact" type="button">Liquidar todo · ${money(due)}</button></div>`;
     modalOpen('Registrar pago o abono',body,`<button class="btn secondary" data-modal-cancel>Cancelar</button><button class="btn" id="savePayment">Guardar pago</button>`);
@@ -614,7 +1059,7 @@
 
   function exportBackup(){const blob=new Blob([JSON.stringify({app:'Monte de Sion · Tienda',version:1,exportedAt:new Date().toISOString(),...state},null,2)],{type:'application/json'});downloadBlob(blob,`respaldo-monte-de-sion-${localDateKey()}.json`);toast('Respaldo descargado.')}
   function downloadBlob(blob,name){const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)}
-  function importBackup(file){const reader=new FileReader();reader.onload=()=>{try{const d=JSON.parse(reader.result);if(!Array.isArray(d.products)||!Array.isArray(d.people)||!Array.isArray(d.sales))throw new Error('Formato');if(!confirm('Importar este respaldo reemplazará los datos actuales de este dispositivo. ¿Deseas continuar?'))return;state={products:d.products,externalProducts:Array.isArray(d.externalProducts)?d.externalProducts:[],people:d.people,sales:d.sales,externalSequence:Number(d.externalSequence)||0};persist();cart=[];renderAll();toast('Respaldo importado correctamente.')}catch(e){toast('El archivo no parece ser un respaldo válido de Monte de Sion.')}};reader.readAsText(file)}
+  function importBackup(file){const reader=new FileReader();reader.onload=()=>{try{const d=JSON.parse(reader.result);if(!Array.isArray(d.products)||!Array.isArray(d.people)||!Array.isArray(d.sales))throw new Error('Formato');if(!confirm('Importar este respaldo reemplazará los datos actuales de este dispositivo. ¿Deseas continuar?'))return;state={products:d.products,externalProducts:Array.isArray(d.externalProducts)?d.externalProducts:[],people:d.people,sales:d.sales,externalSequence:Number(d.externalSequence)||0,cashSessions:Array.isArray(d.cashSessions)?d.cashSessions:[],cashMovements:Array.isArray(d.cashMovements)?d.cashMovements:[],cashReturns:Array.isArray(d.cashReturns)?d.cashReturns:[],stockReceipts:Array.isArray(d.stockReceipts)?d.stockReceipts:[],auditLog:Array.isArray(d.auditLog)?d.auditLog:[]};persist();cart=[];renderAll();toast('Respaldo importado correctamente.')}catch(e){toast('El archivo no parece ser un respaldo válido de Monte de Sion.')}};reader.readAsText(file)}
   function canvasRoundRect(ctx,x,y,w,h,r,fill,stroke){
     const rr=Math.min(r,w/2,h/2);ctx.beginPath();ctx.moveTo(x+rr,y);ctx.arcTo(x+w,y,x+w,y+h,rr);ctx.arcTo(x+w,y+h,x,y+h,rr);ctx.arcTo(x,y+h,x,y,rr);ctx.arcTo(x,y,x+w,y,rr);if(fill){ctx.fillStyle=fill;ctx.fill()}if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=0.7;ctx.stroke()}
   }
@@ -652,7 +1097,7 @@
       const sales=activeSales().filter(s=>saleDate(s)===date).slice().sort((a,b)=>new Date(a.createdAt)-new Date(b.createdAt));
       const pays=paymentsOn(date).slice().sort((a,b)=>new Date(a.date)-new Date(b.date));
       const gross=sum(sales,s=>Number(s.total)||0);const collected=sum(pays,p=>Number(p.amount)||0);const debt=sum(activeSales(),balance);
-      const units=sum(sales,s=>sum(s.items||[],i=>Number(i.qty)||0));
+      const units=sum(sales,s=>sum(s.items||[],i=>Number(i.qty)||0));const cm=cashMetrics(date);const cashSession=cm.session;const cashReturns=cashReturnsOn(date);const stockReceipts=stockReceiptsOn(date);const cashMoves=cashMovementsOn(date);
       const W=842,H=595,SCALE=2,M=34,CW=774,MAX_Y=558;
       const pages=[];let pageNo=0,page=null;
       const drawHeader=(ctx,continued)=>{
@@ -691,6 +1136,31 @@
       if(page.y+84>MAX_Y){footer();addPage(true)}else{page.y+=10}
       sectionTitle('Pagos recibidos en el día');
       if(pays.length){drawTableHead(paymentCols);pays.forEach((p,i)=>{drawTableRow(paymentCols,[String(i+1),timeLabel(p.date),[personName(p.personId),personTypeLabel(personType(p.personId))],paymentDescription(p),money(p.amount)],i)})}else drawEmpty('No se recibieron pagos en esta fecha.');
+      sectionTitle('Resumen de caja y efectivo');
+      const cashCols=[{label:'CONCEPTO',w:193.5},{label:'IMPORTE / ESTADO',w:193.5},{label:'CONCEPTO',w:193.5},{label:'IMPORTE / ESTADO',w:193.5}];drawTableHead(cashCols);
+      const cashRows=[
+        ['Estado de caja',cashSession?(cashSession.closedAt?'Cerrada':'Abierta'):'Sin apertura','Encargado/a',cashSession?.cashierName||'No registrado'],
+        ['Fondo inicial',money(cm.opening),'Cobros recibidos',money(cm.collected)],
+        ['Gastos de caja',money(cm.expenses),'Retiros de efectivo',money(cm.withdrawals)],
+        ['Reembolsos en efectivo',money(cm.refunds),'Valor de devoluciones',money(cm.returnsValue)],
+        ['Efectivo esperado',money(cm.expected),'Efectivo contado',cashSession?.closedAt?money(cashSession.countedCash):'No cerrado'],
+        ['Diferencia',cashSession?.closedAt?money(cashSession.difference):'Pendiente de cierre','Observaciones',cashSession?.closingNote||'—'],
+        ['Venta neta tras devoluciones',money(cm.netSales),'Saldo pendiente total',money(cm.debt)]
+      ];cashRows.forEach((r,i)=>drawTableRow(cashCols,r,i));
+      if(cashSession){sectionTitle('Conteo físico por denominación');const denomCols=[{label:'DENOMINACIÓN',w:258},{label:'PIEZAS',w:258,align:'right'},{label:'TOTAL',w:258,align:'right'}];drawTableHead(denomCols);CASH_DENOMINATIONS.forEach((d,i)=>{const qty=Number(cashSession.denominationCounts?.[String(d)]||0);drawTableRow(denomCols,[money(d),String(qty),money(d*qty)],i)});}
+      sectionTitle('Gastos, retiros y compras de mercancía');
+      const outRows=cashMoves.filter(m=>m.type!=='refund');const outCols=[{label:'HORA',w:90},{label:'TIPO',w:100},{label:'CONCEPTO',w:390,maxLines:2},{label:'IMPORTE',w:194,align:'right'}];
+      if(outRows.length){drawTableHead(outCols);outRows.forEach((m,i)=>drawTableRow(outCols,[timeLabel(m.createdAt),m.type==='expense'?'Gasto':'Retiro',[m.concept,m.note||''],money(m.amount)],i))}else drawEmpty('No se registraron gastos ni retiros.');
+      sectionTitle('Devoluciones registradas');
+      const returnCols=[{label:'HORA',w:85},{label:'PERSONA',w:150},{label:'PRODUCTOS',w:280,maxLines:3},{label:'VALOR',w:85,align:'right'},{label:'REEMBOLSO',w:90,align:'right'},{label:'AJUSTE DE DEUDA',w:84,align:'right'}];
+      if(cashReturns.length){drawTableHead(returnCols);cashReturns.forEach((r,i)=>drawTableRow(returnCols,[timeLabel(r.createdAt),personName(r.personId),(r.items||[]).map(it=>`${it.name} × ${it.qty}`),money(r.amount),money(r.refundAmount),money(r.debtReduction)],i))}else drawEmpty('No hubo devoluciones en esta fecha.');
+      sectionTitle('Mercancía recibida');
+      const receiptCols=[{label:'HORA',w:80},{label:'PRODUCTO',w:250},{label:'INVENTARIO',w:120},{label:'CANTIDAD',w:90,align:'right'},{label:'COSTO',w:100,align:'right'},{label:'PAGADO EN CAJA',w:134}];
+      if(stockReceipts.length){drawTableHead(receiptCols);stockReceipts.forEach((r,i)=>drawTableRow(receiptCols,[timeLabel(r.createdAt),r.productName,r.inventoryType==='external'?'Externo':'Principal',String(r.qty),money(r.totalCost),r.paidFromCash?'Sí':'No'],i))}else drawEmpty('No se registraron entradas de mercancía.');
+      const auditRows=(state.auditLog||[]).filter(a=>a.date===date).sort((a,b)=>new Date(a.createdAt)-new Date(b.createdAt));
+      sectionTitle('Historial de correcciones y movimientos administrativos');
+      const auditCols=[{label:'HORA',w:80},{label:'MOVIMIENTO',w:180,maxLines:2},{label:'DETALLE',w:390,maxLines:3},{label:'ENCARGADO/A',w:124,maxLines:2}];
+      if(auditRows.length){drawTableHead(auditCols);auditRows.forEach((a,i)=>drawTableRow(auditCols,[timeLabel(a.createdAt),a.action,a.detail,a.cashier||'Encargado/a'],i))}else drawEmpty('No hay correcciones administrativas en esta fecha.');
       pages.forEach((_,i)=>{if(i===pages.length-1)footer()});
       const pdf=pdfCanvasBlob(pages);downloadBlob(pdf,`corte-monte-de-sion-${date}.pdf`);toast('Reporte PDF descargado correctamente.');
     }catch(error){console.error('Error al generar PDF:',error);toast('No se pudo generar el PDF. Intenta nuevamente.')}
@@ -698,6 +1168,8 @@
   function renderAll(){renderDashboard();renderSales();renderInventory('main');renderInventory('external');renderPeople();renderReport()}
 
   document.addEventListener('click',e=>{
+    const auditDelete=e.target.closest('[data-delete-audit]');if(auditDelete){deleteAuditEntry(auditDelete.dataset.deleteAudit);return}
+    const calculatorButton=e.target.closest('[data-calc-key]');if(calculatorButton){calculatorPress(calculatorButton.dataset.calcKey);return}
     const nav=e.target.closest('[data-view]');if(nav){showView(nav.dataset.view);return}
     const goto=e.target.closest('[data-goto]');if(goto){showView(goto.dataset.goto);return}
     const action=e.target.closest('[data-action]');if(action){if(action.dataset.action==='new-product')openProductModal(null,action.dataset.inventory||'main');if(action.dataset.action==='new-person')openPersonModal();return}
@@ -710,10 +1182,25 @@
     const pay=e.target.closest('[data-pay-sale]');if(pay){openPaymentModal(pay.dataset.paySale);return}
     const deleteSale=e.target.closest('[data-delete-sale]');if(deleteSale){deleteDailySale(deleteSale.dataset.deleteSale);return}
     const deletePayment=e.target.closest('[data-delete-payment]');if(deletePayment){deleteDailyPayment(deletePayment.dataset.saleId,deletePayment.dataset.deletePayment);return}
+    const cashAction=e.target.closest('[data-cash-action]');if(cashAction){const a=cashAction.dataset.cashAction;if(a==='open')openCashSession();if(a==='save-count')saveCashCount();if(a==='close')closeCashSession();if(a==='reopen')reopenCashSession();if(a==='expense')openCashMovementModal();if(a==='return')openReturnModal();if(a==='stock')openStockReceiptModal();return}
+    const resetCash=e.target.closest('[data-reset-cash-session]');if(resetCash){resetCashHistorySession(resetCash.dataset.resetCashSession);return}
+    const deleteMovement=e.target.closest('[data-delete-cash-movement]');if(deleteMovement){deleteCashMovement(deleteMovement.dataset.deleteCashMovement);return}
+    const deleteReceipt=e.target.closest('[data-delete-stock-receipt]');if(deleteReceipt){deleteStockReceipt(deleteReceipt.dataset.deleteStockReceipt);return}
+    const deleteReturn=e.target.closest('[data-delete-cash-return]');if(deleteReturn){deleteCashReturn(deleteReturn.dataset.deleteCashReturn);return}
     if(e.target.closest('[data-modal-cancel]')){modalClose();return}
   });
-  document.addEventListener('change',e=>{if(e.target.matches('[data-cart-qty]'))updateCartQty(Number(e.target.dataset.cartQty),e.target.value)});
+  document.addEventListener('keydown',e=>{
+    if(!$('salesCalculator')?.open)return;
+    if(e.target.matches('input,textarea,select,[contenteditable="true"]'))return;
+    const key=e.key;
+    const map={'Enter':'equals','=':'equals','Escape':'clear','Backspace':'backspace','*':'×','/':'÷','-':'−','+':'+','%':'percent','.':'decimal',',':'decimal'};
+    if(/^\d$/.test(key)){calculatorPress(key);e.preventDefault();return}
+    if(map[key]){calculatorPress(map[key]);e.preventDefault()}
+  });
+  document.addEventListener('change',e=>{if(e.target.matches('[data-cart-qty]'))updateCartQty(Number(e.target.dataset.cartQty),e.target.value);if(e.target.matches('[data-cash-denom]'))updateCashCountPreview()});
+  document.addEventListener('input',e=>{if(e.target.matches('[data-cash-denom]'))updateCashCountPreview()});
   $('modalClose').onclick=modalClose;$('modalBackdrop').addEventListener('click',e=>{if(e.target===$('modalBackdrop'))modalClose()});
+  calculatorRender();
   $('saveSaleBtn').onclick=saveSale;$('payFullBtn').onclick=()=>{const total=cart.reduce((acc,item)=>{const p=productFromInventory(item.productId,cartInventoryType);return acc+(p?Number(p.price)*Number(item.qty):0)},0);if(!cart.length||total<=0){toast('Agrega productos antes de seleccionar el pago completo.');return}$('salePaid').value=total.toFixed(2);renderCart();toast('Pago completo seleccionado. Ahora puedes guardar la venta.')};$('salePerson').addEventListener('change',handleSalePersonChange);$('salePaid').addEventListener('input',renderCart);$('productSearchSale').addEventListener('input',renderProductPicker);
   $('inventorySearch').addEventListener('input',()=>renderInventory('main'));$('inventoryCategory').addEventListener('change',()=>renderInventory('main'));$('externalInventorySearch').addEventListener('input',()=>renderInventory('external'));$('externalInventoryCategory').addEventListener('change',()=>renderInventory('external'));$('peopleSearch').addEventListener('input',renderPeople);$('reportDate').addEventListener('change',renderReport);
   $('stockFilters').addEventListener('click',e=>{const b=e.target.closest('[data-filter]');if(!b)return;stockFilter=b.dataset.filter;$('stockFilters').querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b));renderInventory('main')});
