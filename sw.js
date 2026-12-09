@@ -1,4 +1,4 @@
-const CACHE_NAME = 'monte-sion-tienda-v13-historial-cortes-caja132-carmela';
+const CACHE_NAME = 'monte-sion-tienda-v14-periodo-6dic-caja132-carmela';
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './jesus-cosmos.gif'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(ASSETS)));

@@ -44,3 +44,6 @@ CÓMO ACTUALIZAR EL REPOSITORIO EXISTENTE
 
 ARCHIVOS EN LA RAÍZ
 index.html, manifest.webmanifest, sw.js, icon-192.png, icon-512.png, jesus-cosmos.gif y LEEME.txt.
+
+
+ACTUALIZACION V14: La actualización conserva los registros locales existentes. Si el dispositivo tiene ventas activas del 6 de diciembre de 2026, la caja se abre desde esa fecha con fondo inicial de $132 y encargada Carmela Vicente Perez; si no tiene ventas de ese día, mantiene la fecha de periodo existente. La migración se ejecuta una sola vez por dispositivo. Antes de actualizar, exporte un respaldo desde cada celular.

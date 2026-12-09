@@ -652,75 +652,103 @@ body{min-width:320px}
   }
 
   function applyOneTime132Opening(){
-    // Migración v2: aplica apertura de $132 y encargada fija una sola vez por dispositivo.
-    // Se conserva el estado de ventas/pagos/inventarios y el periodo abierto existente.
-    const migrationKey='monteSion.cashOpening132.migration.v3';
+    // Migración v4: conserva los datos existentes y abre el periodo con $132 a nombre de Carmela.
+    // Si este dispositivo tiene ventas activas del domingo 6 de diciembre de 2026,
+    // el periodo se retrotrae a esa fecha para que dichas ventas queden dentro de la caja abierta.
+    // La migración se ejecuta una sola vez por dispositivo y nunca sustituye las ventas/pagos.
+    const migrationKey='monteSion.cashOpening132.migration.v4';
     const targetCashier='Carmela Vicente Perez';
+    const requestedSaleDate='2026-12-06';
     try{
       if(localStorage.getItem(migrationKey)==='done' || localStorage.getItem(migrationKey)==='skipped-no-existing-data') return;
-      // Aplicar la apertura especial solo a dispositivos que ya tengan movimientos guardados.
-      // Así, una instalación nueva y vacía no recibe por accidente el fondo de esta migración.
       const hasExistingRecords = (state.sales||[]).length>0 || (state.cashSessions||[]).length>0 ||
         (state.cashMovements||[]).length>0 || (state.cashReturns||[]).length>0 || (state.stockReceipts||[]).length>0;
       if(!hasExistingRecords){localStorage.setItem(migrationKey,'skipped-no-existing-data');return;}
+
       const today=localDateKey();
+      const hasSaleOnRequestedDate=(state.sales||[]).some(s=>!s.voided && saleDate(s)===requestedSaleDate);
+      const targetDate=hasSaleOnRequestedDate?requestedSaleDate:today;
       state.cashSessions=Array.isArray(state.cashSessions)?state.cashSessions:[];
       state.auditLog=Array.isArray(state.auditLog)?state.auditLog:[];
-      let session=state.cashSessions.filter(x=>!x.closedAt).sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')))[0];
-      let created=false, reopened=false;
+
+      let session=state.cashSessions.filter(x=>!x.closedAt)
+        .sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')))[0];
+      let created=false, reopened=false, dateAdjusted=false;
+
       if(!session){
-        // Si hoy ya tenía un cierre, conservarlo íntegro dentro del historial antes de reabrir.
-        session=state.cashSessions.find(x=>x.date===today&&x.closedAt);
-        if(session){
+        // En el teléfono con ventas del 6-dic, reutilizar primero el periodo de esa fecha.
+        // Si la sesión quedó cerrada, su cierre se conserva en closureHistory antes de reabrir.
+        let candidate=null;
+        if(hasSaleOnRequestedDate){
+          candidate=state.cashSessions.find(x=>x.date===requestedSaleDate) ||
+            state.cashSessions.find(x=>x.periodMode && x.date<=requestedSaleDate && String(x.closedDate||x.date)>=requestedSaleDate) ||
+            state.cashSessions.filter(x=>x.closedAt && String(x.date||'')>=requestedSaleDate && String(x.date||'')<=today)
+              .sort((a,b)=>String(a.date||'').localeCompare(String(b.date||'')))[0];
+        }else{
+          candidate=state.cashSessions.find(x=>x.date===today && x.closedAt);
+        }
+        if(candidate){
+          session=candidate;
           session.closureHistory=Array.isArray(session.closureHistory)?session.closureHistory:[];
-          session.closureHistory.push({
-            closedAt:session.closedAt,closedDate:session.closedDate||today,
-            countedCash:session.countedCash,expectedCash:session.expectedCash,
-            difference:session.difference,closingNote:session.closingNote,
-            closedBy:session.closedBy,
-            denominationCounts:JSON.parse(JSON.stringify(session.denominationCounts||{})),
-            dailyCounts:JSON.parse(JSON.stringify(session.dailyCounts||{})),
-            countedDate:session.countedDate,
-            migratedAt:new Date().toISOString(),
-            migrationNote:'Cierre anterior conservado al aplicar la apertura inicial de $132.'
-          });
-          session.closedAt=null;session.closedDate=null;session.countedCash=null;
-          session.countedDate=null;session.expectedCash=null;session.difference=null;
-          session.closingNote='';session.denominationCounts={};session.dailyCounts={};
-          session.periodMode=true;session.lastReopenedAt=new Date().toISOString();
-          session.lastReopenReason='Reapertura inicial por actualización de Monte de Sion.';
-          reopened=true;
+          if(session.closedAt){
+            session.closureHistory.push({
+              closedAt:session.closedAt,closedDate:session.closedDate||session.date,
+              countedCash:session.countedCash,expectedCash:session.expectedCash,
+              difference:session.difference,closingNote:session.closingNote,
+              closedBy:session.closedBy,
+              denominationCounts:JSON.parse(JSON.stringify(session.denominationCounts||{})),
+              dailyCounts:JSON.parse(JSON.stringify(session.dailyCounts||{})),
+              countedDate:session.countedDate,migratedAt:new Date().toISOString(),
+              migrationNote:'Cierre anterior conservado al preparar la apertura de $132.'
+            });
+            session.closedAt=null;session.closedDate=null;session.countedCash=null;
+            session.countedDate=null;session.expectedCash=null;session.difference=null;
+            session.closingNote='';session.denominationCounts={};session.dailyCounts={};
+            session.lastReopenedAt=new Date().toISOString();
+            session.lastReopenReason='Reapertura por actualización para conservar ventas existentes.';
+            reopened=true;
+          }
         }else{
           session={
-            id:uid(),date:today,periodMode:true,closedDate:null,
-            openingAmount:132,openedAt:new Date().toISOString(),
-            cashierName:targetCashier,
+            id:uid(),date:targetDate,periodMode:true,closedDate:null,
+            openingAmount:132,openedAt:new Date().toISOString(),cashierName:targetCashier,
             openingNote:'Fondo inicial de $132.00. Encargada: Carmela Vicente Perez.',
             closedAt:null,denominationCounts:{},dailyCounts:{},closureHistory:[]
           };
           state.cashSessions.push(session);created=true;
         }
       }
+
+      const previousDate=String(session.date||'');
       const previousOpening=Number(session.openingAmount)||0;
       const previousCashier=String(session.cashierName||'');
+      // Solo retrotraer el inicio cuando este dispositivo realmente tiene una venta del 6-dic.
+      // No cambiar fechas de otros dispositivos que no tengan ventas en ese día.
+      if(hasSaleOnRequestedDate && (!session.date || session.date>requestedSaleDate)){
+        session.date=requestedSaleDate;dateAdjusted=previousDate!==requestedSaleDate;
+      }
       session.openingAmount=132;
       session.cashierName=targetCashier;
       session.periodMode=true;
-      if(!session.date)session.date=today;
+      if(!session.date)session.date=targetDate;
       if(!session.openedAt)session.openedAt=new Date().toISOString();
+      if(!session.openingNote)session.openingNote='Fondo inicial de $132.00. Encargada: Carmela Vicente Perez.';
+
+      const changes=[];
+      if(Math.abs(previousOpening-132)>0.005)changes.push(`Fondo inicial actualizado de ${money(previousOpening)} a ${money(132)}.`);
+      if(previousCashier!==targetCashier)changes.push(`Encargada actualizada a ${targetCashier}.`);
+      if(dateAdjusted)changes.push(`El periodo se estableció desde el 6 de diciembre de 2026 para incluir las ventas existentes de esa fecha.`);
+
       if(created){
-        addAudit('Apertura de caja por actualización',`Fondo inicial $132.00. Encargada: ${targetCashier}. Se conservaron las ventas, pagos, inventarios y demás registros existentes.`,today);
+        addAudit('Apertura de caja por actualización',`Fondo inicial $132.00. Encargada: ${targetCashier}. Periodo desde ${dateLabel(session.date)}. Se conservaron las ventas, pagos, inventarios y demás registros existentes.`,session.date);
       }else if(reopened){
-        addAudit('Reapertura de caja por actualización',`Se reabrió el periodo con fondo inicial $132.00. Encargada: ${targetCashier}. El cierre anterior quedó guardado en el historial y se conservaron los movimientos.`,today);
-      }else{
-        const changes=[];
-        if(Math.abs(previousOpening-132)>0.005)changes.push(`Fondo inicial actualizado de ${money(previousOpening)} a ${money(132)}.`);
-        if(previousCashier!==targetCashier)changes.push(`Encargada actualizada a ${targetCashier}.`);
-        if(changes.length)addAudit('Actualización de apertura de caja',`${changes.join(' ')} Se conservaron íntegramente las ventas, pagos, inventarios, gastos, retiros y devoluciones existentes.`,today);
+        addAudit('Reapertura de caja por actualización',`Se reabrió el periodo con fondo inicial $132.00. Encargada: ${targetCashier}. El cierre anterior quedó guardado en el historial y se conservaron los movimientos.`,session.date);
+      }else if(changes.length){
+        addAudit('Actualización de apertura de caja',`${changes.join(' ')} Se conservaron íntegramente las ventas, pagos, inventarios, gastos, retiros y devoluciones existentes.`,session.date||today);
       }
       if(persist())localStorage.setItem(migrationKey,'done');
     }catch(error){
-      console.warn('No se pudo completar la configuración inicial de caja de $132:',error);
+      console.warn('No se pudo completar la configuración de caja de $132:',error);
     }
   }
 
