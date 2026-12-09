@@ -1,32 +1,43 @@
 MONTE DE SION · TIENDA — ACTUALIZACIÓN PARA GITHUB PAGES
-Versión 11 — Fondo inicial especial de $132 y conservación de datos existentes
+Versión 12 — Caja abierta con $132.00 y encargada Carmela Vicente Perez
 
-QUÉ HACE ESTA VERSIÓN
-- Conserva las funciones de la versión anterior: caja por periodos, historial de correcciones, calculadora, inventarios, ventas, pagos, corte diario y reportes.
+QUÉ INCLUYE
+- Conserva los módulos y funciones previos: menú profesional, iconografía SVG, inventarios principal y externo, personas, ventas, calculadora, pagos/adeudos, caja por periodos, gastos, retiros, devoluciones, mercancía recibida, conteo de efectivo, historial y reportes PDF.
 - Conserva la misma clave de almacenamiento local: monteSionStore.v1.
-- Incrementa la versión de caché del Service Worker para que los teléfonos reciban el index actualizado.
-- En cada dispositivo, una sola vez, asegura una caja abierta con fondo inicial de $132.00.
+- Cambia el caché del Service Worker a v12 para que GitHub Pages entregue los archivos nuevos.
+- Incluye una migración local de una sola vez por dispositivo: deja una caja abierta con fondo inicial de $132.00 y asigna como encargada a Carmela Vicente Perez.
 
-IMPORTANTE: CONSERVACIÓN DE LOS DATOS EN LOS DOS CELULARES
-1. Actualiza el MISMO repositorio y conserva la MISMA URL de GitHub Pages.
-2. No borres los datos del sitio en Chrome ni desinstales/borres el almacenamiento de la aplicación.
-3. Al abrir la versión nueva en cada celular, el sistema ejecuta una migración local única.
-4. Si ya existe una caja abierta en ese celular, conserva ventas, pagos, gastos, inventario y conteos, y ajusta el fondo inicial de esa caja a $132.00 solo una vez. El ajuste queda anotado en Historial de correcciones.
-5. Si no existe caja abierta, crea una nueva con fondo inicial de $132.00, sin borrar los registros anteriores. Si había un corte cerrado exactamente en la fecha actual, conserva el cierre anterior en su historial y lo reabre.
-6. Cada celular mantiene sus propios datos. La actualización NO mezcla las ventas del teléfono 1 con las del teléfono 2 ni sincroniza datos entre ellos. Para unir la información habría que exportar e importar respaldos por separado; no lo hagas ahora si no deseas reemplazar datos.
+PROTECCIÓN DE LOS DATOS EXISTENTES
+- En un dispositivo que ya tenga una caja abierta, se utiliza esa misma sesión y se actualizan únicamente su fondo inicial a $132.00 y el nombre de la encargada. No se borran ni reemplazan ventas, pagos, productos, inventarios, gastos, retiros, devoluciones ni conteos existentes.
+- Si hoy ya existe una sesión cerrada y no hay otra abierta, el cierre anterior se conserva dentro del historial de cierres y la sesión se reabre.
+- Si no hay sesión abierta ni un cierre de hoy que reabrir, se crea una sesión con fondo inicial de $132.00.
+- La migración v12 utiliza una clave nueva (monteSion.cashOpening132.migration.v2), por lo que también se ejecuta en teléfonos que ya aplicaron la migración v11.
+- La migración se ejecuta una sola vez en cada navegador/dispositivo. No vuelve a poner el fondo a $132 en aperturas posteriores.
+- La encargada se establece como Carmela Vicente Perez. Si cambia la encargada en el futuro, se podrá editar al hacer una nueva apertura.
+
+IMPORTANTE SOBRE LOS DOS CELULARES
+La migración es local. Al publicar esta versión en el mismo enlace, cada dispositivo que abra la aplicación por primera vez ejecutará la configuración de $132.00 y Carmela Vicente Perez. Por eso, abre la versión nueva en los dos celulares que deben recibir este cambio. Cualquier otro dispositivo que también abra esta versión por primera vez recibirá la misma apertura inicial.
+
+CADA CELULAR CONSERVA SUS PROPIOS DATOS
+La aplicación no sincroniza ni combina automáticamente datos entre celulares. La actualización mantiene los registros ya guardados en cada dispositivo, siempre que no se borren los datos del sitio ni se desinstale/limpie el almacenamiento de Chrome/PWA.
 
 CÓMO ACTUALIZAR EL REPOSITORIO EXISTENTE
-1. Extrae este ZIP.
-2. Abre el mismo repositorio de GitHub usado por Monte de Sion; NO crees otro repositorio.
-3. En la raíz del repositorio selecciona Add file → Upload files.
-4. Sube todos los archivos de esta carpeta (no subas el ZIP como archivo).
-5. Asegúrate de reemplazar index.html y sw.js en la raíz, junto con los archivos manifest/iconos/GIF.
-6. Escribe un mensaje como “Actualización caja abierta $132” y confirma con Commit changes.
-7. Conserva Settings → Pages: Deploy from a branch, main, /(root).
-8. Cuando GitHub Pages publique, abre la misma URL en cada celular. Cierra la PWA por completo y vuelve a abrirla. Si hace falta, abre la misma URL en Chrome y actualiza.
+1. Antes de actualizar, exporta un respaldo desde CADA celular y guarda cada archivo fuera del repositorio público.
+2. Extrae este ZIP.
+3. Abre el MISMO repositorio de GitHub donde ya está publicada Monte de Sion. No crees otro repositorio.
+4. En la raíz del repositorio selecciona Add file → Upload files.
+5. Sube todos los archivos de esta carpeta (no subas el ZIP como archivo).
+6. Reemplaza index.html, sw.js y los recursos manifest/iconos/GIF en la raíz.
+7. Confirma los cambios con Commit changes.
+8. Conserva Settings → Pages: Deploy from a branch, main, /(root).
+9. Cuando GitHub Pages publique, cierra completamente la PWA en cada celular y abre la misma URL. Si es necesario, abre la URL en Chrome y actualiza.
+10. Comprueba en cada celular que aparezcan las ventas anteriores, la caja abierta, el fondo de $132.00 y Carmela Vicente Perez.
 
-RESPALDO
-Antes de actualizar, exporta un respaldo desde CADA teléfono y guárdalo fuera del repositorio público. No subas nombres, ventas ni JSON de respaldo a GitHub.
+NO HACER
+- No crees un repositorio nuevo ni cambies la URL de GitHub Pages.
+- No borres los datos del sitio, no borres el almacenamiento de Chrome y no desinstales la aplicación para actualizar.
+- No subas respaldos JSON ni datos personales al repositorio público.
+- No importes el respaldo encima de datos existentes salvo que sea una recuperación deliberada: la importación puede reemplazar registros locales.
 
-ARCHIVOS EN RAÍZ
+ARCHIVOS EN LA RAÍZ
 index.html, manifest.webmanifest, sw.js, icon-192.png, icon-512.png, jesus-cosmos.gif, LEEME.txt.

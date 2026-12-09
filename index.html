@@ -7,6 +7,7 @@
   <link rel="manifest" href="./manifest.webmanifest">
   <meta name="description" content="Control personal de inventario, ventas y adeudos de la tienda de Iglesia Monte de Sion.">
   <title>Monte de Sion · Tienda</title>
+  <meta name="application-version" content="Professional icons v2">
   <style>
     :root{
       --forest:#183f3c;--forest-2:#24554f;--sage:#dce9e1;--mint:#eef5f0;
@@ -261,47 +262,164 @@
     .calc-footnote{font-size:10px;color:var(--muted);line-height:1.45;margin:9px 1px 0}
     @media(max-width:520px){.calc-keypad{gap:6px}.calc-key{min-height:42px}.calc-summary-hint{display:none}}
 
-  </style>
+  
+
+/* ===== Interfaz profesional Monte de Sion: panel lateral ===== */
+:root{--ui-bg:#f2f4f7;--ui-sidebar:#1d2938;--ui-sidebar-2:#263648;--ui-accent:#16a6a6;--ui-accent-2:#0e858b;--ui-border:#e4e9ee;--ui-text:#243344;--ui-muted:#718094}
+html,body{background:var(--ui-bg)!important;color:var(--ui-text)}
+body{min-width:320px}
+.app-shell.redesign-shell{display:flex;align-items:stretch;gap:0;width:100%;max-width:none;min-height:100vh;margin:0;padding:0!important}
+.sidebar{position:sticky;top:0;left:0;display:flex;flex-direction:column;flex:0 0 258px;width:258px;height:100vh;min-height:100vh;padding:23px 16px 18px;background:linear-gradient(180deg,#1d2938 0%,#182433 100%);color:#e7edf4;box-shadow:5px 0 24px rgba(22,35,50,.08);z-index:35;overflow-y:auto}
+.sidebar-brand{padding:2px 8px 25px;border-bottom:1px solid rgba(255,255,255,.09)}
+.sidebar .brand{gap:11px}
+.sidebar .brand-mark{height:43px;width:43px;border-radius:13px;background:#087f83;box-shadow:0 7px 18px rgba(0,0,0,.18)}
+.sidebar .brand-title{font-size:21px;color:#fff;letter-spacing:-.45px}
+.sidebar .brand-sub{font-size:9px;letter-spacing:1.55px;color:#aebdca}
+.sidebar-new-sale{width:100%;margin:21px 0 23px;border:0;border-radius:9px;padding:12px 14px;display:flex;align-items:center;gap:10px;background:#087f83;color:#fff;font:700 13px Arial, sans-serif;box-shadow:0 8px 17px rgba(0,0,0,.16);cursor:pointer;transition:.18s ease}
+.sidebar-new-sale:hover{background:#0b989b;transform:translateY(-1px)}
+.sidebar-plus{font-size:20px;line-height:15px;font-weight:500}
+.side-section-label{padding:0 10px 9px;color:#8394a6;font-size:9px;font-weight:800;letter-spacing:1.45px}
+#topNav.nav{display:flex;flex-direction:column;align-items:stretch;gap:5px;padding:0;margin:0;background:transparent;border-radius:0;overflow:visible}
+#topNav.nav button{width:100%;min-height:43px;justify-content:flex-start;gap:12px;padding:11px 12px;border-radius:8px;background:transparent;color:#c5d0dc;text-align:left;font-size:12px;font-weight:600;transition:background .16s ease,color .16s ease,transform .16s ease}
+#topNav.nav button:hover{background:rgba(255,255,255,.075);color:#fff;transform:translateX(2px)}
+#topNav.nav button.active{background:#087f83;color:#fff;box-shadow:inset 3px 0 #48d1ce,0 5px 15px rgba(0,0,0,.12)}
+#topNav.nav .nav-emoji{width:20px;display:inline-grid;place-items:center;font-size:16px;filter:saturate(.9)}
+.sidebar-spacer{flex:1;min-height:20px}
+.sidebar-footer{display:flex;align-items:center;gap:10px;padding:15px 8px 3px;border-top:1px solid rgba(255,255,255,.09);color:#d9e2ea}
+.sidebar-footer-mark{display:grid;place-items:center;width:31px;height:31px;border-radius:9px;background:rgba(22,166,166,.18);color:#6bd3d0;font-size:17px}
+.sidebar-footer strong{display:block;font-size:10px;font-weight:700}
+.sidebar-footer small{display:block;margin-top:3px;color:#92a2b2;font-size:9px}
+.workspace{min-width:0;flex:1;width:calc(100% - 258px);padding:0 clamp(22px,3vw,48px) 28px;background:var(--ui-bg)}
+.redesign-topbar{position:relative;min-height:88px;display:flex;align-items:center;justify-content:space-between;gap:22px;padding:15px 0 14px;margin:0 0 4px;border-bottom:1px solid #e5e9ee;background:transparent}
+.page-context{min-width:0}
+.page-context-kicker{font-size:9px;color:#8794a3;font-weight:800;letter-spacing:1.6px}
+.page-context-title{margin-top:3px;color:#233447;font-size:19px;font-weight:750;letter-spacing:-.3px}
+.page-context-subtitle{margin-top:2px;color:#8793a1;font-size:10px}
+.redesign-topbar .top-actions{flex:none;gap:10px}
+.redesign-topbar .date-pill{background:#e4f2f1;color:#156c70;border:1px solid #d2e9e7}
+.redesign-topbar .icon-btn{background:#fff;border:1px solid #e1e7ec;box-shadow:0 2px 7px rgba(33,48,64,.04)}
+.workspace .hero{min-height:138px;margin:20px 0 24px;padding:22px 28px;border-radius:15px;box-shadow:0 9px 25px rgba(21,39,59,.10);background-position:center 44%;}
+.workspace .hero:before{border-radius:15px;background:linear-gradient(90deg,rgba(5,18,37,.75) 0%,rgba(5,18,37,.55) 52%,rgba(5,18,37,.15) 100%)}
+.workspace .hero-kicker{font-size:9px;letter-spacing:1.7px}
+.workspace .hero h1{max-width:720px;font-size:clamp(21px,2.3vw,31px);line-height:1.18;text-shadow:0 2px 8px rgba(0,0,0,.48)}
+.workspace .hero-flower{opacity:.45}
+.workspace main{width:100%;max-width:1600px;margin:0 auto}
+.workspace .section-head{margin-top:8px;margin-bottom:18px}
+.workspace .section-head h2{color:#23384b}
+.workspace .panel,.workspace .stat-card{border:1px solid var(--ui-border);border-radius:13px;box-shadow:0 3px 12px rgba(32,48,64,.035);background:#fff}
+.workspace .panel{padding:20px}
+.workspace .stat-card{padding:18px;min-height:125px}
+.workspace .stat-icon{border-radius:10px}
+.workspace .stat-value{color:#173e4a}
+.workspace .panel-title{color:#24394b}
+.workspace .table-wrap{border-color:#e3e8ed;border-radius:10px}
+.workspace table thead th{background:#f4f6f8;color:#67788a}
+.workspace input,.workspace select,.workspace textarea{border-color:#dce3e9}
+.workspace input:focus,.workspace select:focus,.workspace textarea:focus{border-color:#16a6a6;box-shadow:0 0 0 3px rgba(22,166,166,.10)}
+.workspace .btn,.workspace button.btn{border-radius:9px}
+.workspace .btn:not(.secondary):not(.danger){background:#087f83}
+.workspace .btn:not(.secondary):not(.danger):hover{background:#096f74}
+.workspace .footer-note{margin-top:28px;padding:17px 0;border-top:1px solid #e2e7eb;color:#94a0ad}
+.bottom-nav{display:none}
+@media(max-width:1050px){.sidebar{flex-basis:224px;width:224px;padding-left:13px;padding-right:13px}.workspace{width:calc(100% - 224px);padding-left:22px;padding-right:22px}.workspace .hero h1{max-width:650px}}
+@media(max-width:850px){.app-shell.redesign-shell{display:block}.sidebar{position:relative;width:100%;height:auto;min-height:0;padding:11px 16px;display:flex;flex-direction:row;align-items:center;gap:14px;overflow:visible}.sidebar-brand{padding:0;border:0;flex:none}.sidebar .brand-mark{height:38px;width:38px}.sidebar .brand-title{font-size:17px}.sidebar .brand-sub{font-size:8px}.sidebar-new-sale{width:auto;flex:none;margin:0;padding:10px 11px;font-size:11px}.side-section-label,.sidebar-spacer,.sidebar-footer{display:none}#topNav.nav{flex:1;flex-direction:row;align-items:center;justify-content:flex-end;gap:3px;overflow-x:auto}#topNav.nav button{width:auto;min-height:38px;padding:9px 10px;font-size:10px;gap:6px}#topNav.nav .nav-emoji{width:auto;font-size:14px}.workspace{width:100%;padding:0 22px 28px}.redesign-topbar{min-height:72px}.workspace .hero{margin-top:16px}}
+@media(max-width:600px){.sidebar{display:none}.workspace{padding:0 13px 92px}.redesign-topbar{min-height:64px;padding:12px 0}.page-context-title{font-size:16px}.page-context-subtitle{display:none}.redesign-topbar .date-pill{display:none}.workspace .hero{padding:19px 16px;min-height:150px;margin:13px 0 18px}.workspace .hero h1{font-size:clamp(17px,4.8vw,23px);max-width:72%}.bottom-nav{display:grid}.workspace .panel{padding:15px}}
+@media(prefers-reduced-motion:reduce){.sidebar-new-sale,.nav button{transition:none!important}.workspace .view.active{animation:none!important}}
+
+
+/* Iconografía profesional: trazos uniformes, estilo de panel administrativo */
+.nav-icon{width:20px;height:20px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 20px;color:#9eacba}
+.nav-icon svg{width:18px;height:18px;display:block;stroke:currentColor;transition:color .16s ease,transform .16s ease}
+#topNav.nav button:hover .nav-icon{color:#dce8f1}
+#topNav.nav button.active .nav-icon{color:#ffffff}
+.bottom-nav .nav-icon{width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center}
+.bottom-nav .nav-icon svg{width:19px;height:19px;display:block}
+.bottom-nav button.active .nav-icon{color:#087f83}
+.stat-icon svg,.quick-icon svg,.sidebar-plus svg,.sidebar-footer-mark svg{width:19px;height:19px;display:block;stroke:currentColor}
+.stat-icon{color:#087f83}
+.quick-icon{color:#087f83}
+.sidebar-plus{display:inline-flex;align-items:center;justify-content:center;line-height:1}
+.sidebar-plus svg{width:18px;height:18px}
+.sidebar-footer-mark svg{width:17px;height:17px}
+
+
+/* Iconografía profesional de categorías de inventario */
+.product-category-icon{display:inline-grid!important;place-items:center;flex:none;border:1px solid rgba(42,62,56,.08);box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 2px 5px rgba(31,48,42,.035)}
+.product-category-icon .category-svg{display:block;width:20px;height:20px;stroke:currentColor;fill:none}
+.product-dot.product-category-icon{width:38px;height:38px;border-radius:12px;font-size:0}
+.pick-icon.product-category-icon{width:38px;height:38px;border-radius:12px;font-size:0}
+.product-category-icon.cat-snacks{color:#a8672d;background:linear-gradient(145deg,#fff8ef,#f7ead9)}
+.product-category-icon.cat-cookies{color:#93633b;background:linear-gradient(145deg,#fff8ee,#f2e5d6)}
+.product-category-icon.cat-water{color:#2581b4;background:linear-gradient(145deg,#f0faff,#dceff9)}
+.product-category-icon.cat-drinks{color:#347e9a;background:linear-gradient(145deg,#f0fbfc,#dceff0)}
+.product-category-icon.cat-bakery{color:#a87536;background:linear-gradient(145deg,#fff9ed,#f4ead5)}
+.product-category-icon.cat-candy{color:#a34f85;background:linear-gradient(145deg,#fff4fb,#f4e4f0)}
+.product-category-icon.cat-other{color:#617b72;background:linear-gradient(145deg,#f5faf7,#e6efea)}
+
+/* Mejora de contraste: texto blanco en el botón Pago completo */
+.workspace .pay-input-row .pay-full-btn,
+.workspace .pay-full-btn {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff;
+}
+.workspace .pay-input-row .pay-full-btn:hover,
+.workspace .pay-full-btn:hover {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff;
+}
+.workspace .pay-input-row .pay-full-btn:focus-visible,
+.workspace .pay-full-btn:focus-visible {
+  outline: 3px solid rgba(8, 127, 131, .25);
+  outline-offset: 2px;
+}
+</style>
 </head>
 <body>
-<div class="app-shell">
-  <header class="topbar">
-    <div class="brand">
+<div class="app-shell redesign-shell">
+  <aside class="sidebar" aria-label="Navegación principal">
+    <div class="sidebar-brand"> <div class="brand">
       <div class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M7 8h10M5 21h14"/><path d="M7 8 4 13h6L7 8Zm10 0-3 5h6l-3-5Z" opacity=".0"/></svg></div>
       <div><div class="brand-title">Monte de Sion</div><div class="brand-sub">Control de tienda</div></div>
-    </div>
-    <div class="top-actions"><span class="date-pill" id="todayPill"></span><button class="icon-btn" id="backupBtn" title="Respaldo de datos" aria-label="Respaldo de datos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-4-4 4 4 4-4M4 17v3h16v-3"/></svg></button></div>
-  </header>
-  <section class="hero">
+    </div></div>
+    <button class="sidebar-new-sale" data-goto="ventas"><span class="sidebar-plus"><svg class="ui-line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg></span><span>Nueva venta</span></button>
+    <div class="side-section-label">MENÚ PRINCIPAL</div>
+    <nav class="nav" id="topNav" aria-label="Secciones">
+    <button class="active" data-view="inicio"><span class="nav-icon"><svg class="ui-line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7"/><path d="M5 9v11h14V9M9 20v-6h6v6"/></svg></span>Inicio</button>
+    <button data-view="ventas"><span class="nav-icon"><svg class="ui-line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h8l4 4v14H7z"/><path d="M15 3v5h4M10 12h6M10 16h6"/></svg></span>Ventas</button>
+    <button data-view="inventario"><span class="nav-icon"><svg class="ui-line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z"/><path d="m4.5 7.7 7.5 4.4 7.5-4.4M12 21v-9"/></svg></span>Inventario</button>
+    <button data-view="inventario-externo"><span class="nav-icon"><svg class="ui-line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18M4.5 7.5h15M4.5 16.5h15"/></svg></span>Inventario externo</button>
+    <button data-view="personas"><span class="nav-icon"><svg class="ui-line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 20v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 18.5V20"/><circle cx="10" cy="8" r="3.2"/><path d="M20 20v-1.5a3.5 3.5 0 0 0-2.7-3.4M16.5 4.9a3.2 3.2 0 0 1 0 6.2"/></svg></span>Hermanos</button>
+    <button data-view="corte"><span class="nav-icon"><svg class="ui-line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5M4 19h17"/><rect x="7" y="11" width="3" height="6" rx=".6"/><rect x="13" y="7" width="3" height="10" rx=".6"/><rect x="19" y="4" width="2" height="13" rx=".5"/></svg></span>Corte diario</button>
+  </nav>
+    <div class="sidebar-spacer"></div>
+    <div class="sidebar-footer"><span class="sidebar-footer-mark"><svg class="ui-line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7"/><path d="M5 9v11h14V9M9 20v-6h6v6"/></svg></span><span><strong>Iglesia Monte de Sion</strong><small>Control interno de la tienda</small></span></div>
+  </aside>
+  <div class="workspace">
+    <header class="topbar redesign-topbar">
+      <div class="page-context"><div class="page-context-kicker">IGLESIA MONTE DE SION</div><div class="page-context-title" id="currentPageTitle">Panel de control</div><div class="page-context-subtitle">Administración de ventas, inventarios y caja</div></div>
+      <div class="top-actions"><span class="date-pill" id="todayPill"></span><button class="icon-btn" id="backupBtn" title="Respaldo de datos" aria-label="Respaldo de datos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-4-4 4 4 4-4M4 17v3h16v-3"/></svg></button></div>
+    </header>
+    <section class="hero">
     <div class="hero-kicker">Colosenses 3:23 · Iglesia Monte de Sion</div>
     <h1>“Y todo lo que hagáis, hacedlo de corazón, como para el Señor y no para los hombres.”</h1>
     <div class="hero-flower" aria-hidden="true">✦</div>
   </section>
-  <nav class="nav" id="topNav" aria-label="Secciones">
-    <button class="active" data-view="inicio"><span class="nav-emoji">⌂</span>Inicio</button>
-    <button data-view="ventas"><span class="nav-emoji">🧾</span>Ventas</button>
-    <button data-view="inventario"><span class="nav-emoji">📦</span>Inventario</button>
-    <button data-view="inventario-externo"><span class="nav-emoji">🌐</span>Inventario externo</button>
-    <button data-view="personas"><span class="nav-emoji">👥</span>Hermanos</button>
-    <button data-view="corte"><span class="nav-emoji">📊</span>Corte diario</button>
-  </nav>
-
-  <main>
+    <main>
     <section class="view active" id="view-inicio">
       <div class="section-head"><div><div class="eyebrow">Resumen general</div><h2>Bienvenida</h2><p class="section-desc">Así va la tienda el día de hoy.</p></div><button class="btn" data-goto="ventas">＋ Nueva venta</button></div>
       <div class="stats-grid">
-        <article class="stat-card"><div class="stat-top"><span class="stat-label">Ventas de hoy</span><span class="stat-icon">🛍️</span></div><div class="stat-value" id="dashSales">$0.00</div><div class="stat-note" id="dashSalesNote">0 ventas registradas</div></article>
-        <article class="stat-card"><div class="stat-top"><span class="stat-label">Cobrado hoy</span><span class="stat-icon">💚</span></div><div class="stat-value" id="dashCollected">$0.00</div><div class="stat-note">Pagos recibidos durante el día</div></article>
-        <article class="stat-card"><div class="stat-top"><span class="stat-label">Por cobrar</span><span class="stat-icon">🧮</span></div><div class="stat-value" id="dashDebt">$0.00</div><div class="stat-note" id="dashDebtNote">0 cuentas pendientes</div></article>
-        <article class="stat-card"><div class="stat-top"><span class="stat-label">Productos activos</span><span class="stat-icon">📦</span></div><div class="stat-value" id="dashProducts">0</div><div class="stat-note" id="dashLowNote">Inventario disponible</div></article>
+        <article class="stat-card"><div class="stat-top"><span class="stat-label">Ventas de hoy</span><span class="stat-icon"><svg class="ui-line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l1 12H4L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/><path d="M8 12h.01M16 12h.01"/></svg></span></div><div class="stat-value" id="dashSales">$0.00</div><div class="stat-note" id="dashSalesNote">0 ventas registradas</div></article>
+        <article class="stat-card"><div class="stat-top"><span class="stat-label">Cobrado hoy</span><span class="stat-icon"><svg class="ui-line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 8.8c0 5.2-8.8 11-8.8 11s-8.8-5.8-8.8-11A4.8 4.8 0 0 1 12 6.2a4.8 4.8 0 0 1 8.8 2.6Z"/></svg></span></div><div class="stat-value" id="dashCollected">$0.00</div><div class="stat-note">Pagos recibidos durante el día</div></article>
+        <article class="stat-card"><div class="stat-top"><span class="stat-label">Por cobrar</span><span class="stat-icon"><svg class="ui-line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2M14 11h2M8 15h2M14 15h2M8 18h2M14 18h2"/></svg></span></div><div class="stat-value" id="dashDebt">$0.00</div><div class="stat-note" id="dashDebtNote">0 cuentas pendientes</div></article>
+        <article class="stat-card"><div class="stat-top"><span class="stat-label">Productos activos</span><span class="stat-icon"><svg class="ui-line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z"/><path d="m4.5 7.7 7.5 4.4 7.5-4.4M12 21v-9"/></svg></span></div><div class="stat-value" id="dashProducts">0</div><div class="stat-note" id="dashLowNote">Inventario disponible</div></article>
       </div>
       <div class="dashboard-grid">
         <section class="panel"><div class="panel-head"><h3 class="panel-title">Movimientos recientes</h3><button class="link-btn" data-goto="corte">Ver corte →</button></div><div class="list" id="recentSales"></div></section>
         <section class="panel"><div class="panel-head"><h3 class="panel-title">Accesos rápidos</h3></div><div class="quick-grid">
-          <button class="quick-action" data-goto="ventas"><span class="quick-icon">🧾</span><span><strong>Registrar venta</strong><small>Agregar productos</small></span></button>
-          <button class="quick-action" data-action="new-product"><span class="quick-icon">🥨</span><span><strong>Nuevo producto</strong><small>Actualizar inventario</small></span></button>
-          <button class="quick-action" data-action="new-person"><span class="quick-icon">👤</span><span><strong>Nueva persona</strong><small>Agregar persona</small></span></button>
-          <button class="quick-action" data-goto="corte"><span class="quick-icon">📊</span><span><strong>Ver corte diario</strong><small>Consultar ventas</small></span></button>
+          <button class="quick-action" data-goto="ventas"><span class="quick-icon"><svg class="ui-line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h8l4 4v14H7z"/><path d="M15 3v5h4M10 12h6M10 16h6"/></svg></span><span><strong>Registrar venta</strong><small>Agregar productos</small></span></button>
+          <button class="quick-action" data-action="new-product"><span class="quick-icon"><svg class="ui-line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z"/><path d="m4.5 7.7 7.5 4.4 7.5-4.4M12 21v-9"/></svg></span><span><strong>Nuevo producto</strong><small>Actualizar inventario</small></span></button>
+          <button class="quick-action" data-action="new-person"><span class="quick-icon"><svg class="ui-line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.2"/><path d="M5 20a7 7 0 0 1 14 0"/></svg></span><span><strong>Nueva persona</strong><small>Agregar persona</small></span></button>
+          <button class="quick-action" data-goto="corte"><span class="quick-icon"><svg class="ui-line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5M4 19h17"/><rect x="7" y="11" width="3" height="6" rx=".6"/><rect x="13" y="7" width="3" height="10" rx=".6"/><rect x="19" y="4" width="2" height="13" rx=".5"/></svg></span><span><strong>Ver corte diario</strong><small>Consultar ventas</small></span></button>
         </div><div id="lowStockBox" class="notice hidden"></div></section>
       </div>
     </section>
@@ -412,16 +530,17 @@
       <div class="notice">“Vendido” corresponde al valor de las compras registradas; “Cobrado” suma los pagos y abonos efectivamente recibidos. La caja permanece abierta durante el periodo que decidas; el efectivo esperado se calcula acumulando fondo inicial + cobros − gastos − retiros − reembolsos desde la apertura. El conteo físico debe coincidir con ese resultado.</div>
     </section>
   </main>
-  <div class="footer-note">Monte de Sion · Control interno de la tienda</div>
+    <div class="footer-note">Monte de Sion · Control interno de la tienda</div>
+  </div>
 </div>
 
 <nav class="bottom-nav" id="bottomNav" aria-label="Navegación móvil">
-  <button class="active" data-view="inicio"><span class="nav-emoji">⌂</span>Inicio</button>
-  <button data-view="ventas"><span class="nav-emoji">🧾</span>Ventas</button>
-  <button data-view="inventario"><span class="nav-emoji">📦</span>Stock</button>
-  <button data-view="inventario-externo"><span class="nav-emoji">🌐</span>Externo</button>
-  <button data-view="personas"><span class="nav-emoji">👥</span>Hermanos</button>
-  <button data-view="corte"><span class="nav-emoji">📊</span>Corte</button>
+  <button class="active" data-view="inicio"><span class="nav-icon"><svg class="ui-line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7"/><path d="M5 9v11h14V9M9 20v-6h6v6"/></svg></span>Inicio</button>
+  <button data-view="ventas"><span class="nav-icon"><svg class="ui-line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h8l4 4v14H7z"/><path d="M15 3v5h4M10 12h6M10 16h6"/></svg></span>Ventas</button>
+  <button data-view="inventario"><span class="nav-icon"><svg class="ui-line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z"/><path d="m4.5 7.7 7.5 4.4 7.5-4.4M12 21v-9"/></svg></span>Stock</button>
+  <button data-view="inventario-externo"><span class="nav-icon"><svg class="ui-line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18M4.5 7.5h15M4.5 16.5h15"/></svg></span>Externo</button>
+  <button data-view="personas"><span class="nav-icon"><svg class="ui-line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 20v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 18.5V20"/><circle cx="10" cy="8" r="3.2"/><path d="M20 20v-1.5a3.5 3.5 0 0 0-2.7-3.4M16.5 4.9a3.2 3.2 0 0 1 0 6.2"/></svg></span>Hermanos</button>
+  <button data-view="corte"><span class="nav-icon"><svg class="ui-line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5M4 19h17"/><rect x="7" y="11" width="3" height="6" rx=".6"/><rect x="13" y="7" width="3" height="10" rx=".6"/><rect x="19" y="4" width="2" height="13" rx=".5"/></svg></span>Corte</button>
 </nav>
 
 <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
@@ -437,7 +556,18 @@
   const STORE_KEY = 'monteSionStore.v1';
   const EXTERNAL_OPTION = '__external__';
   const CATEGORIES = ['Botanas','Galletas','Agua','Refrescos','Panadería','Dulces','Otros'];
-  const EMOJIS = {'Botanas':'🥨','Galletas':'🍪','Agua':'💧','Refrescos':'🥤','Panadería':'🍞','Dulces':'🍬','Otros':'🛍️'};
+  const CATEGORY_ICON_PATHS = {
+    'Botanas': '<path d="M7 4.8h10l2 14.4H5L7 4.8Z"/><path d="M7.5 8.2h9M9 4.8V3.5h6v1.3M9 12.1h.01M12 14.2h.01M15 11.8h.01"/>',
+    'Galletas': '<path d="M19.2 13.1A7.6 7.6 0 0 1 10.9 21 7.7 7.7 0 1 1 18.8 9.7a2.6 2.6 0 0 0 .4 3.4Z"/><path d="M8.2 9.2h.01M12 7.4h.01M14.7 12h.01M9.9 15.6h.01"/>',
+    'Agua': '<path d="M12 3.2S5.5 10.1 5.5 14.3a6.5 6.5 0 0 0 13 0C18.5 10.1 12 3.2 12 3.2Z"/><path d="M9 15.1a3.2 3.2 0 0 0 3.2 3.1"/>',
+    'Refrescos': '<path d="M9 3h6v2.2l1 1.4v2.1l1.2 2v9.1H6.8v-9.1l1.2-2V6.6l1-1.4V3Z"/><path d="M9 5.2h6M7.3 11.2h9.4M9 14.3h6"/>',
+    'Panadería': '<path d="M4 13.2c0-4.5 3.2-7.4 8-7.4s8 2.9 8 7.4v4.1c0 1-.8 1.7-1.8 1.7H5.8c-1 0-1.8-.7-1.8-1.7v-4.1Z"/><path d="M8.2 8.4c-.7 1-1 2-1 3M12 7.5c-.6 1-.8 2-.8 3M15.8 8.4c.7 1 1 2 1 3"/>',
+    'Dulces': '<path d="m7.2 9.2-3.7-2v9.6l3.7-2M16.8 9.2l3.7-2v9.6l-3.7-2"/><rect x="7.2" y="7.4" width="9.6" height="9.2" rx="2.1"/><path d="M10 10.2h4M10 13.8h4"/>',
+    'Otros': '<path d="m12 3.5 8 4.2v8.6l-8 4.2-8-4.2V7.7l8-4.2Z"/><path d="m4.4 7.9 7.6 4 7.6-4M12 11.9v8.2M8.1 5.6l7.8 4.1"/>'
+  };
+  const CATEGORY_ICON_CLASS = {'Botanas':'snacks','Galletas':'cookies','Agua':'water','Refrescos':'drinks','Panadería':'bakery','Dulces':'candy','Otros':'other'};
+  const categoryIcon = (category) => `<svg class="category-svg" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">${CATEGORY_ICON_PATHS[category]||CATEGORY_ICON_PATHS['Otros']}</svg>`;
+  const categoryIconClass = (category) => CATEGORY_ICON_CLASS[category]||'other';
   const $ = (id) => document.getElementById(id);
   const money = (n) => new Intl.NumberFormat('es-MX',{style:'currency',currency:'MXN'}).format(Number(n)||0);
   const localDateKey = (d=new Date()) => {const x=new Date(d);return `${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,'0')}-${String(x.getDate()).padStart(2,'0')}`};
@@ -522,7 +652,10 @@
   }
 
   function applyOneTime132Opening(){
-    const migrationKey='monteSion.cashOpening132.migration.v1';
+    // Migración v2: aplica apertura de $132 y encargada fija una sola vez por dispositivo.
+    // Se conserva el estado de ventas/pagos/inventarios y el periodo abierto existente.
+    const migrationKey='monteSion.cashOpening132.migration.v2';
+    const targetCashier='Carmela Vicente Perez';
     try{
       if(localStorage.getItem(migrationKey)==='done') return;
       const today=localDateKey();
@@ -531,7 +664,7 @@
       let session=state.cashSessions.filter(x=>!x.closedAt).sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')))[0];
       let created=false, reopened=false;
       if(!session){
-        // If a period for today was already closed, preserve its closure in the history and reopen it.
+        // Si hoy ya tenía un cierre, conservarlo íntegro dentro del historial antes de reabrir.
         session=state.cashSessions.find(x=>x.date===today&&x.closedAt);
         if(session){
           session.closureHistory=Array.isArray(session.closureHistory)?session.closureHistory:[];
@@ -544,7 +677,7 @@
             dailyCounts:JSON.parse(JSON.stringify(session.dailyCounts||{})),
             countedDate:session.countedDate,
             migratedAt:new Date().toISOString(),
-            migrationNote:'Cierre anterior conservado al habilitar el periodo abierto con fondo inicial de $132.'
+            migrationNote:'Cierre anterior conservado al aplicar la apertura inicial de $132.'
           });
           session.closedAt=null;session.closedDate=null;session.countedCash=null;
           session.countedDate=null;session.expectedCash=null;session.difference=null;
@@ -556,25 +689,29 @@
           session={
             id:uid(),date:today,periodMode:true,closedDate:null,
             openingAmount:132,openedAt:new Date().toISOString(),
-            cashierName:'Encargado/a de tienda',
-            openingNote:'Fondo inicial de $132 establecido en la actualización. Los registros anteriores se conservaron.',
+            cashierName:targetCashier,
+            openingNote:'Fondo inicial de $132.00. Encargada: Carmela Vicente Perez.',
             closedAt:null,denominationCounts:{},dailyCounts:{},closureHistory:[]
           };
           state.cashSessions.push(session);created=true;
         }
       }
-      const previous=Number(session.openingAmount)||0;
+      const previousOpening=Number(session.openingAmount)||0;
+      const previousCashier=String(session.cashierName||'');
       session.openingAmount=132;
+      session.cashierName=targetCashier;
       session.periodMode=true;
       if(!session.date)session.date=today;
       if(!session.openedAt)session.openedAt=new Date().toISOString();
-      if(!session.cashierName)session.cashierName='Encargado/a de tienda';
       if(created){
-        addAudit('Apertura de caja por actualización','Fondo inicial $132.00. Se conservaron las ventas, pagos, inventarios y demás registros existentes.',today);
+        addAudit('Apertura de caja por actualización',`Fondo inicial $132.00. Encargada: ${targetCashier}. Se conservaron las ventas, pagos, inventarios y demás registros existentes.`,today);
       }else if(reopened){
-        addAudit('Reapertura de caja por actualización','Se reabrió el periodo con fondo inicial $132.00. El cierre anterior quedó guardado en el historial; se conservaron los movimientos.',today);
-      }else if(Math.abs(previous-132)>0.005){
-        addAudit('Ajuste de fondo inicial por actualización',`Fondo inicial actualizado de ${money(previous)} a ${money(132)} según lo solicitado. Las ventas y pagos existentes se conservaron.`,today);
+        addAudit('Reapertura de caja por actualización',`Se reabrió el periodo con fondo inicial $132.00. Encargada: ${targetCashier}. El cierre anterior quedó guardado en el historial y se conservaron los movimientos.`,today);
+      }else{
+        const changes=[];
+        if(Math.abs(previousOpening-132)>0.005)changes.push(`Fondo inicial actualizado de ${money(previousOpening)} a ${money(132)}.`);
+        if(previousCashier!==targetCashier)changes.push(`Encargada actualizada a ${targetCashier}.`);
+        if(changes.length)addAudit('Actualización de apertura de caja',`${changes.join(' ')} Se conservaron íntegramente las ventas, pagos, inventarios, gastos, retiros y devoluciones existentes.`,today);
       }
       if(persist())localStorage.setItem(migrationKey,'done');
     }catch(error){
@@ -834,6 +971,7 @@
   }
 
   function showView(view){
+    const pageTitles={inicio:'Panel de control',ventas:'Registro de ventas',inventario:'Inventario principal','inventario-externo':'Inventario externo',personas:'Directorio de la iglesia',corte:'Corte de caja'};const pageTitle=$('currentPageTitle');if(pageTitle)pageTitle.textContent=pageTitles[view]||'Monte de Sion';
     document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id==='view-'+view));
     document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===view));
     if(view==='ventas')renderSales();if(view==='inventario')renderInventory('main');if(view==='inventario-externo')renderInventory('external');if(view==='personas')renderPeople();if(view==='corte')renderReport();if(view==='inicio')renderDashboard();
@@ -868,7 +1006,7 @@
     $('productsSourceLabel').textContent=type==='external'?'Productos disponibles · Inventario externo':'Productos disponibles · Inventario principal';
     const list=products.filter(p=>p.name.toLowerCase().includes(q)||p.category.toLowerCase().includes(q)||(p.brand||'').toLowerCase().includes(q)||productExtra(p).toLowerCase().includes(q));
     const emptyText=type==='external'?'No hay productos en Inventario externo. Registra productos en ese apartado.':'No hay productos que coincidan. Registra productos en Inventario.';
-    $('productsPicker').innerHTML=list.length?list.map(p=>`<button class="pick-card" data-add-product="${esc(p.id)}" data-inventory="${type}" ${Number(p.stock)<=0?'disabled':''}><span class="pick-icon">${EMOJIS[p.category]||'🛍️'}</span><span class="pick-info"><strong>${esc(p.name)}</strong><small>${money(p.price)} · ${p.stock} disponibles</small>${productExtra(p)?`<small class="product-meta">${esc(productExtra(p))}</small>`:''}</span></button>`).join(''):`<div class="empty" style="grid-column:1/-1">${emptyText}</div>`;
+    $('productsPicker').innerHTML=list.length?list.map(p=>`<button class="pick-card" data-add-product="${esc(p.id)}" data-inventory="${type}" ${Number(p.stock)<=0?'disabled':''}><span class="pick-icon product-category-icon cat-${categoryIconClass(p.category)}">${categoryIcon(p.category)}</span><span class="pick-info"><strong>${esc(p.name)}</strong><small>${money(p.price)} · ${p.stock} disponibles</small>${productExtra(p)?`<small class="product-meta">${esc(productExtra(p))}</small>`:''}</span></button>`).join(''):`<div class="empty" style="grid-column:1/-1">${emptyText}</div>`;
   }
   function renderCart(){
     const container=$('cartItems');
@@ -898,7 +1036,7 @@
     const q=$(searchId).value.trim().toLowerCase();const cat=$(categoryId).value;
     const filtered=products.filter(p=>(p.name.toLowerCase().includes(q)||p.category.toLowerCase().includes(q)||(p.brand||'').toLowerCase().includes(q)||productExtra(p).toLowerCase().includes(q))&&(!cat||p.category===cat)&&(filter==='all'||(filter==='low'&&Number(p.stock)>0&&Number(p.stock)<=Number(p.minStock||0))||(filter==='out'&&Number(p.stock)<=0)));
     $(categoryId).innerHTML='<option value="">Todas las categorías</option>'+[...new Set(products.map(p=>p.category))].sort().map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join('');if(cat)$(categoryId).value=cat;
-    $(bodyId).innerHTML=filtered.length?filtered.map(p=>`<tr><td><div class="table-name"><span class="product-dot">${EMOJIS[p.category]||'🛍️'}</span><div><strong>${esc(p.name)}</strong><div class="subtle">${productExtra(p)?`${esc(productExtra(p))} · `:''}Mínimo: ${p.minStock||0}</div></div></div></td><td>${esc(p.category)}</td><td><strong>${money(p.price)}</strong></td><td>${p.stock}</td><td>${Number(p.stock)<=0?'<span class="tag low">Agotado</span>':Number(p.stock)<=Number(p.minStock||0)?'<span class="tag debt">Pocas piezas</span>':'<span class="tag paid">Disponible</span>'}</td><td><div class="table-actions"><button class="link-btn" data-edit-product="${esc(p.id)}" data-inventory="${type}">Editar</button><button class="link-btn danger-text" data-delete-product="${esc(p.id)}" data-inventory="${type}">Eliminar</button></div></td></tr>`).join(''):'<tr><td colspan="6"><div class="empty">No hay productos en esta vista. Agrega el primero con “Agregar”.</div></td></tr>';
+    $(bodyId).innerHTML=filtered.length?filtered.map(p=>`<tr><td><div class="table-name"><span class="product-dot product-category-icon cat-${categoryIconClass(p.category)}">${categoryIcon(p.category)}</span><div><strong>${esc(p.name)}</strong><div class="subtle">${productExtra(p)?`${esc(productExtra(p))} · `:''}Mínimo: ${p.minStock||0}</div></div></div></td><td>${esc(p.category)}</td><td><strong>${money(p.price)}</strong></td><td>${p.stock}</td><td>${Number(p.stock)<=0?'<span class="tag low">Agotado</span>':Number(p.stock)<=Number(p.minStock||0)?'<span class="tag debt">Pocas piezas</span>':'<span class="tag paid">Disponible</span>'}</td><td><div class="table-actions"><button class="link-btn" data-edit-product="${esc(p.id)}" data-inventory="${type}">Editar</button><button class="link-btn danger-text" data-delete-product="${esc(p.id)}" data-inventory="${type}">Eliminar</button></div></td></tr>`).join(''):'<tr><td colspan="6"><div class="empty">No hay productos en esta vista. Agrega el primero con “Agregar”.</div></td></tr>';
   }
 
   function renderPeople(){
