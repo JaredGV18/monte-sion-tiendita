@@ -1,43 +1,46 @@
 MONTE DE SION · TIENDA — ACTUALIZACIÓN PARA GITHUB PAGES
-Versión 12 — Caja abierta con $132.00 y encargada Carmela Vicente Perez
+Versión 13 — Historial de cortes con opción Eliminar + apertura especial de $132.00 / Carmela Vicente Perez
 
 QUÉ INCLUYE
-- Conserva los módulos y funciones previos: menú profesional, iconografía SVG, inventarios principal y externo, personas, ventas, calculadora, pagos/adeudos, caja por periodos, gastos, retiros, devoluciones, mercancía recibida, conteo de efectivo, historial y reportes PDF.
-- Conserva la misma clave de almacenamiento local: monteSionStore.v1.
-- Cambia el caché del Service Worker a v12 para que GitHub Pages entregue los archivos nuevos.
-- Incluye una migración local de una sola vez por dispositivo: deja una caja abierta con fondo inicial de $132.00 y asigna como encargada a Carmela Vicente Perez.
+- Conserva el diseño profesional y todos los módulos anteriores.
+- Inventario principal y externo, categorías, presentaciones y empresas de bebidas.
+- Registro de hermanos, hermanas, pastoras y personas externas.
+- Ventas, pagos, abonos, adeudos, calculadora y botón Pago completo con texto blanco.
+- Caja por periodos, fondo inicial, gastos, retiros, devoluciones, entradas de mercancía, conteo por denominaciones y cierre/reapertura.
+- Historial de cortes con Reiniciar y Eliminar (oculta la fila del historial sin borrar movimientos contables).
+- Historial de correcciones con eliminación individual de entradas.
+- Reportes PDF directos y exportación/respaldos.
+- Iconos profesionales del menú y de productos; banner animado JESUS.
+- Conserva la misma clave de almacenamiento: monteSionStore.v1.
 
-PROTECCIÓN DE LOS DATOS EXISTENTES
-- En un dispositivo que ya tenga una caja abierta, se utiliza esa misma sesión y se actualizan únicamente su fondo inicial a $132.00 y el nombre de la encargada. No se borran ni reemplazan ventas, pagos, productos, inventarios, gastos, retiros, devoluciones ni conteos existentes.
-- Si hoy ya existe una sesión cerrada y no hay otra abierta, el cierre anterior se conserva dentro del historial de cierres y la sesión se reabre.
-- Si no hay sesión abierta ni un cierre de hoy que reabrir, se crea una sesión con fondo inicial de $132.00.
-- La migración v12 utiliza una clave nueva (monteSion.cashOpening132.migration.v2), por lo que también se ejecuta en teléfonos que ya aplicaron la migración v11.
-- La migración se ejecuta una sola vez en cada navegador/dispositivo. No vuelve a poner el fondo a $132 en aperturas posteriores.
-- La encargada se establece como Carmela Vicente Perez. Si cambia la encargada en el futuro, se podrá editar al hacer una nueva apertura.
+APERTURA ESPECIAL EN DISPOSITIVOS QUE YA TIENEN REGISTROS
+- Una migración local nueva (v3) se ejecuta una sola vez en cada navegador/dispositivo que ya tenga movimientos guardados (ventas, periodos de caja, gastos/retiros, devoluciones o entradas de mercancía).
+- En ese dispositivo utiliza la sesión abierta si existe y cambia únicamente el fondo inicial a $132.00, el nombre de la encargada a Carmela Vicente Perez y mantiene el modo de caja por periodo.
+- Si no hay sesión abierta pero existe un cierre de hoy, guarda los datos de ese cierre en el historial interno y reabre el periodo, conservando ventas y movimientos.
+- Si hay datos previos pero ninguna caja abierta ni cierre de hoy, crea una nueva caja abierta con $132.00 y Carmela Vicente Perez.
+- No elimina ventas, pagos, productos, inventarios, gastos, retiros, devoluciones, ni los registros de auditoría. Si cambia el fondo o la encargada, agrega una anotación al historial de correcciones.
+- En instalaciones nuevas sin movimientos existentes, la migración se marca como omitida y NO abre automáticamente una caja de $132.00.
+- La clave v3 permite que la migración vuelva a ejecutarse una vez incluso en teléfonos que ya habían aplicado la migración v2 de la versión 12. Después no vuelve a modificar aperturas futuras.
 
-IMPORTANTE SOBRE LOS DOS CELULARES
-La migración es local. Al publicar esta versión en el mismo enlace, cada dispositivo que abra la aplicación por primera vez ejecutará la configuración de $132.00 y Carmela Vicente Perez. Por eso, abre la versión nueva en los dos celulares que deben recibir este cambio. Cualquier otro dispositivo que también abra esta versión por primera vez recibirá la misma apertura inicial.
+IMPORTANTE SOBRE LOS CELULARES
+- La aplicación guarda los datos localmente en cada dispositivo. GitHub Pages distribuye el código, pero NO sincroniza ni combina ventas entre celulares.
+- Actualiza usando la misma URL y el mismo repositorio de GitHub Pages. No borres los datos del sitio ni desinstales la PWA para actualizar.
+- El cambio especial de $132/Carmela se aplica a cada navegador que ya tenga movimientos guardados y cargue esta versión por primera vez. No es posible identificar desde el sitio cuáles son exactamente dos celulares sin un identificador individual o una acción manual en cada equipo.
 
-CADA CELULAR CONSERVA SUS PROPIOS DATOS
-La aplicación no sincroniza ni combina automáticamente datos entre celulares. La actualización mantiene los registros ya guardados en cada dispositivo, siempre que no se borren los datos del sitio ni se desinstale/limpie el almacenamiento de Chrome/PWA.
+ANTES DE ACTUALIZAR
+1. Exporta un respaldo desde CADA celular por separado y guarda los archivos fuera del repositorio.
+2. No subas esos respaldos al repositorio público.
+3. Si alguno de los celulares no puede perder ninguna información, verifica su respaldo antes de continuar.
 
 CÓMO ACTUALIZAR EL REPOSITORIO EXISTENTE
-1. Antes de actualizar, exporta un respaldo desde CADA celular y guarda cada archivo fuera del repositorio público.
-2. Extrae este ZIP.
-3. Abre el MISMO repositorio de GitHub donde ya está publicada Monte de Sion. No crees otro repositorio.
-4. En la raíz del repositorio selecciona Add file → Upload files.
-5. Sube todos los archivos de esta carpeta (no subas el ZIP como archivo).
-6. Reemplaza index.html, sw.js y los recursos manifest/iconos/GIF en la raíz.
-7. Confirma los cambios con Commit changes.
-8. Conserva Settings → Pages: Deploy from a branch, main, /(root).
-9. Cuando GitHub Pages publique, cierra completamente la PWA en cada celular y abre la misma URL. Si es necesario, abre la URL en Chrome y actualiza.
-10. Comprueba en cada celular que aparezcan las ventas anteriores, la caja abierta, el fondo de $132.00 y Carmela Vicente Perez.
-
-NO HACER
-- No crees un repositorio nuevo ni cambies la URL de GitHub Pages.
-- No borres los datos del sitio, no borres el almacenamiento de Chrome y no desinstales la aplicación para actualizar.
-- No subas respaldos JSON ni datos personales al repositorio público.
-- No importes el respaldo encima de datos existentes salvo que sea una recuperación deliberada: la importación puede reemplazar registros locales.
+1. Extrae este ZIP.
+2. Abre el MISMO repositorio de GitHub donde ya está publicada Monte de Sion. No crees otro repositorio.
+3. En la raíz del repositorio selecciona Add file → Upload files.
+4. Sube todos los archivos de esta carpeta (no subas el ZIP como archivo) y reemplaza los archivos anteriores.
+5. Confirma los cambios con Commit changes.
+6. Conserva Settings → Pages: Deploy from a branch, main, /(root).
+7. Cuando GitHub Pages publique, cierra completamente la PWA en cada celular y abre la misma URL. Si es necesario, abre esa URL en Chrome y actualiza.
+8. Comprueba en cada celular que aparezcan las ventas anteriores, la caja abierta, el fondo inicial de $132.00 y Carmela Vicente Perez.
 
 ARCHIVOS EN LA RAÍZ
-index.html, manifest.webmanifest, sw.js, icon-192.png, icon-512.png, jesus-cosmos.gif, LEEME.txt.
+index.html, manifest.webmanifest, sw.js, icon-192.png, icon-512.png, jesus-cosmos.gif y LEEME.txt.
