@@ -7,7 +7,7 @@
   <link rel="manifest" href="./manifest.webmanifest">
   <meta name="description" content="Control personal de inventario, ventas y adeudos de la tienda de Iglesia Monte de Sion.">
   <title>Monte de Sion · Tienda</title>
-  <meta name="application-version" content="Professional icons v2">
+  <meta name="application-version" content="v15-caja-periodo-backfill">
   <style>
     :root{
       --forest:#183f3c;--forest-2:#24554f;--sage:#dce9e1;--mint:#eef5f0;
@@ -372,6 +372,20 @@ body{min-width:320px}
   outline: 3px solid rgba(8, 127, 131, .25);
   outline-offset: 2px;
 }
+
+.moneybox-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-bottom:16px}
+.moneybox-card{background:#fff;border:1px solid var(--line,#e2e8e1);border-radius:16px;padding:18px;box-shadow:0 5px 18px rgba(24,63,60,.035)}
+.moneybox-card .mb-label{display:block;color:#718078;font-size:12px;font-weight:700;margin-bottom:9px}
+.moneybox-card strong{font-family:Georgia,serif;font-size:25px;color:#183f3c;font-weight:500}
+.moneybox-actions{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.moneybox-table td,.moneybox-table th{vertical-align:middle}
+.moneybox-balance{background:linear-gradient(135deg,#183f3c,#087f80);color:#fff;border-radius:18px;padding:23px 25px;margin-bottom:16px;box-shadow:0 12px 28px rgba(16,74,70,.12)}
+.moneybox-balance .mb-label{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.78);font-weight:700}
+.moneybox-balance strong{display:block;font-family:Georgia,serif;font-size:36px;font-weight:500;margin:7px 0 2px;color:#fff}
+.moneybox-balance small{color:rgba(255,255,255,.78)}
+.moneybox-note{padding:13px 15px;background:#f6f4ea;border-radius:12px;color:#876a32;font-size:13px;line-height:1.5;margin:12px 0 16px}
+@media(max-width:900px){.moneybox-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.moneybox-grid{grid-template-columns:1fr 1fr}.moneybox-balance strong{font-size:30px}}
 </style>
 </head>
 <body>
@@ -390,6 +404,7 @@ body{min-width:320px}
     <button data-view="inventario-externo"><span class="nav-icon"><svg class="ui-line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18M4.5 7.5h15M4.5 16.5h15"/></svg></span>Inventario externo</button>
     <button data-view="personas"><span class="nav-icon"><svg class="ui-line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 20v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 18.5V20"/><circle cx="10" cy="8" r="3.2"/><path d="M20 20v-1.5a3.5 3.5 0 0 0-2.7-3.4M16.5 4.9a3.2 3.2 0 0 1 0 6.2"/></svg></span>Hermanos</button>
     <button data-view="corte"><span class="nav-icon"><svg class="ui-line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5M4 19h17"/><rect x="7" y="11" width="3" height="6" rx=".6"/><rect x="13" y="7" width="3" height="10" rx=".6"/><rect x="19" y="4" width="2" height="13" rx=".5"/></svg></span>Corte diario</button>
+    <button data-view="dinero-caja"><span class="nav-icon"><svg class="ui-line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M16 14h2M7 3h10M7 19v2m10-2v2"/></svg></span>Dinero en Caja</button>
   </nav>
     <div class="sidebar-spacer"></div>
     <div class="sidebar-footer"><span class="sidebar-footer-mark"><svg class="ui-line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7"/><path d="M5 9v11h14V9M9 20v-6h6v6"/></svg></span><span><strong>Iglesia Monte de Sion</strong><small>Control interno de la tienda</small></span></div>
@@ -525,11 +540,17 @@ body{min-width:320px}
       <section class="panel cash-panel"><div class="panel-head"><div><h3 class="panel-title">Devoluciones</h3><p class="cash-inline-note">Registra productos devueltos, reingrésalos al inventario y calcula el efectivo reembolsado o el adeudo ajustado.</p></div><button class="btn secondary" data-cash-action="return">＋ Registrar devolución</button></div><div id="cashReturnsList"></div></section>
       <section class="panel cash-panel"><div class="panel-head"><div><h3 class="panel-title">Mercancía recibida</h3><p class="cash-inline-note">Registra reposiciones de inventario. Si se pagaron con efectivo de caja, se registrará también la salida.</p></div><button class="btn secondary" data-cash-action="stock">＋ Registrar mercancía</button></div><div id="stockReceiptsList"></div></section>
       <section class="panel cash-panel"><div class="panel-head"><div><h3 class="panel-title">Cuentas pendientes por cobrar</h3><p class="cash-inline-note">Saldo de todas las ventas que todavía no han sido liquidadas, incluyendo días anteriores.</p></div><span class="tag debt" id="cashDebtsBadge">0 pendientes</span></div><div id="cashDebtsList"></div></section>
+      <section class="panel cash-panel"><div class="panel-head"><div><h3 class="panel-title">Movimientos del periodo de caja</h3><p class="cash-inline-note">Consulta ventas, cobros, gastos, retiros, devoluciones y mercancía recibida desde la apertura hasta el cierre del periodo.</p></div></div><div id="cashPeriodMovementsList"></div></section>
       <section class="panel cash-panel"><div class="panel-head"><div><h3 class="panel-title">Historial de cortes</h3><p class="cash-inline-note">Consulta periodos de caja. Puedes mantener un mismo periodo abierto durante varios días o meses y cerrarlo manualmente cuando decidas.</p></div></div><div id="cashHistoryList"></div></section>
       <section class="panel cash-panel"><div class="panel-head"><div><h3 class="panel-title">Historial de correcciones</h3><p class="cash-inline-note">Registro de anulaciones, ajustes, reaperturas y movimientos de caja. Puedes quitar entradas individuales; esto no revierte la operación ni modifica ventas, pagos o efectivo.</p></div></div><div id="cashAuditList"></div></section>
       <div class="notice">“Vendido” corresponde al valor de las compras registradas; “Cobrado” suma los pagos y abonos efectivamente recibidos. La caja permanece abierta durante el periodo que decidas; el efectivo esperado se calcula acumulando fondo inicial + cobros − gastos − retiros − reembolsos desde la apertura. El conteo físico debe coincidir con ese resultado.</div>
     </section>
-  </main>
+  
+    <section class="view" id="view-dinero-caja">
+      <div class="section-head"><div><div class="eyebrow">Fondo acumulado · Inventario principal</div><h2>Dinero en Caja</h2><p class="section-desc">Controla el dinero reservado de la tienda local. Las ventas y abonos del inventario principal se suman automáticamente mientras exista una caja abierta. El inventario externo no participa en este fondo.</p></div></div>
+      <div id="moneyBoxContent"></div>
+    </section>
+</main>
     <div class="footer-note">Monte de Sion · Control interno de la tienda</div>
   </div>
 </div>
@@ -541,6 +562,7 @@ body{min-width:320px}
   <button data-view="inventario-externo"><span class="nav-icon"><svg class="ui-line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18M4.5 7.5h15M4.5 16.5h15"/></svg></span>Externo</button>
   <button data-view="personas"><span class="nav-icon"><svg class="ui-line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 20v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 18.5V20"/><circle cx="10" cy="8" r="3.2"/><path d="M20 20v-1.5a3.5 3.5 0 0 0-2.7-3.4M16.5 4.9a3.2 3.2 0 0 1 0 6.2"/></svg></span>Hermanos</button>
   <button data-view="corte"><span class="nav-icon"><svg class="ui-line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5M4 19h17"/><rect x="7" y="11" width="3" height="6" rx=".6"/><rect x="13" y="7" width="3" height="10" rx=".6"/><rect x="19" y="4" width="2" height="13" rx=".5"/></svg></span>Corte</button>
+  <button data-view="dinero-caja"><span class="nav-icon"><svg class="ui-line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M16 14h2M7 3h10"/></svg></span>Dinero</button>
 </nav>
 
 <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
@@ -571,6 +593,7 @@ body{min-width:320px}
   const $ = (id) => document.getElementById(id);
   const money = (n) => new Intl.NumberFormat('es-MX',{style:'currency',currency:'MXN'}).format(Number(n)||0);
   const localDateKey = (d=new Date()) => {const x=new Date(d);return `${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,'0')}-${String(x.getDate()).padStart(2,'0')}`};
+  const localDateStartIso = (key) => {const [y,m,d]=String(key||localDateKey()).split('-').map(Number);return new Date(y,m-1,d,0,0,0,0).toISOString()};
   const dateLabel = (key) => {if(!key)return '';const [y,m,d]=key.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('es-MX',{day:'numeric',month:'short',year:'numeric'})};
   const timeLabel = (iso) => new Date(iso).toLocaleTimeString('es-MX',{hour:'2-digit',minute:'2-digit'});
   const uid = () => (crypto && crypto.randomUUID) ? crypto.randomUUID() : 'id-'+Date.now()+'-'+Math.random().toString(16).slice(2);
@@ -581,6 +604,8 @@ body{min-width:320px}
   let state = loadState();
   state.cashSessions=Array.isArray(state.cashSessions)?state.cashSessions:[];state.cashMovements=Array.isArray(state.cashMovements)?state.cashMovements:[];state.cashReturns=Array.isArray(state.cashReturns)?state.cashReturns:[];state.stockReceipts=Array.isArray(state.stockReceipts)?state.stockReceipts:[];state.auditLog=Array.isArray(state.auditLog)?state.auditLog:[];
   applyOneTime132Opening();
+  ensureMoneyBox();
+  applyMoneyBoxBackfillOnce();
   let cart = [];
   let stockFilter = 'all';
   let externalStockFilter = 'all';
@@ -652,11 +677,11 @@ body{min-width:320px}
   }
 
   function applyOneTime132Opening(){
-    // Migración v4: conserva los datos existentes y abre el periodo con $132 a nombre de Carmela.
+    // Migración v5: conserva todos los registros existentes y garantiza la apertura especial de $132 a nombre de Carmela.
     // Si este dispositivo tiene ventas activas del domingo 6 de diciembre de 2026,
     // el periodo se retrotrae a esa fecha para que dichas ventas queden dentro de la caja abierta.
     // La migración se ejecuta una sola vez por dispositivo y nunca sustituye las ventas/pagos.
-    const migrationKey='monteSion.cashOpening132.migration.v4';
+    const migrationKey='monteSion.cashOpening132.migration.v5';
     const targetCashier='Carmela Vicente Perez';
     const requestedSaleDate='2026-12-06';
     try{
@@ -755,10 +780,10 @@ body{min-width:320px}
   function loadState(){
     try{
       const raw=localStorage.getItem(STORE_KEY);
-      if(!raw)return {products:[],externalProducts:[],people:[],sales:[],externalSequence:0,cashSessions:[],cashMovements:[],cashReturns:[],stockReceipts:[],auditLog:[]};
+      if(!raw)return {products:[],externalProducts:[],people:[],sales:[],externalSequence:0,cashSessions:[],cashMovements:[],cashReturns:[],stockReceipts:[],auditLog:[],moneyBox:null};
       const parsed=JSON.parse(raw);
-      return {products:Array.isArray(parsed.products)?parsed.products:[],externalProducts:Array.isArray(parsed.externalProducts)?parsed.externalProducts:[],people:Array.isArray(parsed.people)?parsed.people:[],sales:Array.isArray(parsed.sales)?parsed.sales:[],externalSequence:Number(parsed.externalSequence)||0,cashSessions:Array.isArray(parsed.cashSessions)?parsed.cashSessions:[],cashMovements:Array.isArray(parsed.cashMovements)?parsed.cashMovements:[],cashReturns:Array.isArray(parsed.cashReturns)?parsed.cashReturns:[],stockReceipts:Array.isArray(parsed.stockReceipts)?parsed.stockReceipts:[],auditLog:Array.isArray(parsed.auditLog)?parsed.auditLog:[]};
-    }catch(e){return {products:[],externalProducts:[],people:[],sales:[],externalSequence:0,cashSessions:[],cashMovements:[],cashReturns:[],stockReceipts:[],auditLog:[]}}
+      return {products:Array.isArray(parsed.products)?parsed.products:[],externalProducts:Array.isArray(parsed.externalProducts)?parsed.externalProducts:[],people:Array.isArray(parsed.people)?parsed.people:[],sales:Array.isArray(parsed.sales)?parsed.sales:[],externalSequence:Number(parsed.externalSequence)||0,cashSessions:Array.isArray(parsed.cashSessions)?parsed.cashSessions:[],cashMovements:Array.isArray(parsed.cashMovements)?parsed.cashMovements:[],cashReturns:Array.isArray(parsed.cashReturns)?parsed.cashReturns:[],stockReceipts:Array.isArray(parsed.stockReceipts)?parsed.stockReceipts:[],auditLog:Array.isArray(parsed.auditLog)?parsed.auditLog:[],moneyBox:parsed.moneyBox&&typeof parsed.moneyBox==='object'?{initialBalance:Number(parsed.moneyBox.initialBalance)||0,initializedAt:parsed.moneyBox.initializedAt||null,registeredAt:parsed.moneyBox.registeredAt||null,backfillFromDate:parsed.moneyBox.backfillFromDate||null,backfillAppliedAt:parsed.moneyBox.backfillAppliedAt||null,initializedBy:parsed.moneyBox.initializedBy||'',initialNote:parsed.moneyBox.initialNote||'',movements:Array.isArray(parsed.moneyBox.movements)?parsed.moneyBox.movements:[]}:null};
+    }catch(e){return {products:[],externalProducts:[],people:[],sales:[],externalSequence:0,cashSessions:[],cashMovements:[],cashReturns:[],stockReceipts:[],auditLog:[],moneyBox:null}}
   }
   function persist(){
     try{localStorage.setItem(STORE_KEY,JSON.stringify(state));return true}
@@ -1004,8 +1029,20 @@ body{min-width:320px}
   function renderPendingDebts(){const rows=activeSales().filter(s=>balance(s)>0.005).sort((a,b)=>new Date(a.createdAt)-new Date(b.createdAt));$('cashDebtsBadge').textContent=`${rows.length} ${rows.length===1?'pendiente':'pendientes'}`;$('cashDebtsList').innerHTML=rows.length?`<div class="table-wrap"><table style="min-width:650px"><thead><tr><th>Fecha</th><th>Persona</th><th>Total ajustado</th><th>Abonado</th><th>Pendiente</th></tr></thead><tbody>${rows.map(s=>`<tr><td>${dateLabel(saleDate(s))}</td><td><strong>${esc(personName(s.personId))}</strong> ${personBadge(s.personId)}</td><td>${money(Math.max(0,Number(s.total)-returnedSaleValue(s)))}</td><td>${money(totalPaid(s))}</td><td><strong class="danger-text">${money(balance(s))}</strong></td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">No hay cuentas pendientes por cobrar.</div>'}
   function renderCashHistory(){const rows=(state.cashSessions||[]).filter(s=>!s.historyHiddenAt).slice().sort((a,b)=>b.date.localeCompare(a.date)).slice(0,30);$('cashHistoryList').innerHTML=rows.length?`<div class="table-wrap"><table style="min-width:980px"><thead><tr><th>Periodo</th><th>Encargado/a</th><th>Fondo inicial</th><th>Esperado</th><th>Contado</th><th>Diferencia</th><th>Estado</th><th>Acción</th></tr></thead><tbody>${rows.map(s=>{const endDate=s.closedDate||(s.closedAt?s.date:localDateKey());const m=cashMetrics(endDate);const closed=!!s.closedAt;const expected=closed?Number(s.expectedCash)||0:m.expected;const countSnap=s.dailyCounts?.[endDate]||((s.countedDate===endDate||!s.dailyCounts&&s.date===endDate)&&s.denominationCounts?{countedCash:s.countedCash}:null);const counted=closed?(s.countedCash??null):(countSnap?.countedCash??null);const diff=counted===null?null:Number(counted)-expected;const status=closed?'<span class="tag paid">Cerrada</span>':s.lastReopenReason?'<span class="tag debt">Reabierta</span>':'<span class="tag debt">Abierta</span>';return `<tr><td><strong>${dateLabel(s.date)}</strong><div class="subtle">${closed?'al '+dateLabel(s.closedDate||s.date):'En curso · '+dateLabel(endDate)}</div></td><td>${esc(s.cashierName||'Encargado/a')}</td><td>${money(s.openingAmount)}</td><td>${money(expected)}</td><td>${counted===null?'—':money(counted)}</td><td>${diff===null?'—':money(diff)}</td><td>${status}</td><td><div class="table-actions"><button class="btn small secondary" data-reset-cash-session="${esc(s.id)}" title="Reiniciar esperado, contado y estado; conservar los movimientos">Reiniciar</button><button class="btn small danger" data-hide-cash-session="${esc(s.id)}" title="Quitar esta fila del historial sin borrar movimientos">Eliminar</button></div></td></tr>`}).join('')}</tbody></table></div>`:'<div class="empty">Todavía no hay periodos de caja visibles. Al abrir la caja aparecerá aquí.</div>'}
   function renderCashAudit(date){
-    const rows=(state.auditLog||[]).slice().filter(x=>x.date===date).sort((a,b)=>new Date(b.createdAt)-new Date(a.createdAt)).slice(0,40);
-    $('cashAuditList').innerHTML=rows.length?`<div class="table-wrap"><table style="min-width:790px"><thead><tr><th>Hora</th><th>Movimiento</th><th>Detalle</th><th>Encargado/a</th><th style="text-align:right">Acción</th></tr></thead><tbody>${rows.map(a=>`<tr><td>${timeLabel(a.createdAt)}</td><td><strong>${esc(a.action)}</strong></td><td class="cash-log-detail">${esc(a.detail)}</td><td>${esc(a.cashier||'Encargado/a')}</td><td><div class="table-actions"><button class="btn small danger" data-delete-audit="${esc(a.id)}" title="Quitar solo esta entrada del historial">Eliminar</button></div></td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">No hay correcciones o movimientos administrativos registrados en esta fecha.</div>';
+    const session=cashSessionFor(date);const start=session?.date||date;const end=session?(session.closedAt?(session.closedDate||date):localDateKey()):date;
+    const rows=(state.auditLog||[]).slice().filter(x=>x.date>=start&&x.date<=end).sort((a,b)=>new Date(b.createdAt)-new Date(a.createdAt)).slice(0,250);
+    $('cashAuditList').innerHTML=rows.length?`<div class="table-wrap"><table style="min-width:880px"><thead><tr><th>Fecha</th><th>Hora</th><th>Movimiento</th><th>Detalle</th><th>Encargado/a</th><th style="text-align:right">Acción</th></tr></thead><tbody>${rows.map(a=>`<tr><td>${dateLabel(a.date)}</td><td>${timeLabel(a.createdAt)}</td><td><strong>${esc(a.action)}</strong></td><td class="cash-log-detail">${esc(a.detail)}</td><td>${esc(a.cashier||'Encargado/a')}</td><td><div class="table-actions"><button class="btn small danger" data-delete-audit="${esc(a.id)}" title="Quitar solo esta entrada del historial">Eliminar</button></div></td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">No hay correcciones o movimientos administrativos registrados en este periodo.</div>';
+  }
+  function renderCashPeriodMovements(date){
+    const session=cashSessionFor(date);const start=session?.date||date;const end=session?(session.closedAt?(session.closedDate||date):localDateKey()):date;
+    const inRange=d=>d>=start&&d<=end;const rows=[];
+    activeSales().filter(s=>inRange(saleDate(s))).forEach(s=>rows.push({at:s.createdAt,type:'Venta',detail:`${personName(s.personId)} · ${(s.items||[]).map(i=>`${i.name} × ${i.qty}`).join(', ')}`,amount:Number(s.total)||0}));
+    activeSales().forEach(s=>(s.payments||[]).forEach(p=>{const d=localDateKey(new Date(p.date));if(inRange(d))rows.push({at:p.date,type:'Cobro recibido',detail:`${personName(s.personId)} · ${paymentDescription(p)}`,amount:Number(p.amount)||0})}));
+    (state.cashMovements||[]).filter(m=>!m.voided&&inRange(m.date)).forEach(m=>rows.push({at:m.createdAt,type:m.type==='expense'?'Gasto':m.type==='withdrawal'?'Retiro':'Reembolso',detail:`${m.concept||'Movimiento'}${m.note?' · '+m.note:''}`,amount:-(Number(m.amount)||0)}));
+    (state.cashReturns||[]).filter(r=>!r.voided&&inRange(r.date)).forEach(r=>rows.push({at:r.createdAt,type:'Devolución',detail:`${personName(r.personId)} · ${r.reason||''}`,amount:Number(r.amount)||0}));
+    (state.stockReceipts||[]).filter(r=>!r.voided&&inRange(r.date)).forEach(r=>rows.push({at:r.createdAt,type:'Mercancía recibida',detail:`${r.productName} × ${r.qty}${r.paidFromCash?' · pagado desde caja':''}`,amount:r.paidFromCash?-(Number(r.totalCost)||0):0}));
+    rows.sort((a,b)=>new Date(a.at)-new Date(b.at));
+    $('cashPeriodMovementsList').innerHTML=rows.length?`<div class="table-wrap"><table style="min-width:820px"><thead><tr><th>Fecha</th><th>Hora</th><th>Movimiento</th><th>Detalle</th><th>Impacto en caja</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${dateLabel(localDateKey(new Date(r.at)))}</td><td>${timeLabel(r.at)}</td><td><strong>${esc(r.type)}</strong></td><td>${esc(r.detail)}</td><td><strong class="${r.amount<0?'danger-text':''}">${r.amount<0?'−':'+'}${money(Math.abs(r.amount))}</strong></td></tr>`).join('')}</tbody></table></div><div class="subtle" style="margin-top:8px">${dateLabel(start)} al ${dateLabel(end)} · ${rows.length} movimientos del periodo.</div>`:'<div class="empty">Todavía no hay movimientos registrados en este periodo.</div>';
   }
   function deleteAuditEntry(id){
     const entry=(state.auditLog||[]).find(x=>x.id===id);
@@ -1018,11 +1055,170 @@ body{min-width:320px}
     renderReport();toast('Entrada eliminada del historial. Los movimientos relacionados permanecen intactos.');
   }
 
+  function ensureMoneyBox(){
+    if(!state.moneyBox||typeof state.moneyBox!=='object')state.moneyBox={initialBalance:0,initializedAt:null,initializedBy:'',initialNote:'',movements:[]};
+    if(!Array.isArray(state.moneyBox.movements))state.moneyBox.movements=[];
+    return state.moneyBox;
+  }
+  function applyMoneyBoxBackfillOnce(){
+    const migrationKey='monteSion.moneyBox.openPeriodBackfill.v1';
+    try{
+      if(localStorage.getItem(migrationKey)==='done')return;
+      const box=ensureMoneyBox();
+      // Si aún no se ha registrado el saldo inicial, saveMoneyBoxEntry lo
+      // guardará usando la fecha de apertura del periodo y hará el backfill.
+      if(!box.initializedAt)return;
+      const openSession=(state.cashSessions||[]).filter(s=>!s.closedAt)
+        .sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')))[0];
+      if(!openSession||!openSession.date)return;
+      const startIso=localDateStartIso(openSession.date);
+      const currentStamp=new Date(box.initializedAt).getTime();
+      const periodStartStamp=new Date(startIso).getTime();
+      if(Number.isFinite(currentStamp)&&currentStamp>periodStartStamp){
+        const oldRegistration=box.registeredAt||box.initializedAt;
+        box.initializedAt=startIso;
+        box.registeredAt=oldRegistration;
+        box.backfillFromDate=openSession.date;
+        box.backfillAppliedAt=new Date().toISOString();
+        state.auditLog=Array.isArray(state.auditLog)?state.auditLog:[];
+        state.auditLog.push({id:uid(),date:localDateKey(),createdAt:new Date().toISOString(),
+          action:'Incorporación de cobros anteriores a Dinero en Caja',
+          detail:`Se incorporan los cobros y reembolsos del inventario principal ya registrados desde el inicio del periodo abierto (${dateLabel(openSession.date)}). El saldo base no se modificó.`,
+          cashier:openSession.cashierName||'Encargado/a'});
+        if(!persist())return;
+      }
+      localStorage.setItem(migrationKey,'done');
+    }catch(error){console.warn('No se pudo completar la incorporación de movimientos anteriores a Dinero en Caja:',error)}
+  }
+
+  function moneyBoxTransactionSession(date,createdAt){
+    const session=cashSessionFor(date);if(!session)return null;
+    const stamp=new Date(createdAt||date).getTime();
+    // La fecha del periodo es el límite de inicio: se incluyen también los
+    // pagos ya registrados en el mismo día de apertura, aunque el periodo
+    // se haya asociado/reabierto después mediante una actualización.
+    if(String(date||'')<String(session.date||''))return null;
+    if(session.closedAt&&stamp>new Date(session.closedAt).getTime())return null;
+    return session;
+  }
+  function moneyBoxMetrics(){
+    const box=ensureMoneyBox();
+    if(!box.initializedAt)return {initialized:false,balance:0,initial:0,automaticIncome:0,automaticRefunds:0,deposits:0,withdrawals:0,adjustments:0,eligiblePayments:0};
+    const startStamp=new Date(box.initializedAt).getTime();let automaticIncome=0,automaticRefunds=0,eligiblePayments=0;
+    activeSales().filter(s=>s.inventoryType!=='external'&&s.isExternal!==true&&!(Number(s.externalNumber)>0)).forEach(s=>{
+      (s.payments||[]).forEach(p=>{
+        const stamp=new Date(p.date).getTime();if(!Number.isFinite(stamp)||stamp<startStamp)return;
+        const date=localDateKey(new Date(p.date));if(!moneyBoxTransactionSession(date,p.date))return;
+        automaticIncome+=Number(p.amount)||0;eligiblePayments++;
+      });
+    });
+    (state.cashReturns||[]).filter(r=>!r.voided&&Number(r.refundAmount)>0).forEach(r=>{
+      const sale=state.sales.find(s=>s.id===r.saleId);if(!sale||sale.voided||sale.inventoryType==='external'||sale.isExternal===true||Number(sale.externalNumber)>0)return;
+      const stamp=new Date(r.createdAt||`${r.date}T12:00:00`).getTime();if(!Number.isFinite(stamp)||stamp<startStamp)return;
+      if(!moneyBoxTransactionSession(r.date,r.createdAt||`${r.date}T12:00:00`))return;
+      automaticRefunds+=Number(r.refundAmount)||0;
+    });
+    const deposits=sum(box.movements.filter(m=>m.type==='deposit'),m=>Number(m.amount)||0);
+    const withdrawals=sum(box.movements.filter(m=>m.type==='withdrawal'),m=>Number(m.amount)||0);
+    // Ajuste firmado: permite fijar manualmente el saldo real conservando un registro auditable.
+    const adjustments=sum(box.movements.filter(m=>m.type==='adjustment'),m=>Number(m.delta)||0);
+    const initial=Number(box.initialBalance)||0;
+    return {initialized:true,balance:Math.max(0,initial+automaticIncome-automaticRefunds+deposits-withdrawals+adjustments),initial,automaticIncome,automaticRefunds,deposits,withdrawals,adjustments,eligiblePayments};
+  }
+  function openMoneyBoxModal(action){
+    const box=ensureMoneyBox();
+    if(action==='initial'&&box.initializedAt){toast('El saldo inicial ya fue registrado. Para aumentar el fondo utiliza Agregar dinero.');return}
+    if(action!=='initial'&&!box.initializedAt){toast('Primero registra cuánto dinero tienes actualmente en Dinero en Caja.');return}
+    const labels={initial:'Registrar saldo inicial',deposit:'Agregar dinero al fondo',withdrawal:'Retirar dinero del fondo',adjust:'Ajustar dinero disponible'};
+    const description={initial:'Escribe cuánto dinero tienes guardado actualmente. Si hay una caja abierta, también se incorporarán los cobros y reembolsos del inventario principal que ya estén registrados desde la fecha de apertura, además de los movimientos futuros.',deposit:'Registra una entrada adicional al fondo acumulado.',withdrawal:'Registra el dinero que tomarás del fondo. El motivo es obligatorio.',adjust:'Escribe el nuevo saldo real que tienes disponible. La aplicación guardará la diferencia entre el saldo calculado y el nuevo importe, conservando el historial.'};
+    const isAdjust=action==='adjust';
+    modalOpen(labels[action],`<div class="modal-form"><div class="pay-status">${esc(description[action])}</div><div class="field"><label for="moneyBoxAmount">${action==='initial'?'Saldo actual disponible ($)':isAdjust?'Nuevo saldo disponible ($)':'Cantidad ($)'}</label><input id="moneyBoxAmount" type="number" min="${isAdjust?'0':'0.01'}" step="0.01" inputmode="decimal" placeholder="0.00"></div>${action==='initial'?'<div class="field"><label for="moneyBoxNote">Observación (opcional)</label><input id="moneyBoxNote" maxlength="180" placeholder="Dinero acumulado de la tienda local"></div>':'<div class="field"><label for="moneyBoxReason">Motivo</label><input id="moneyBoxReason" maxlength="180" required placeholder="Escribe el motivo del movimiento"></div>'}<div class="cash-inline-note">La fecha y hora se registrarán automáticamente.</div></div>`,`<button class="btn secondary" data-modal-cancel>Cancelar</button><button class="btn" id="saveMoneyBoxEntry">Guardar</button>`);
+    $('saveMoneyBoxEntry').onclick=()=>saveMoneyBoxEntry(action);
+  }
+  function saveMoneyBoxEntry(action){
+    const rawAmount=$('moneyBoxAmount')?.value;
+    if(rawAmount===undefined||rawAmount===null||String(rawAmount).trim()===''){toast('Escribe el importe que deseas registrar.');return;}
+    const amount=Number(rawAmount);
+    if(!Number.isFinite(amount)||amount<0||(action!=='adjust'&&amount<=0)){
+      toast(action==='adjust'?'Escribe un saldo válido, igual o mayor que cero.':'Escribe una cantidad mayor que cero.');return;
+    }
+    const rounded=Math.round(amount*100)/100;const box=ensureMoneyBox();const now=new Date().toISOString();const date=localDateKey();const cashier=cashSessionFor(date)?.cashierName||'Encargado/a de tienda';
+    if(action==='initial'){
+      if(box.initializedAt){toast('El saldo inicial ya está registrado.');return;}
+      const openSession=(state.cashSessions||[]).filter(s=>!s.closedAt)
+        .sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')))[0]||null;
+      const accrualStartDate=openSession?.date||null;
+      // Si ya hay una caja abierta, el saldo base se toma como fondo previo y
+      // los cobros/reembolsos locales ya guardados desde el inicio de ese
+      // periodo se calculan automáticamente, además de los futuros.
+      box.initialBalance=rounded;
+      box.initializedAt=accrualStartDate?localDateStartIso(accrualStartDate):now;
+      box.registeredAt=now;
+      box.backfillFromDate=accrualStartDate;
+      box.initializedBy=cashier;box.initialNote=$('moneyBoxNote')?.value.trim()||'';
+      const backfillText=accrualStartDate
+        ?` Se incorporan también los cobros y reembolsos del inventario principal ya registrados desde ${dateLabel(accrualStartDate)} dentro del periodo abierto.`
+        :' No había un periodo de caja abierto; los cobros se contarán desde el inicio del siguiente periodo abierto.';
+      state.auditLog.push({id:uid(),date,createdAt:now,action:'Saldo inicial de Dinero en Caja',detail:`Saldo inicial ${money(rounded)}. ${box.initialNote}${backfillText}`.trim(),cashier});
+    }else{
+      const reason=$('moneyBoxReason')?.value.trim();if(!reason){toast('Escribe el motivo del movimiento.');return;}
+      const metrics=moneyBoxMetrics();
+      if(action==='withdrawal'&&rounded>metrics.balance+0.005){toast(`No puedes retirar más del saldo disponible (${money(metrics.balance)}).`);return;}
+      if(action==='adjust'){
+        const delta=Math.round((rounded-metrics.balance)*100)/100;
+        if(Math.abs(delta)<0.005){toast('El nuevo saldo es igual al saldo disponible. No hay nada que ajustar.');return;}
+        box.movements.push({id:uid(),type:'adjustment',amount:Math.abs(delta),delta,previousBalance:metrics.balance,targetBalance:rounded,reason,createdAt:now,date,cashier});
+        state.auditLog.push({id:uid(),date,createdAt:now,action:'Ajuste manual de Dinero en Caja',detail:`Saldo anterior ${money(metrics.balance)} · nuevo saldo ${money(rounded)} · ajuste ${delta>0?'+':'−'}${money(Math.abs(delta))} · ${reason}`,cashier});
+      }else{
+        box.movements.push({id:uid(),type:action,amount:rounded,reason,createdAt:now,date,cashier});
+        state.auditLog.push({id:uid(),date,createdAt:now,action:action==='deposit'?'Ingreso a Dinero en Caja':'Retiro de Dinero en Caja',detail:`${money(rounded)} · ${reason}`,cashier});
+      }
+    }
+    if(persist()){
+      if(action==='initial')localStorage.setItem('monteSion.moneyBox.openPeriodBackfill.v1','done');
+      modalClose();renderMoneyBox();renderCashAudit($('reportDate')?.value||localDateKey());
+      toast(action==='initial'?'Saldo inicial registrado. Se incorporaron los cobros locales anteriores del periodo abierto.':action==='adjust'?'Saldo disponible ajustado y movimiento registrado.':'Movimiento registrado correctamente.');
+    }else toast('No se pudo guardar el movimiento.');
+  }
+
+  function deleteMoneyBoxMovement(id){
+    const box=ensureMoneyBox();const movement=box.movements.find(m=>m.id===id);if(!movement)return;
+    const label=movement.type==='withdrawal'?'retiro':movement.type==='adjustment'?'ajuste de saldo':'ingreso';
+    const signed=movement.type==='adjustment'?`${Number(movement.delta)>=0?'+':'−'}${money(Math.abs(Number(movement.delta)||0))}`:`${movement.type==='deposit'?'+':'−'}${money(Number(movement.amount)||0)}`;
+    const impact=movement.type==='adjustment'?(Number(movement.delta)||0):movement.type==='deposit'?(Number(movement.amount)||0):-(Number(movement.amount)||0);
+    const currentBalance=moneyBoxMetrics().balance;
+    if(!confirm(`¿Quitar este ${label} de ${signed} del historial?\n\nEl saldo disponible se conservará en ${money(currentBalance)}. El importe de este movimiento se consolidará en el saldo base y la línea eliminada no aparecerá en el PDF de Corte diario.`))return;
+    const backup=JSON.stringify(state);
+    // Consolidar el efecto en el saldo base antes de retirar la línea:
+    // el saldo efectivo no cambia, pero el movimiento deja de aparecer en historial y PDF.
+    box.initialBalance=Math.round(((Number(box.initialBalance)||0)+impact)*100)/100;
+    box.movements=box.movements.filter(m=>m.id!==id);
+    // No crear una entrada de auditoría: el movimiento eliminado tampoco debe imprimirse en el PDF.
+    if(persist()){
+      renderMoneyBox();renderCashAudit($('reportDate')?.value||localDateKey());
+      toast(`Movimiento retirado del historial. El saldo disponible se conserva en ${money(currentBalance)}.`);
+    }else{state=JSON.parse(backup);renderMoneyBox();}
+  }
+
+  function renderMoneyBox(){
+    const host=$('moneyBoxContent');if(!host)return;const box=ensureMoneyBox();
+    if(!box.initializedAt){host.innerHTML=`<section class="panel"><div class="empty"><div class="empty-icon"><svg class="ui-line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="34" height="34"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M16 14h2"/></svg></div><h3 style="margin:8px 0;color:#183f3c">Registra el dinero que ya tienes guardado</h3><p>Este saldo será la base del fondo acumulado. Si existe una caja abierta, se sumarán también los cobros y reembolsos locales ya registrados desde la fecha de apertura de ese periodo.</p><button class="btn" data-moneybox-action="initial">＋ Registrar saldo inicial</button></div></section>`;return;}
+    const m=moneyBoxMetrics();const rows=box.movements.slice().sort((a,b)=>new Date(b.createdAt)-new Date(a.createdAt));
+    const signedAdjustment=m.adjustments>=0?`+${money(m.adjustments)}`:`−${money(Math.abs(m.adjustments))}`;
+    const movementLabel=r=>r.type==='deposit'?'Ingreso':r.type==='withdrawal'?'Retiro':'Ajuste de saldo';
+    const movementAmount=r=>r.type==='adjustment'?`${Number(r.delta)>=0?'+':'−'}${money(Math.abs(Number(r.delta)||0))}`:`${r.type==='deposit'?'+':'−'}${money(r.amount)}`;
+    const movementTag=r=>r.type==='deposit'?'paid':r.type==='withdrawal'?'debt':'warning';
+    host.innerHTML=`<section class="moneybox-balance"><span class="mb-label">Dinero disponible en la caja local</span><strong>${money(m.balance)}</strong><small>Saldo inicial + cobros del inventario principal durante cajas abiertas − reembolsos − retiros + ingresos manuales ± ajustes de saldo</small></section>
+      <div class="moneybox-grid"><article class="moneybox-card"><span class="mb-label">Saldo inicial registrado</span><strong>${money(m.initial)}</strong></article><article class="moneybox-card"><span class="mb-label">Cobros locales acumulados</span><strong>${money(m.automaticIncome)}</strong></article><article class="moneybox-card"><span class="mb-label">Reembolsos locales</span><strong>${money(m.automaticRefunds)}</strong></article><article class="moneybox-card"><span class="mb-label">Retiros registrados</span><strong>${money(m.withdrawals)}</strong></article><article class="moneybox-card"><span class="mb-label">Ajustes manuales netos</span><strong>${signedAdjustment}</strong></article></div>
+      <section class="panel"><div class="panel-head"><div><h3 class="panel-title">Movimientos del fondo</h3><p class="cash-inline-note">Los pagos y abonos de ventas del inventario principal se suman automáticamente solo si se realizaron durante una caja abierta. Las ventas del inventario externo nunca se incluyen.</p></div></div><div class="moneybox-actions"><button class="btn secondary" data-moneybox-action="deposit">＋ Agregar dinero</button><button class="btn danger" data-moneybox-action="withdrawal">− Retirar dinero</button><button class="btn secondary" data-moneybox-action="adjust">↻ Ajustar saldo</button></div><div class="subtle">Registrado inicialmente el ${dateLabel(localDateKey(new Date(box.registeredAt||box.initializedAt)))} a las ${timeLabel(box.registeredAt||box.initializedAt)} · Encargado/a: ${esc(box.initializedBy||'No registrado')}</div></section>
+      <section class="panel"><div class="panel-head"><h3 class="panel-title">Historial de ingresos, retiros y ajustes manuales</h3></div>${rows.length?`<div class="table-wrap"><table class="moneybox-table" style="min-width:760px"><thead><tr><th>Fecha y hora</th><th>Movimiento</th><th>Motivo</th><th>Encargado/a</th><th>Importe</th><th>Acción</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${dateLabel(r.date)} · ${timeLabel(r.createdAt)}</td><td><span class="tag ${movementTag(r)}">${movementLabel(r)}</span></td><td>${esc(r.reason||'—')}${r.type==='adjustment'?`<br><small>Saldo: ${money(r.previousBalance)} → ${money(r.targetBalance)}</small>`:''}</td><td>${esc(r.cashier||'Encargado/a')}</td><td><strong>${movementAmount(r)}</strong></td><td><button class="btn small danger" data-delete-moneybox="${esc(r.id)}">Eliminar</button></td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">Todavía no hay ingresos, retiros o ajustes manuales.</div>'}</section>`;
+  }
+
   function showView(view){
-    const pageTitles={inicio:'Panel de control',ventas:'Registro de ventas',inventario:'Inventario principal','inventario-externo':'Inventario externo',personas:'Directorio de la iglesia',corte:'Corte de caja'};const pageTitle=$('currentPageTitle');if(pageTitle)pageTitle.textContent=pageTitles[view]||'Monte de Sion';
+    const pageTitles={inicio:'Panel de control',ventas:'Registro de ventas',inventario:'Inventario principal','inventario-externo':'Inventario externo',personas:'Directorio de la iglesia',corte:'Corte de caja','dinero-caja':'Dinero en Caja'};const pageTitle=$('currentPageTitle');if(pageTitle)pageTitle.textContent=pageTitles[view]||'Monte de Sion';
     document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id==='view-'+view));
     document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===view));
-    if(view==='ventas')renderSales();if(view==='inventario')renderInventory('main');if(view==='inventario-externo')renderInventory('external');if(view==='personas')renderPeople();if(view==='corte')renderReport();if(view==='inicio')renderDashboard();
+    if(view==='ventas')renderSales();if(view==='inventario')renderInventory('main');if(view==='inventario-externo')renderInventory('external');if(view==='personas')renderPeople();if(view==='corte')renderReport();if(view==='dinero-caja')renderMoneyBox();if(view==='inicio')renderDashboard();
     window.scrollTo({top:0,behavior:'smooth'});
   }
   function modalOpen(title,body,actions){$('modalTitle').textContent=title;$('modalBody').innerHTML=body;$('modalActions').innerHTML=actions;$('modalBackdrop').classList.add('open')}
@@ -1101,7 +1297,7 @@ body{min-width:320px}
     $('reportSalesCount').textContent=`${sales.length} ${sales.length===1?'venta':'ventas'}`;$('reportGross').textContent=money(gross);$('reportCollected').textContent=money(collected);$('reportDebt').textContent=money(allDebt);$('reportUnits').textContent=`${units} ${units===1?'artículo':'artículos'} vendidos el ${dateLabel(date)}.`;
     $('dailySalesList').innerHTML=sales.length?`<div class="table-wrap"><table style="min-width:690px"><thead><tr><th>Hora</th><th>Persona</th><th>Productos</th><th>Total</th><th>Estado</th><th style="text-align:right">Acción</th></tr></thead><tbody>${sales.map(s=>`<tr><td>${timeLabel(s.createdAt)}</td><td><strong>${esc(personName(s.personId))}</strong> ${personBadge(s.personId)}</td><td>${(s.items||[]).map(i=>`${esc(saleItemLabel(i))} × ${i.qty}`).join(', ')}</td><td><strong>${money(s.total)}</strong></td><td><span class="tag ${isPaid(s)?'paid':'debt'}">${isPaid(s)?'Pagado':'Pendiente '+money(balance(s))}</span></td><td style="text-align:right">${isCashDayClosed(date)?'<span class="cash-badge">Corte cerrado</span>':`<button class="delete-record-btn" data-delete-sale="${esc(s.id)}" title="Eliminar esta venta">Eliminar</button>`}</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">No hay ventas registradas en esta fecha.</div>';
     $('dailyPaymentsList').innerHTML=pays.length?`<div class="table-wrap"><table style="min-width:570px"><thead><tr><th>Hora</th><th>Persona</th><th>Concepto</th><th>Importe recibido</th><th style="text-align:right">Acción</th></tr></thead><tbody>${pays.map(p=>`<tr><td>${timeLabel(p.date)}</td><td><strong>${esc(personName(p.personId))}</strong> ${personBadge(p.personId)}</td><td>${paymentDescription(p)}</td><td><strong>${money(p.amount)}</strong></td><td style="text-align:right">${isCashDayClosed(localDateKey(new Date(p.date)))?'<span class="cash-badge">Corte cerrado</span>':`<button class="delete-record-btn" data-delete-payment="${esc(p.id)}" data-sale-id="${esc(p.saleId)}" title="Eliminar este pago">Eliminar</button>`}</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">No se recibieron pagos en esta fecha.</div>';
-    renderCashControl(date);renderCashMovements(date);renderCashReturns(date);renderStockReceipts(date);renderPendingDebts();renderCashHistory();renderCashAudit(date);
+    renderCashControl(date);renderCashMovements(date);renderCashReturns(date);renderStockReceipts(date);renderPendingDebts();renderCashHistory();renderCashAudit(date);renderCashPeriodMovements(date);
     const canEditSelectedDate=date===localDateKey()&&!!cashSessionFor(date)&&!cashSessionFor(date).closedAt;document.querySelectorAll('[data-cash-action="expense"],[data-cash-action="return"],[data-cash-action="stock"]').forEach(btn=>{btn.disabled=!canEditSelectedDate;btn.title=canEditSelectedDate?'Registrar movimiento en la caja abierta':'Abre la caja del día actual para registrar movimientos';});
   }
 
@@ -1245,7 +1441,7 @@ body{min-width:320px}
 
   function exportBackup(){const blob=new Blob([JSON.stringify({app:'Monte de Sion · Tienda',version:1,exportedAt:new Date().toISOString(),...state},null,2)],{type:'application/json'});downloadBlob(blob,`respaldo-monte-de-sion-${localDateKey()}.json`);toast('Respaldo descargado.')}
   function downloadBlob(blob,name){const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)}
-  function importBackup(file){const reader=new FileReader();reader.onload=()=>{try{const d=JSON.parse(reader.result);if(!Array.isArray(d.products)||!Array.isArray(d.people)||!Array.isArray(d.sales))throw new Error('Formato');if(!confirm('Importar este respaldo reemplazará los datos actuales de este dispositivo. ¿Deseas continuar?'))return;state={products:d.products,externalProducts:Array.isArray(d.externalProducts)?d.externalProducts:[],people:d.people,sales:d.sales,externalSequence:Number(d.externalSequence)||0,cashSessions:Array.isArray(d.cashSessions)?d.cashSessions:[],cashMovements:Array.isArray(d.cashMovements)?d.cashMovements:[],cashReturns:Array.isArray(d.cashReturns)?d.cashReturns:[],stockReceipts:Array.isArray(d.stockReceipts)?d.stockReceipts:[],auditLog:Array.isArray(d.auditLog)?d.auditLog:[]};persist();cart=[];renderAll();toast('Respaldo importado correctamente.')}catch(e){toast('El archivo no parece ser un respaldo válido de Monte de Sion.')}};reader.readAsText(file)}
+  function importBackup(file){const reader=new FileReader();reader.onload=()=>{try{const d=JSON.parse(reader.result);if(!Array.isArray(d.products)||!Array.isArray(d.people)||!Array.isArray(d.sales))throw new Error('Formato');if(!confirm('Importar este respaldo reemplazará los datos actuales de este dispositivo. ¿Deseas continuar?'))return;state={products:d.products,externalProducts:Array.isArray(d.externalProducts)?d.externalProducts:[],people:d.people,sales:d.sales,externalSequence:Number(d.externalSequence)||0,cashSessions:Array.isArray(d.cashSessions)?d.cashSessions:[],cashMovements:Array.isArray(d.cashMovements)?d.cashMovements:[],cashReturns:Array.isArray(d.cashReturns)?d.cashReturns:[],stockReceipts:Array.isArray(d.stockReceipts)?d.stockReceipts:[],auditLog:Array.isArray(d.auditLog)?d.auditLog:[],moneyBox:d.moneyBox&&typeof d.moneyBox==='object'?{initialBalance:Number(d.moneyBox.initialBalance)||0,initializedAt:d.moneyBox.initializedAt||null,initializedBy:d.moneyBox.initializedBy||'',initialNote:d.moneyBox.initialNote||'',movements:Array.isArray(d.moneyBox.movements)?d.moneyBox.movements:[]}:null};persist();cart=[];renderAll();toast('Respaldo importado correctamente.')}catch(e){toast('El archivo no parece ser un respaldo válido de Monte de Sion.')}};reader.readAsText(file)}
   function canvasRoundRect(ctx,x,y,w,h,r,fill,stroke){
     const rr=Math.min(r,w/2,h/2);ctx.beginPath();ctx.moveTo(x+rr,y);ctx.arcTo(x+w,y,x+w,y+h,rr);ctx.arcTo(x+w,y+h,x,y+h,rr);ctx.arcTo(x,y+h,x,y,rr);ctx.arcTo(x,y,x+w,y,rr);if(fill){ctx.fillStyle=fill;ctx.fill()}if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=0.7;ctx.stroke()}
   }
@@ -1279,11 +1475,17 @@ body{min-width:320px}
   }
   function exportPdf(){
     try{
-      const date=$('reportDate').value||localDateKey();
-      const sales=activeSales().filter(s=>saleDate(s)===date).slice().sort((a,b)=>new Date(a.createdAt)-new Date(b.createdAt));
-      const pays=paymentsOn(date).slice().sort((a,b)=>new Date(a.date)-new Date(b.date));
+      const selectedDate=$('reportDate').value||localDateKey();
+      const cashSession=cashSessionFor(selectedDate);
+      const periodStart=cashSession?.date||selectedDate;
+      const periodEnd=cashSession?(cashSession.closedAt?(cashSession.closedDate||selectedDate):localDateKey()):selectedDate;
+      const inPeriod=d=>d>=periodStart&&d<=periodEnd;
+      const date=periodEnd;
+      const sales=activeSales().filter(s=>inPeriod(saleDate(s))).slice().sort((a,b)=>new Date(a.createdAt)-new Date(b.createdAt));
+      const pays=activeSales().flatMap(s=>(s.payments||[]).map(p=>({...p,saleId:s.id,personId:s.personId}))).filter(p=>inPeriod(localDateKey(new Date(p.date)))).slice().sort((a,b)=>new Date(a.date)-new Date(b.date));
       const gross=sum(sales,s=>Number(s.total)||0);const collected=sum(pays,p=>Number(p.amount)||0);const debt=sum(activeSales(),balance);
-      const units=sum(sales,s=>sum(s.items||[],i=>Number(i.qty)||0));const cm=cashMetrics(date);const cashSession=cm.session;const cashReturns=cashReturnsOn(date);const stockReceipts=stockReceiptsOn(date);const cashMoves=cashMovementsOn(date);
+      const units=sum(sales,s=>sum(s.items||[],i=>Number(i.qty)||0));const cmBase=cashMetrics(date);const cashReturns=(state.cashReturns||[]).filter(r=>!r.voided&&inPeriod(r.date));const stockReceipts=(state.stockReceipts||[]).filter(r=>!r.voided&&inPeriod(r.date));const cashMoves=(state.cashMovements||[]).filter(m=>!m.voided&&inPeriod(m.date));
+      const cm={...cmBase,collected,expenses:sum(cashMoves.filter(m=>m.type==='expense'),m=>Number(m.amount)||0),withdrawals:sum(cashMoves.filter(m=>m.type==='withdrawal'),m=>Number(m.amount)||0),refunds:sum(cashMoves.filter(m=>m.type==='refund'),m=>Number(m.amount)||0),returnsValue:sum(cashReturns,r=>Number(r.amount)||0),netSales:Math.max(0,gross-sum(cashReturns,r=>Number(r.amount)||0))};
       const W=842,H=595,SCALE=2,M=34,CW=774,MAX_Y=558;
       const pages=[];let pageNo=0,page=null;
       const drawHeader=(ctx,continued)=>{
@@ -1292,16 +1494,16 @@ body{min-width:320px}
         canvasRoundRect(ctx,M,22,42,42,12,'#183f3c');ctx.fillStyle='#fff';ctx.font='700 13px Georgia,serif';ctx.textAlign='center';ctx.fillText('MS',M+21,48);ctx.textAlign='left';
         ctx.fillStyle='#183f3c';ctx.font='700 13px Arial,sans-serif';ctx.fillText('IGLESIA MONTE DE SION',88,38);
         ctx.fillStyle='#72817a';ctx.font='8px Arial,sans-serif';ctx.fillText('CONTROL INTERNO DE LA TIENDA',88,53);
-        ctx.textAlign='right';ctx.fillStyle='#183f3c';ctx.font='700 17px Georgia,serif';ctx.fillText(continued?'Corte diario · continuación':'Reporte de corte diario',W-M,36);
-        ctx.fillStyle='#876a32';ctx.font='700 9px Arial,sans-serif';ctx.fillText(dateLabel(date),W-M,53);ctx.textAlign='left';
+        ctx.textAlign='right';ctx.fillStyle='#183f3c';ctx.font='700 17px Georgia,serif';ctx.fillText(continued?(cashSession?'Reporte de periodo · continuación':'Corte diario · continuación'):(cashSession?'Reporte de periodo de caja':'Reporte de corte diario'),W-M,36);
+        ctx.fillStyle='#876a32';ctx.font='700 9px Arial,sans-serif';ctx.fillText(cashSession?`${dateLabel(periodStart)} al ${dateLabel(periodEnd)}`:dateLabel(date),W-M,53);ctx.textAlign='left';
         ctx.strokeStyle='#dce3dc';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(M,76);ctx.lineTo(W-M,76);ctx.stroke();
       };
       const addPage=(continued=false)=>{
         pageNo++;const canvas=document.createElement('canvas');canvas.width=W*SCALE;canvas.height=H*SCALE;const ctx=canvas.getContext('2d');ctx.scale(SCALE,SCALE);drawHeader(ctx,continued);page={canvas,ctx,y:continued?100:91};pages.push(canvas);
         if(!continued){
-          const gap=12,w=(CW-gap*2)/3,h=65;const cards=[['VENDIDO EN EL DÍA',money(gross)],['COBRADO EN EL DÍA',money(collected)],['SALDO PENDIENTE TOTAL',money(debt)]];
+          const gap=12,w=(CW-gap*2)/3,h=65;const cards=[[cashSession?'VENDIDO EN EL PERIODO':'VENDIDO EN EL DÍA',money(gross)],[cashSession?'COBRADO EN EL PERIODO':'COBRADO EN EL DÍA',money(collected)],['SALDO PENDIENTE TOTAL',money(debt)]];
           cards.forEach((c,i)=>{const x=M+i*(w+gap);canvasRoundRect(ctx,x,page.y,w,h,11,'#fff','#e1e7df');ctx.fillStyle='#728078';ctx.font='700 8px Arial,sans-serif';ctx.fillText(c[0],x+13,page.y+19);ctx.fillStyle='#183f3c';ctx.font='20px Georgia,serif';ctx.fillText(c[1],x+13,page.y+47)});
-          page.y+=h+14;ctx.fillStyle='#6f7e76';ctx.font='8px Arial,sans-serif';ctx.fillText(`${sales.length} ${sales.length===1?'venta':'ventas'} · ${units} ${units===1?'artículo':'artículos'} vendidos · ${pays.length} ${pays.length===1?'pago recibido':'pagos recibidos'}`,M,page.y);page.y+=22;
+          page.y+=h+14;ctx.fillStyle='#6f7e76';ctx.font='8px Arial,sans-serif';ctx.fillText(`${sales.length} ${sales.length===1?'venta':'ventas'} · ${units} ${units===1?'artículo':'artículos'} vendidos · ${pays.length} ${pays.length===1?'pago recibido':'pagos recibidos'}${cashSession?' · Periodo completo':''}`,M,page.y);page.y+=22;
         }else{ctx.fillStyle='#876a32';ctx.font='700 8px Arial,sans-serif';ctx.fillText(`REPORTE DEL ${dateLabel(date).toUpperCase()}`,M,page.y-12)}
       };
       const footer=()=>{const ctx=page.ctx;ctx.strokeStyle='#dce3dc';ctx.beginPath();ctx.moveTo(M,570);ctx.lineTo(W-M,570);ctx.stroke();ctx.fillStyle='#7a8881';ctx.font='7px Arial,sans-serif';ctx.textAlign='left';ctx.fillText('Iglesia Monte de Sion · Reporte interno de la tienda',M,583);ctx.textAlign='right';ctx.fillText(`Página ${pageNo} · Vendido = ventas registradas · Cobrado = pagos recibidos`,W-M,583);ctx.textAlign='left'};
@@ -1315,13 +1517,13 @@ body{min-width:320px}
       };
       const drawEmpty=(text)=>{const ctx=page.ctx;canvasRoundRect(ctx,M,page.y,CW,42,8,'#fff','#e2e8e1');ctx.fillStyle='#78877f';ctx.font='9px Arial,sans-serif';ctx.textAlign='center';ctx.fillText(text,W/2,page.y+25);ctx.textAlign='left';page.y+=52};
       addPage(false);
-      const salesCols=[{label:'#',w:26},{label:'HORA',w:52},{label:'PERSONA',w:112,maxLines:2},{label:'PRODUCTOS Y CANTIDADES',w:260,maxLines:4},{label:'TOTAL',w:68,align:'right'},{label:'ABONADO',w:68,align:'right'},{label:'PENDIENTE',w:72,align:'right'},{label:'ESTADO',w:116}];
-      sectionTitle('Ventas del día');
-      if(sales.length){drawTableHead(salesCols);sales.forEach((s,i)=>{const personLines=[personName(s.personId),personTypeLabel(personType(s.personId))];const products=(s.items||[]).map(it=>`${saleItemLabel(it)} × ${Number(it.qty)||0}`);drawTableRow(salesCols,[String(i+1),timeLabel(s.createdAt),personLines,products,money(s.total),money(totalPaid(s)),money(balance(s)),isPaid(s)?'Pagado':'Pendiente'],i)})}else drawEmpty('No hay ventas registradas en esta fecha.');
+      const salesCols=[{label:'#',w:22},{label:'FECHA',w:58},{label:'HORA',w:48},{label:'PERSONA',w:104,maxLines:2},{label:'PRODUCTOS Y CANTIDADES',w:238,maxLines:4},{label:'TOTAL',w:64,align:'right'},{label:'ABONADO',w:64,align:'right'},{label:'PENDIENTE',w:72,align:'right'},{label:'ESTADO',w:104}];
+      sectionTitle(cashSession?'Ventas de todo el periodo':'Ventas del día');
+      if(sales.length){drawTableHead(salesCols);sales.forEach((s,i)=>{const personLines=[personName(s.personId),personTypeLabel(personType(s.personId))];const products=(s.items||[]).map(it=>`${saleItemLabel(it)} × ${Number(it.qty)||0}`);drawTableRow(salesCols,[String(i+1),dateLabel(saleDate(s)),timeLabel(s.createdAt),personLines,products,money(s.total),money(totalPaid(s)),money(balance(s)),isPaid(s)?'Pagado':'Pendiente'],i)})}else drawEmpty('No hay ventas registradas en esta fecha.');
       const paymentCols=[{label:'#',w:30},{label:'HORA',w:70},{label:'PERSONA',w:170,maxLines:2},{label:'CONCEPTO',w:414,maxLines:2},{label:'IMPORTE',w:90,align:'right',bold:true}];
       if(page.y+84>MAX_Y){footer();addPage(true)}else{page.y+=10}
-      sectionTitle('Pagos recibidos en el día');
-      if(pays.length){drawTableHead(paymentCols);pays.forEach((p,i)=>{drawTableRow(paymentCols,[String(i+1),timeLabel(p.date),[personName(p.personId),personTypeLabel(personType(p.personId))],paymentDescription(p),money(p.amount)],i)})}else drawEmpty('No se recibieron pagos en esta fecha.');
+      sectionTitle(cashSession?'Pagos recibidos durante el periodo':'Pagos recibidos en el día');
+      if(pays.length){drawTableHead(paymentCols);pays.forEach((p,i)=>{drawTableRow(paymentCols,[String(i+1),dateLabel(localDateKey(new Date(p.date))),timeLabel(p.date),[personName(p.personId),personTypeLabel(personType(p.personId))],paymentDescription(p),money(p.amount)],i)})}else drawEmpty('No se recibieron pagos en esta fecha.');
       sectionTitle('Resumen de caja y efectivo');
       const cashCols=[{label:'CONCEPTO',w:193.5},{label:'IMPORTE / ESTADO',w:193.5},{label:'CONCEPTO',w:193.5},{label:'IMPORTE / ESTADO',w:193.5}];drawTableHead(cashCols);
       const cashRows=[
@@ -1334,24 +1536,35 @@ body{min-width:320px}
         ['Venta neta tras devoluciones',money(cm.netSales),'Saldo pendiente total',money(cm.debt)]
       ];cashRows.forEach((r,i)=>drawTableRow(cashCols,r,i));
       if(cashSession){sectionTitle('Conteo físico por denominación');const denomCols=[{label:'DENOMINACIÓN',w:258},{label:'PIEZAS',w:258,align:'right'},{label:'TOTAL',w:258,align:'right'}];drawTableHead(denomCols);CASH_DENOMINATIONS.forEach((d,i)=>{const qty=Number(cashSession.denominationCounts?.[String(d)]||0);drawTableRow(denomCols,[money(d),String(qty),money(d*qty)],i)});}
-      sectionTitle('Gastos, retiros y compras de mercancía');
-      const outRows=cashMoves.filter(m=>m.type!=='refund');const outCols=[{label:'HORA',w:90},{label:'TIPO',w:100},{label:'CONCEPTO',w:390,maxLines:2},{label:'IMPORTE',w:194,align:'right'}];
-      if(outRows.length){drawTableHead(outCols);outRows.forEach((m,i)=>drawTableRow(outCols,[timeLabel(m.createdAt),m.type==='expense'?'Gasto':'Retiro',[m.concept,m.note||''],money(m.amount)],i))}else drawEmpty('No se registraron gastos ni retiros.');
-      sectionTitle('Devoluciones registradas');
-      const returnCols=[{label:'HORA',w:85},{label:'PERSONA',w:150},{label:'PRODUCTOS',w:280,maxLines:3},{label:'VALOR',w:85,align:'right'},{label:'REEMBOLSO',w:90,align:'right'},{label:'AJUSTE DE DEUDA',w:84,align:'right'}];
-      if(cashReturns.length){drawTableHead(returnCols);cashReturns.forEach((r,i)=>drawTableRow(returnCols,[timeLabel(r.createdAt),personName(r.personId),(r.items||[]).map(it=>`${it.name} × ${it.qty}`),money(r.amount),money(r.refundAmount),money(r.debtReduction)],i))}else drawEmpty('No hubo devoluciones en esta fecha.');
-      sectionTitle('Mercancía recibida');
-      const receiptCols=[{label:'HORA',w:80},{label:'PRODUCTO',w:250},{label:'INVENTARIO',w:120},{label:'CANTIDAD',w:90,align:'right'},{label:'COSTO',w:100,align:'right'},{label:'PAGADO EN CAJA',w:134}];
-      if(stockReceipts.length){drawTableHead(receiptCols);stockReceipts.forEach((r,i)=>drawTableRow(receiptCols,[timeLabel(r.createdAt),r.productName,r.inventoryType==='external'?'Externo':'Principal',String(r.qty),money(r.totalCost),r.paidFromCash?'Sí':'No'],i))}else drawEmpty('No se registraron entradas de mercancía.');
-      const auditRows=(state.auditLog||[]).filter(a=>a.date===date).sort((a,b)=>new Date(a.createdAt)-new Date(b.createdAt));
-      sectionTitle('Historial de correcciones y movimientos administrativos');
-      const auditCols=[{label:'HORA',w:80},{label:'MOVIMIENTO',w:180,maxLines:2},{label:'DETALLE',w:390,maxLines:3},{label:'ENCARGADO/A',w:124,maxLines:2}];
-      if(auditRows.length){drawTableHead(auditCols);auditRows.forEach((a,i)=>drawTableRow(auditCols,[timeLabel(a.createdAt),a.action,a.detail,a.cashier||'Encargado/a'],i))}else drawEmpty('No hay correcciones administrativas en esta fecha.');
+      sectionTitle(cashSession?'Gastos, retiros y compras de mercancía del periodo':'Gastos, retiros y compras de mercancía');
+      const outRows=cashMoves.filter(m=>m.type!=='refund');const outCols=[{label:'FECHA',w:72},{label:'HORA',w:68},{label:'TIPO',w:96},{label:'CONCEPTO',w:350,maxLines:2},{label:'IMPORTE',w:188,align:'right'}];
+      if(outRows.length){drawTableHead(outCols);outRows.forEach((m,i)=>drawTableRow(outCols,[dateLabel(m.date),timeLabel(m.createdAt),m.type==='expense'?'Gasto':'Retiro',[m.concept,m.note||''],money(m.amount)],i))}else drawEmpty('No se registraron gastos ni retiros.');
+      sectionTitle(cashSession?'Devoluciones registradas en el periodo':'Devoluciones registradas');
+      const returnCols=[{label:'FECHA',w:72},{label:'HORA',w:65},{label:'PERSONA',w:135},{label:'PRODUCTOS',w:260,maxLines:3},{label:'VALOR',w:78,align:'right'},{label:'REEMBOLSO',w:78,align:'right'},{label:'AJUSTE',w:86,align:'right'}];
+      if(cashReturns.length){drawTableHead(returnCols);cashReturns.forEach((r,i)=>drawTableRow(returnCols,[dateLabel(r.date),timeLabel(r.createdAt),personName(r.personId),(r.items||[]).map(it=>`${it.name} × ${it.qty}`),money(r.amount),money(r.refundAmount),money(r.debtReduction)],i))}else drawEmpty('No hubo devoluciones en esta fecha.');
+      sectionTitle(cashSession?'Mercancía recibida durante el periodo':'Mercancía recibida');
+      const receiptCols=[{label:'FECHA',w:72},{label:'HORA',w:65},{label:'PRODUCTO',w:220},{label:'INVENTARIO',w:115},{label:'CANTIDAD',w:80,align:'right'},{label:'COSTO',w:92,align:'right'},{label:'PAGADO EN CAJA',w:113}];
+      if(stockReceipts.length){drawTableHead(receiptCols);stockReceipts.forEach((r,i)=>drawTableRow(receiptCols,[dateLabel(r.date),timeLabel(r.createdAt),r.productName,r.inventoryType==='external'?'Externo':'Principal',String(r.qty),money(r.totalCost),r.paidFromCash?'Sí':'No'],i))}else drawEmpty('No se registraron entradas de mercancía.');
+      const reserveMetrics=moneyBoxMetrics();
+      if(reserveMetrics.initialized){
+        sectionTitle('Dinero en Caja · fondo acumulado local (separado del corte operativo)');
+        const reserveCols=[{label:'CONCEPTO',w:258},{label:'IMPORTE',w:258,align:'right'},{label:'CONCEPTO',w:258},{label:'IMPORTE',w:0,align:'right'}];
+        const reserveSummaryCols=[{label:'CONCEPTO',w:387},{label:'IMPORTE',w:387,align:'right'}];
+        drawTableHead(reserveSummaryCols);
+        const signedFundAdjustment=reserveMetrics.adjustments>=0?`+${money(reserveMetrics.adjustments)}`:`−${money(Math.abs(reserveMetrics.adjustments))}`;
+        [['Saldo inicial del fondo',money(reserveMetrics.initial)],['Cobros automáticos de ventas locales',money(reserveMetrics.automaticIncome)],['Reembolsos locales',money(reserveMetrics.automaticRefunds)],['Ingresos manuales',money(reserveMetrics.deposits)],['Retiros manuales',money(reserveMetrics.withdrawals)],['Ajustes manuales netos',signedFundAdjustment],['Saldo disponible de Dinero en Caja',money(reserveMetrics.balance)]].forEach((r,i)=>drawTableRow(reserveSummaryCols,r,i));
+        const reserveRows=(state.moneyBox?.movements||[]).filter(m=>inPeriod(m.date)).sort((a,b)=>new Date(a.createdAt)-new Date(b.createdAt));
+        if(reserveRows.length){const reserveMoveCols=[{label:'FECHA',w:74},{label:'HORA',w:70},{label:'MOVIMIENTO',w:110},{label:'MOTIVO Y DETALLE',w:340,maxLines:3},{label:'ENCARGADO/A',w:110,maxLines:2},{label:'IMPORTE',w:70,align:'right'}];sectionTitle('Ingresos, retiros y ajustes manuales del fondo');drawTableHead(reserveMoveCols);reserveRows.forEach((m,i)=>{const label=m.type==='deposit'?'Ingreso':m.type==='withdrawal'?'Retiro':'Ajuste de saldo';const amount=m.type==='adjustment'?`${Number(m.delta)>=0?'+':'−'}${money(Math.abs(Number(m.delta)||0))}`:`${m.type==='deposit'?'+':'−'}${money(m.amount)}`;const detail=m.type==='adjustment'?`${m.reason||'—'} · Saldo anterior ${money(m.previousBalance)} → nuevo saldo ${money(m.targetBalance)}`:(m.reason||'—');drawTableRow(reserveMoveCols,[dateLabel(m.date),timeLabel(m.createdAt),label,detail,m.cashier||'Encargado/a',amount],i)})}
+      }
+      const auditRows=(state.auditLog||[]).filter(a=>inPeriod(a.date)).sort((a,b)=>new Date(a.createdAt)-new Date(b.createdAt));
+      sectionTitle(cashSession?'Historial de correcciones y movimientos del periodo':'Historial de correcciones y movimientos administrativos');
+      const auditCols=[{label:'FECHA',w:70},{label:'HORA',w:60},{label:'MOVIMIENTO',w:160,maxLines:2},{label:'DETALLE',w:360,maxLines:3},{label:'ENCARGADO/A',w:124,maxLines:2}];
+      if(auditRows.length){drawTableHead(auditCols);auditRows.forEach((a,i)=>drawTableRow(auditCols,[dateLabel(a.date),timeLabel(a.createdAt),a.action,a.detail,a.cashier||'Encargado/a'],i))}else drawEmpty('No hay correcciones administrativas en esta fecha.');
       pages.forEach((_,i)=>{if(i===pages.length-1)footer()});
-      const pdf=pdfCanvasBlob(pages);downloadBlob(pdf,`corte-monte-de-sion-${date}.pdf`);toast('Reporte PDF descargado correctamente.');
+      const pdf=pdfCanvasBlob(pages);downloadBlob(pdf,`corte-monte-de-sion-${cashSession?periodStart+'-al-'+periodEnd:date}.pdf`);toast('Reporte PDF descargado correctamente.');
     }catch(error){console.error('Error al generar PDF:',error);toast('No se pudo generar el PDF. Intenta nuevamente.')}
   }
-  function renderAll(){renderDashboard();renderSales();renderInventory('main');renderInventory('external');renderPeople();renderReport()}
+  function renderAll(){renderDashboard();renderSales();renderInventory('main');renderInventory('external');renderPeople();renderReport();renderMoneyBox()}
 
   document.addEventListener('click',e=>{
     const auditDelete=e.target.closest('[data-delete-audit]');if(auditDelete){deleteAuditEntry(auditDelete.dataset.deleteAudit);return}
@@ -1371,6 +1584,8 @@ body{min-width:320px}
     const cashAction=e.target.closest('[data-cash-action]');if(cashAction){const a=cashAction.dataset.cashAction;if(a==='open')openCashSession();if(a==='save-count')saveCashCount();if(a==='close')closeCashSession();if(a==='reopen')reopenCashSession();if(a==='expense')openCashMovementModal();if(a==='return')openReturnModal();if(a==='stock')openStockReceiptModal();return}
     const resetCash=e.target.closest('[data-reset-cash-session]');if(resetCash){resetCashHistorySession(resetCash.dataset.resetCashSession);return}
     const hideCashSession=e.target.closest('[data-hide-cash-session]');if(hideCashSession){hideCashHistorySession(hideCashSession.dataset.hideCashSession);return}
+    const moneyBoxAction=e.target.closest('[data-moneybox-action]');if(moneyBoxAction){openMoneyBoxModal(moneyBoxAction.dataset.moneyboxAction);return}
+    const moneyBoxDelete=e.target.closest('[data-delete-moneybox]');if(moneyBoxDelete){deleteMoneyBoxMovement(moneyBoxDelete.dataset.deleteMoneybox);return}
     const deleteMovement=e.target.closest('[data-delete-cash-movement]');if(deleteMovement){deleteCashMovement(deleteMovement.dataset.deleteCashMovement);return}
     const deleteReceipt=e.target.closest('[data-delete-stock-receipt]');if(deleteReceipt){deleteStockReceipt(deleteReceipt.dataset.deleteStockReceipt);return}
     const deleteReturn=e.target.closest('[data-delete-cash-return]');if(deleteReturn){deleteCashReturn(deleteReturn.dataset.deleteCashReturn);return}
