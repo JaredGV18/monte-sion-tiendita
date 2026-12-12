@@ -1,45 +1,43 @@
-MONTE DE SION · TIENDA — ACTUALIZACIÓN PARA GITHUB PAGES
-Versión 15 — Fondo acumulado con incorporación automática de movimientos anteriores del periodo abierto.
+MONTE DE SION · TIENDA — ACTUALIZACIÓN GITHUB PAGES v17
 
 QUÉ INCLUYE
-- Conserva todos los módulos, diseño e iconos profesionales de las versiones anteriores.
-- Inventario principal y externo, ventas, personas, pagos, adeudos, calculadora y reportes PDF.
-- Caja por periodos, apertura/cierre/reapertura, gastos, retiros, devoluciones y conteo por denominaciones.
-- Dinero en Caja, con ingresos, retiros, ajustes manuales y eliminación de movimientos sin revertir el saldo.
-- Historial de cortes y correcciones.
-- Conserva la clave local de datos: monteSionStore.v1.
+- Interfaz profesional y navegación lateral con iconos vectoriales.
+- Inventario principal y externo, productos con presentación/empresa, ventas, personas, pagos, adeudos y calculadora.
+- Corte por periodos, apertura/cierre/reapertura, conteo de efectivo, gastos/retiros con cambio separado, cambio devuelto, devoluciones, mercancía recibida e historial de cortes/correcciones.
+- Fondo inicial editable y registro de encargada.
+- Dinero en Caja con cobros locales automáticos, reembolsos, ingresos, retiros, ajustes y eliminación de movimientos consolidando el saldo base.
+- PDF del corte y respaldo de datos.
 
-APERTURA ESPECIAL PARA DISPOSITIVOS CON DATOS EXISTENTES
-- Migración local v5, ejecutada una sola vez por navegador/dispositivo con registros previos.
-- Conserva las ventas, pagos, productos, existencias, personas, devoluciones, gastos, retiros y demás información existente.
-- Mantiene o prepara un periodo abierto con fondo inicial de $132.00 y encargada Carmela Vicente Perez.
-- Si el dispositivo tiene ventas activas del 6 de diciembre de 2026, el periodo se ajusta para comenzar el 6 de diciembre y mostrar esas ventas dentro del periodo abierto.
-- Si no tiene ventas del 6 de diciembre, respeta la fecha de su periodo abierto existente o utiliza la fecha actual cuando deba crear una apertura.
-- No vuelve a ejecutar la migración v5 después de completarse.
+MIGRACIÓN ESPECIAL v17 — DISPOSITIVOS CON DATOS EXISTENTES
+- La clave de almacenamiento local permanece exactamente igual: monteSionStore.v1.
+- Se usa una nueva clave de migración de apertura v7, para que también se ejecute en dispositivos que ya usaron la migración v6 de versiones anteriores.
+- En navegadores con movimientos previos, conserva ventas, pagos, productos, existencias, personas, gastos, retiros, devoluciones, sesiones e historial.
+- Deja/prepara el periodo abierto con fondo inicial de $132.00 y encargada Carmela Vicente Perez.
+- Si el dispositivo contiene ventas no anuladas del 6 de diciembre de 2026, el periodo abierto se establece desde el 6 de diciembre de 2026 para incluirlas. Si no, respeta el periodo abierto existente o utiliza la fecha local actual si necesita crear uno.
+- Los cierres que se reabran se conservan en el historial interno de cierres anteriores.
+- La migración se marca como completada una sola vez por navegador/dispositivo.
 
-DINERO EN CAJA — INCORPORACIÓN DE MOVIMIENTOS YA REGISTRADOS
-- Cuando se registra por primera vez el saldo inicial de Dinero en Caja y existe un periodo abierto, la fecha de inicio del cálculo se establece en el comienzo de ese periodo.
-- Así se incorporan automáticamente los cobros y reembolsos del inventario principal ya guardados en este dispositivo desde la fecha de apertura, además de los movimientos futuros de ese periodo.
-- El inventario externo nunca se incluye.
-- Si Dinero en Caja ya estaba inicializado, la migración v1 mueve una sola vez el inicio del cálculo a la fecha de inicio del periodo que permanezca abierto en ese dispositivo, únicamente si el inicio registrado era posterior. El importe del saldo base no se modifica; se agregan al cálculo los cobros locales del periodo que ya estaban guardados.
-- El historial conserva la fecha real en que se registró el importe inicial; la fecha de inicio de acumulación puede ser anterior para incluir el periodo en curso.
-- Nota: el saldo inicial que se introduzca debe ser el dinero base previo a sumar los cobros ya registrados desde el inicio del periodo; no introduzcas un saldo que ya incluya esos mismos cobros, para evitar duplicarlos.
+DINERO EN CAJA — MIGRACIÓN HISTÓRICA v3
+- Si el saldo inicial de Dinero en Caja ya estaba registrado y su fecha de inicio era posterior al periodo que queda abierto, se amplía el inicio del cálculo a la fecha de apertura del periodo.
+- Se incorporan cobros y reembolsos del inventario principal ya registrados dentro del periodo abierto, además de los posteriores.
+- Si todavía no se ha registrado el saldo inicial de Dinero en Caja, al registrarlo se usa la fecha de apertura del periodo para incorporar movimientos históricos del periodo.
+- El inventario externo no participa.
+- El saldo base debe ser el importe previo a sumar los cobros históricos desde la apertura; no se deben introducir montos que ya incluyan esos mismos cobros, para evitar duplicación.
 
-IMPORTANTE SOBRE LOS CELULARES
-- Cada celular guarda sus datos localmente. GitHub Pages distribuye la aplicación, pero NO sincroniza ni combina ventas entre celulares.
-- Antes de actualizar, exporta un respaldo desde CADA celular y guarda los archivos por separado. No subas los respaldos al repositorio público.
-- Actualiza sobre el mismo repositorio y la misma URL. No desinstales la PWA ni borres los datos de Chrome.
-- La migración de $132/Carmela se aplica a los navegadores con movimientos existentes que carguen esta versión por primera vez; instalaciones nuevas sin registros no reciben esta apertura automática.
+CÓMO ACTUALIZAR SIN PERDER DATOS
+1. En CADA celular, exporta un respaldo por separado desde la aplicación y guarda esos archivos en un lugar privado. No subas respaldos al repositorio público.
+2. Extrae este ZIP en la computadora.
+3. Entra al MISMO repositorio de GitHub ya publicado. No crees otro repositorio ni cambies la URL.
+4. En la raíz del repositorio usa Add file → Upload files y sube todos los archivos extraídos, reemplazando los existentes. index.html debe quedar directamente en la raíz.
+5. Pulsa Commit changes. Conserva GitHub Pages en Deploy from a branch, main, /(root).
+6. Espera a que Pages publique; abre la misma URL en cada celular, recarga y vuelve a abrir la PWA. No desinstales ni borres los datos de Chrome.
+7. Actualiza primero el celular con ventas del 6-dic-2026 y verifica que sus ventas sigan visibles, periodo iniciado el 6-dic, fondo $132 y encargada Carmela Vicente Perez. Luego repite en el segundo celular.
 
-CÓMO ACTUALIZAR EL REPOSITORIO EXISTENTE
-1. Extrae el ZIP.
-2. Abre el mismo repositorio de GitHub donde ya está publicada Monte de Sion; no crees otro.
-3. En la raíz selecciona Add file → Upload files.
-4. Sube todos los archivos extraídos y reemplaza los anteriores.
-5. Guarda con Commit changes.
-6. Conserva Settings → Pages: Deploy from a branch, main, /(root).
-7. Cuando Pages publique, abre la misma URL en cada celular. Cierra y vuelve a abrir la PWA o recarga la página.
-8. Comprueba ventas anteriores, periodo abierto, fondo inicial de $132.00, encargada Carmela Vicente Perez y el saldo de Dinero en Caja.
+IMPORTANTE
+- GitHub Pages distribuye la aplicación, pero NO sincroniza ni combina datos entre celulares. Cada navegador/dispositivo conserva sus propios registros locales.
+- La migración de $132 se aplica una vez a cada navegador que tenga registros existentes y cargue v17 por primera vez. Cualquier otro dispositivo con registros también recibirá esa configuración. Los dispositivos nuevos/vacíos no reciben la apertura especial automática.
+- Si algún dispositivo contiene datos que ya no están disponibles localmente, el ZIP no puede recuperarlos; por eso es esencial exportar el respaldo de cada teléfono antes de actualizar.
+- El campo de dinero inicial de Dinero en Caja debe representar el saldo base antes de sumar cobros del periodo, para evitar contar dos veces ventas que ya se incluyeron.
 
-ARCHIVOS EN LA RAÍZ
+ARCHIVOS EN RAÍZ
 index.html, manifest.webmanifest, sw.js, icon-192.png, icon-512.png, jesus-cosmos.gif y LEEME.txt.
