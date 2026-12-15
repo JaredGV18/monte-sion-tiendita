@@ -7,7 +7,7 @@
   <link rel="manifest" href="./manifest.webmanifest">
   <meta name="description" content="Control personal de inventario, ventas y adeudos de la tienda de Iglesia Monte de Sion.">
   <title>Monte de Sion · Tienda</title>
-  <meta name="application-version" content="v18-interfaz-animacion-completa-caja132-carmela-dinero-cambio-separado">
+  <meta name="application-version" content="v16-caja132-carmela-cambio-gasto-retiro-backfill">
   <style>
     :root{
       --forest:#183f3c;--forest-2:#24554f;--sage:#dce9e1;--mint:#eef5f0;
@@ -387,376 +387,6 @@ body{min-width:320px}
 @media(max-width:900px){.moneybox-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.moneybox-grid{grid-template-columns:1fr 1fr}.moneybox-balance strong{font-size:30px}}
 </style>
-
-<style id="monte-sion-sidebar-arc-animation">
-/* Mantener el menú lateral oscuro de Monte de Sion y añadir movimiento ARC sutil. */
-:root{
-  --ui-sidebar:#1d2938;
-  --ui-sidebar-deep:#182433;
-  --ui-accent:#087f83;
-  --ui-accent-light:#48d1ce;
-}
-.sidebar{
-  background:linear-gradient(180deg,#1d2938 0%,#182433 100%) !important;
-  color:#e7edf4 !important;
-}
-.sidebar .brand-title{color:#fff !important;}
-.sidebar .brand-sub{color:#aebdca !important;}
-.sidebar-new-sale{
-  background:#087f83 !important;
-  color:#fff !important;
-  transition:background .22s ease,transform .28s cubic-bezier(.2,.8,.2,1),box-shadow .28s ease !important;
-}
-.sidebar-new-sale:hover{
-  background:#0b989b !important;
-  transform:translateY(-2px) !important;
-  box-shadow:0 10px 23px rgba(0,0,0,.20),0 0 0 3px rgba(72,209,206,.10) !important;
-}
-#topNav.nav{
-  display:flex !important;
-  flex-direction:column !important;
-  align-items:stretch !important;
-  justify-content:flex-start !important;
-  gap:5px !important;
-  padding:0 !important;
-  margin:0 !important;
-  background:transparent !important;
-  border:0 !important;
-  border-radius:0 !important;
-  box-shadow:none !important;
-  overflow:visible !important;
-}
-#topNav.nav button{
-  position:relative;
-  isolation:isolate;
-  width:100% !important;
-  min-height:43px !important;
-  flex:0 0 auto !important;
-  display:flex !important;
-  flex-direction:row !important;
-  align-items:center !important;
-  justify-content:flex-start !important;
-  gap:12px !important;
-  padding:11px 12px !important;
-  border:0 !important;
-  border-radius:8px !important;
-  background:transparent !important;
-  color:#c5d0dc !important;
-  text-align:left !important;
-  font-size:12px !important;
-  font-weight:600 !important;
-  letter-spacing:normal !important;
-  box-shadow:none;
-  transform:translateX(0);
-  transition:background .22s ease,color .22s ease,transform .28s cubic-bezier(.2,.8,.2,1),box-shadow .28s ease !important;
-}
-#topNav.nav button:hover{
-  background:rgba(255,255,255,.075) !important;
-  color:#fff !important;
-  transform:translateX(3px) !important;
-}
-#topNav.nav button.active{
-  color:#fff !important;
-  background-color:#087f83 !important;
-  background-image:linear-gradient(108deg,transparent 28%,rgba(255,255,255,.015) 39%,rgba(255,255,255,.16) 51%,rgba(255,255,255,.025) 63%,transparent 76%) !important;
-  background-size:240% 100% !important;
-  animation:arcSidebarSweep 5.2s ease-in-out infinite,arcSidebarGlow 3.2s ease-in-out infinite !important;
-  box-shadow:inset 3px 0 #48d1ce,0 5px 15px rgba(0,0,0,.12) !important;
-  transform:translateX(0) !important;
-}
-#topNav.nav .nav-icon{
-  position:relative;
-  isolation:isolate;
-  width:20px !important;
-  height:20px !important;
-  flex:0 0 20px !important;
-  display:inline-flex !important;
-  align-items:center;
-  justify-content:center;
-  border-radius:50%;
-  background:transparent;
-  color:#9eacba !important;
-  transition:color .24s ease,transform .3s cubic-bezier(.2,.8,.2,1),background .24s ease,box-shadow .24s ease !important;
-}
-#topNav.nav .nav-icon svg{
-  width:18px !important;height:18px !important;display:block;
-  stroke:currentColor;
-  transition:transform .32s ease,filter .32s ease;
-}
-#topNav.nav button:hover .nav-icon{color:#e5edf4 !important;transform:translateY(-1px) scale(1.06);}
-#topNav.nav button.active .nav-icon{
-  color:#fff !important;
-  background:rgba(255,255,255,.10);
-  box-shadow:0 0 0 1px rgba(255,255,255,.10);
-  transform:scale(1.04);
-}
-#topNav.nav button.active .nav-icon::before{
-  content:"";position:absolute;inset:-5px;border:1px solid rgba(112,239,229,.72);
-  border-radius:50%;opacity:0;pointer-events:none;
-  animation:arcSidebarHalo 2.35s cubic-bezier(.18,.65,.35,1) infinite;
-}
-#topNav.nav button.active .nav-icon::after{
-  content:"";position:absolute;top:-1px;right:-2px;width:5px;height:5px;border-radius:50%;
-  background:#fff;box-shadow:0 0 0 2px rgba(72,209,206,.20),0 0 10px 3px rgba(72,209,206,.85);
-  animation:arcSidebarSpark 2.25s ease-in-out infinite;pointer-events:none;
-}
-#topNav.nav .nav-emoji{width:20px !important;display:inline-grid;place-items:center;font-size:16px;}
-.sidebar::after{
-  content:"";position:absolute;top:0;left:-38%;width:32%;height:1px;pointer-events:none;
-  background:linear-gradient(90deg,transparent,rgba(72,209,206,.70),rgba(255,255,255,.65),transparent);
-  filter:drop-shadow(0 0 5px rgba(72,209,206,.38));
-  animation:arcSidebarTopSweep 8s ease-in-out infinite;
-}
-.workspace .view.active{animation:arcSidebarPageEnter .34s cubic-bezier(.2,.7,.2,1) !important;}
-@keyframes arcSidebarSweep{
-  0%{background-position:130% 0}
-  55%,100%{background-position:-130% 0}
-}
-@keyframes arcSidebarGlow{
-  0%,100%{box-shadow:inset 3px 0 #48d1ce,0 5px 15px rgba(0,0,0,.12)}
-  50%{box-shadow:inset 3px 0 #70eee6,0 5px 19px rgba(0,0,0,.16),0 0 13px rgba(32,190,184,.14)}
-}
-@keyframes arcSidebarHalo{
-  0%{transform:scale(.78);opacity:.72}
-  78%,100%{transform:scale(1.38);opacity:0}
-}
-@keyframes arcSidebarSpark{
-  0%,100%{transform:scale(.82);opacity:.68}
-  50%{transform:scale(1.22);opacity:1}
-}
-@keyframes arcSidebarTopSweep{
-  0%{left:-38%;opacity:0}
-  14%{opacity:.85}
-  72%{opacity:.65}
-  100%{left:112%;opacity:0}
-}
-@keyframes arcSidebarPageEnter{
-  from{opacity:0;transform:translateY(7px);filter:blur(1.5px)}
-  to{opacity:1;transform:translateY(0);filter:blur(0)}
-}
-/* En tabletas conserva el menú oscuro arriba; en móvil utiliza la barra inferior existente. */
-@media(max-width:850px){
-  #topNav.nav{flex-direction:row !important;align-items:center !important;justify-content:flex-start !important;overflow-x:auto !important;}
-  #topNav.nav button{width:auto !important;min-width:74px !important;min-height:42px !important;flex:0 0 auto !important;}
-  #topNav.nav button.active{transform:translateY(-1px) !important;}
-}
-@media(max-width:600px){
-  .sidebar{display:none !important;}
-  .bottom-nav button.active .nav-icon::before{content:"";position:absolute;inset:-4px;border:1px solid rgba(18,160,154,.38);border-radius:50%;animation:arcSidebarHalo 2.35s ease-out infinite;}
-  .bottom-nav button.active .nav-icon::after{content:"";position:absolute;top:1px;right:1px;width:5px;height:5px;border-radius:50%;background:#087f83;box-shadow:0 0 9px rgba(32,170,166,.6);animation:arcSidebarSpark 2.25s ease-in-out infinite;}
-}
-@media(prefers-reduced-motion:reduce){
-  .sidebar::after,#topNav.nav button.active,#topNav.nav button.active .nav-icon::before,
-  #topNav.nav button.active .nav-icon::after,.workspace .view.active,
-  .bottom-nav button.active .nav-icon::before,.bottom-nav button.active .nav-icon::after{
-    animation:none !important;transition:none !important;
-  }
-}
-</style>
-
-
-<style id="monte-sion-arc-full-app">
-/* Movimiento ARC extendido a toda la aplicación, manteniendo la paleta azul marino/turquesa. */
-:root{
-  --arc-teal:#087f83;
-  --arc-teal-bright:#48d1ce;
-  --arc-soft-ring:rgba(8,127,131,.15);
-  --arc-shadow:0 12px 28px rgba(22,48,63,.075);
-}
-html{scroll-behavior:smooth}
-body{position:relative;isolation:isolate}
-body::before{
-  content:"";position:fixed;inset:-25%;z-index:-1;pointer-events:none;
-  background:
-    radial-gradient(ellipse at 12% 18%,rgba(72,209,206,.055),transparent 34%),
-    radial-gradient(ellipse at 88% 78%,rgba(92,145,184,.055),transparent 36%);
-  animation:arcAmbientDrift 22s ease-in-out infinite alternate;
-}
-.workspace{position:relative;isolation:isolate}
-.workspace::before{
-  content:"";position:absolute;top:0;left:0;right:0;height:1px;pointer-events:none;
-  background:linear-gradient(90deg,transparent,rgba(8,127,131,.2),rgba(72,209,206,.56),transparent);
-  background-size:220% 100%;animation:arcTopLine 9s ease-in-out infinite;
-}
-/* Cambio de sección con entrada escalonada. */
-.workspace .view.active{
-  animation:arcViewReveal .48s cubic-bezier(.2,.72,.22,1) both !important;
-}
-.workspace .view.active > .section-head,
-.workspace .view.active > .panel-head,
-.workspace .view.active > h2,
-.workspace .view.active > h3{
-  animation:arcContentRise .46s cubic-bezier(.2,.72,.22,1) both;
-}
-.workspace .view.active > *:nth-child(2){animation:arcContentRise .48s .045s cubic-bezier(.2,.72,.22,1) both}
-.workspace .view.active > *:nth-child(3){animation:arcContentRise .50s .085s cubic-bezier(.2,.72,.22,1) both}
-.workspace .view.active > *:nth-child(4){animation:arcContentRise .52s .125s cubic-bezier(.2,.72,.22,1) both}
-.workspace .view.active > *:nth-child(5){animation:arcContentRise .54s .165s cubic-bezier(.2,.72,.22,1) both}
-/* Tarjetas: brillo breve al entrar y elevación ligera al pasar el cursor. */
-.workspace .panel,
-.workspace .stat-card,
-.workspace .cash-panel,
-.workspace .cash-metric,
-.workspace .moneybox-card,
-.workspace .report-metric,
-.workspace .person-card,
-.workspace .quick-action,
-.workspace .product-card,
-.workspace .product-row,
-.workspace .pick-card,
-.workspace .sale-card,
-.workspace .history-card{
-  position:relative;transition:transform .28s cubic-bezier(.2,.8,.2,1),box-shadow .28s ease,border-color .28s ease,background-color .28s ease;
-  will-change:transform;
-}
-.workspace .panel:hover,
-.workspace .stat-card:hover,
-.workspace .cash-panel:hover,
-.workspace .cash-metric:hover,
-.workspace .moneybox-card:hover,
-.workspace .report-metric:hover,
-.workspace .person-card:hover,
-.workspace .quick-action:hover,
-.workspace .product-card:hover,
-.workspace .product-row:hover,
-.workspace .pick-card:hover,
-.workspace .sale-card:hover,
-.workspace .history-card:hover{
-  transform:translateY(-2px);
-  box-shadow:var(--arc-shadow),0 0 0 1px rgba(8,127,131,.055);
-  border-color:rgba(8,127,131,.22);
-}
-.workspace .stat-card::after,
-.workspace .cash-metric::after,
-.workspace .moneybox-card::after,
-.workspace .report-metric::after{
-  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;
-  background:linear-gradient(112deg,transparent 18%,rgba(255,255,255,.72) 48%,transparent 76%);
-  background-size:220% 100%;background-position:140% 0;
-}
-.workspace .stat-card:hover::after,
-.workspace .cash-metric:hover::after,
-.workspace .moneybox-card:hover::after,
-.workspace .report-metric:hover::after{
-  opacity:.7;animation:arcCardShine 1.05s ease-out both;
-}
-/* Botones: barrido luminoso discreto y respuesta táctil. */
-.workspace button:not(.link-btn):not(.modal-close),
-.sidebar-new-sale{
-  position:relative;isolation:isolate;overflow:hidden;
-  transition:transform .22s cubic-bezier(.2,.8,.2,1),box-shadow .24s ease,background-color .24s ease,border-color .24s ease,color .24s ease;
-}
-.workspace button:not(.link-btn):not(.modal-close)::after,
-.sidebar-new-sale::after{
-  content:"";position:absolute;inset:-2px;z-index:-1;pointer-events:none;
-  background:linear-gradient(108deg,transparent 28%,rgba(255,255,255,.34) 49%,transparent 70%);
-  transform:translateX(-125%);opacity:0;
-}
-.workspace button:not(.link-btn):not(.modal-close):hover,
-.sidebar-new-sale:hover{
-  transform:translateY(-2px);
-  box-shadow:0 9px 20px rgba(8,79,87,.13),0 0 0 3px rgba(72,209,206,.07);
-}
-.workspace button:not(.link-btn):not(.modal-close):hover::after,
-.sidebar-new-sale:hover::after{
-  opacity:1;animation:arcButtonSweep .85s ease-out both;
-}
-.workspace button:not(.link-btn):not(.modal-close):active,
-.sidebar-new-sale:active{transform:translateY(0) scale(.985)}
-.workspace button:focus-visible,
-.sidebar button:focus-visible{
-  outline:3px solid rgba(72,209,206,.48)!important;outline-offset:3px!important;
-}
-/* Campos: foco luminoso, sin alterar el valor ni la lógica de formularios. */
-.workspace input,
-.workspace select,
-.workspace textarea{
-  transition:border-color .22s ease,box-shadow .22s ease,background-color .22s ease,transform .22s ease;
-}
-.workspace input:focus,
-.workspace select:focus,
-.workspace textarea:focus{
-  border-color:#16a6a6!important;
-  box-shadow:0 0 0 3px rgba(22,166,166,.12),0 4px 14px rgba(8,127,131,.06)!important;
-  background:#fff;
-}
-/* Tablas: filas con resalte turquesa al pasar el cursor. */
-.workspace table tbody tr{transition:background-color .2s ease,box-shadow .2s ease}
-.workspace table tbody tr:hover{background:rgba(8,127,131,.045)}
-.workspace table tbody tr:hover td{color:#244b50}
-.workspace table thead th{position:relative}
-.workspace .table-wrap{transition:border-color .25s ease,box-shadow .25s ease}
-.workspace .table-wrap:hover{border-color:rgba(8,127,131,.25);box-shadow:0 7px 18px rgba(22,48,63,.045)}
-/* Listas, actividad reciente y selector de productos. */
-.workspace .list-row,
-.workspace .person-card,
-.workspace .product-pick,
-.workspace .product-option,
-.workspace .sale-row,
-.workspace .movement-row{
-  transition:background-color .2s ease,transform .22s ease,border-color .22s ease;
-}
-.workspace .list-row:hover,
-.workspace .person-card:hover,
-.workspace .product-pick:hover,
-.workspace .product-option:hover,
-.workspace .sale-row:hover,
-.workspace .movement-row:hover{background-color:rgba(8,127,131,.035);transform:translateX(2px)}
-/* Iconos: giro/halo muy leve solo al interactuar. */
-.workspace .stat-icon,
-.workspace .quick-icon,
-.workspace .product-category-icon,
-.workspace .nav-icon,
-.sidebar-footer-mark{
-  transition:transform .28s cubic-bezier(.2,.8,.2,1),box-shadow .28s ease,filter .28s ease;
-}
-.workspace .quick-action:hover .quick-icon,
-.workspace .person-card:hover .person-avatar,
-.workspace .product-pick:hover .product-category-icon,
-.workspace .product-option:hover .product-category-icon{
-  transform:scale(1.07) rotate(-3deg);box-shadow:0 0 0 4px rgba(8,127,131,.07);
-}
-.workspace .stat-card:hover .stat-icon{transform:translateY(-2px) scale(1.07);filter:drop-shadow(0 3px 6px rgba(8,127,131,.15))}
-/* Encabezado, cita y fondo cósmico. */
-.workspace .hero{position:relative;overflow:hidden;isolation:isolate;background-size:cover;background-position:50% 44%;animation:arcHeroBreath 18s ease-in-out infinite alternate}
-.workspace .hero::after{
-  content:"";position:absolute;top:0;bottom:0;left:-45%;width:34%;z-index:0;pointer-events:none;
-  background:linear-gradient(100deg,transparent,rgba(255,255,255,.12),rgba(72,209,206,.10),transparent);
-  transform:skewX(-18deg);animation:arcHeroSweep 12s ease-in-out infinite;
-}
-.workspace .hero-kicker,.workspace .hero h1,.workspace .hero-flower{position:relative;z-index:1}
-.workspace .hero-flower{animation:arcFlowerFloat 6s ease-in-out infinite}
-/* Ventanas emergentes y avisos. */
-.workspace .modal-backdrop{animation:arcBackdropIn .22s ease both}
-.workspace .modal{transform-origin:center;animation:arcModalIn .34s cubic-bezier(.18,.78,.22,1) both}
-.workspace .notice,.workspace .empty,.workspace .moneybox-note{transition:box-shadow .24s ease,border-color .24s ease,transform .24s ease}
-.workspace .notice:hover,.workspace .moneybox-note:hover{box-shadow:0 5px 15px rgba(22,48,63,.05);transform:translateY(-1px)}
-/* Indicadores, estados y botones de selección. */
-.workspace .badge,.workspace .pill,.workspace .cash-status{transition:transform .22s ease,box-shadow .22s ease}
-.workspace .badge:hover,.workspace .pill:hover,.workspace .cash-status:hover{transform:translateY(-1px);box-shadow:0 3px 9px rgba(8,127,131,.09)}
-/* Animaciones ARC globales. */
-@keyframes arcAmbientDrift{0%{transform:translate3d(-1.5%,0,0) scale(1)}100%{transform:translate3d(1.5%,1%,0) scale(1.035)}}
-@keyframes arcTopLine{0%{background-position:120% 0;opacity:.35}50%{opacity:.8}100%{background-position:-120% 0;opacity:.35}}
-@keyframes arcViewReveal{from{opacity:0;transform:translateY(11px);filter:blur(2px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
-@keyframes arcContentRise{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
-@keyframes arcCardShine{0%{background-position:140% 0;opacity:0}35%{opacity:.68}100%{background-position:-120% 0;opacity:0}}
-@keyframes arcButtonSweep{0%{transform:translateX(-125%);opacity:0}18%{opacity:.8}100%{transform:translateX(125%);opacity:0}}
-@keyframes arcHeroBreath{0%{background-position:48% 43%}100%{background-position:53% 47%}}
-@keyframes arcHeroSweep{0%,18%{left:-45%;opacity:0}30%{opacity:.65}60%,100%{left:125%;opacity:0}}
-@keyframes arcFlowerFloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-7px) rotate(3deg)}}
-@keyframes arcBackdropIn{from{opacity:0}to{opacity:1}}
-@keyframes arcModalIn{from{opacity:0;transform:translateY(12px) scale(.975);filter:blur(1px)}to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
-/* En pantallas estrechas se mantiene la misma respuesta de los controles. */
-@media(max-width:850px){
-  .workspace .view.active{animation-duration:.38s!important}
-  .workspace .panel:hover,.workspace .stat-card:hover,.workspace .cash-panel:hover,.workspace .cash-metric:hover,.workspace .moneybox-card:hover,.workspace .report-metric:hover,.workspace .person-card:hover,.workspace .quick-action:hover{transform:translateY(-1px)}
-}
-/* Respeto por la preferencia de reducir movimiento del sistema. */
-@media(prefers-reduced-motion:reduce){
-  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
-}
-</style>
-
 </head>
 <body>
 <div class="app-shell redesign-shell">
@@ -1047,11 +677,11 @@ body::before{
   }
 
   function applyOneTime132Opening(){
-    // Migración v8: vuelve a aplicar la configuración solicitada sin reemplazar los registros existentes.
+    // Migración v7: conserva todos los registros existentes y garantiza la apertura especial de $132 a nombre de Carmela.
     // Si este dispositivo tiene ventas activas del domingo 6 de diciembre de 2026,
     // el periodo se retrotrae a esa fecha para que dichas ventas queden dentro de la caja abierta.
     // La migración se ejecuta una sola vez por dispositivo y nunca sustituye las ventas/pagos.
-    const migrationKey='monteSion.cashOpening132.migration.v8';
+    const migrationKey='monteSion.cashOpening132.migration.v7';
     const targetCashier='Carmela Vicente Perez';
     const requestedSaleDate='2026-12-06';
     try{
@@ -1521,7 +1151,7 @@ El efectivo esperado se recalculará desde la apertura. Se conservarán todos lo
     return state.moneyBox;
   }
   function applyMoneyBoxBackfillOnce(){
-    const migrationKey='monteSion.moneyBox.openPeriodBackfill.v4';
+    const migrationKey='monteSion.moneyBox.openPeriodBackfill.v3';
     try{
       if(localStorage.getItem(migrationKey)==='done')return;
       const box=ensureMoneyBox();
@@ -1635,7 +1265,7 @@ El efectivo esperado se recalculará desde la apertura. Se conservarán todos lo
       }
     }
     if(persist()){
-      if(action==='initial'){localStorage.setItem('monteSion.moneyBox.openPeriodBackfill.v3','done');localStorage.setItem('monteSion.moneyBox.openPeriodBackfill.v4','done');}
+      if(action==='initial')localStorage.setItem('monteSion.moneyBox.openPeriodBackfill.v3','done');
       modalClose();renderMoneyBox();renderCashAudit($('reportDate')?.value||localDateKey());
       toast(action==='initial'?'Saldo inicial registrado. Se incorporaron los cobros locales anteriores del periodo abierto.':action==='adjust'?'Saldo disponible ajustado y movimiento registrado.':'Movimiento registrado correctamente.');
     }else toast('No se pudo guardar el movimiento.');
