@@ -1,43 +1,44 @@
-MONTE DE SION · TIENDA — ACTUALIZACIÓN GITHUB PAGES v17
+MONTE DE SION · TIENDA — ACTUALIZACIÓN GITHUB PAGES v18
 
 QUÉ INCLUYE
-- Interfaz profesional y navegación lateral con iconos vectoriales.
-- Inventario principal y externo, productos con presentación/empresa, ventas, personas, pagos, adeudos y calculadora.
-- Corte por periodos, apertura/cierre/reapertura, conteo de efectivo, gastos/retiros con cambio separado, cambio devuelto, devoluciones, mercancía recibida e historial de cortes/correcciones.
-- Fondo inicial editable y registro de encargada.
-- Dinero en Caja con cobros locales automáticos, reembolsos, ingresos, retiros, ajustes y eliminación de movimientos consolidando el saldo base.
-- PDF del corte y respaldo de datos.
+- Interfaz ARC animada en toda la aplicación, con menú lateral azul marino y acentos turquesa.
+- Iconos vectoriales profesionales en navegación e inventarios.
+- Inventario principal y externo, ventas, personas, pagos, adeudos y calculadora.
+- Corte por periodos, apertura/cierre/reapertura, conteo de efectivo, gastos/retiros con cambio devuelto separado, devoluciones, mercancía recibida e historiales.
+- Fondo inicial editable.
+- Dinero en Caja con cobros locales automáticos, reembolsos, ingresos, retiros y ajustes.
+- Descarga de PDF y respaldos de información.
 
-MIGRACIÓN ESPECIAL v17 — DISPOSITIVOS CON DATOS EXISTENTES
-- La clave de almacenamiento local permanece exactamente igual: monteSionStore.v1.
-- Se usa una nueva clave de migración de apertura v7, para que también se ejecute en dispositivos que ya usaron la migración v6 de versiones anteriores.
-- En navegadores con movimientos previos, conserva ventas, pagos, productos, existencias, personas, gastos, retiros, devoluciones, sesiones e historial.
-- Deja/prepara el periodo abierto con fondo inicial de $132.00 y encargada Carmela Vicente Perez.
-- Si el dispositivo contiene ventas no anuladas del 6 de diciembre de 2026, el periodo abierto se establece desde el 6 de diciembre de 2026 para incluirlas. Si no, respeta el periodo abierto existente o utiliza la fecha local actual si necesita crear uno.
-- Los cierres que se reabran se conservan en el historial interno de cierres anteriores.
-- La migración se marca como completada una sola vez por navegador/dispositivo.
+MIGRACIÓN DE APERTURA ESPECIAL v8
+- Conserva la clave local de datos existente: monteSionStore.v1.
+- Usa una nueva clave de migración v8, para que también se ejecute en dispositivos que ya aplicaron la migración v7.
+- En cada navegador con registros existentes, conserva ventas, pagos, inventarios, personas, gastos, retiros, devoluciones, sesiones e historiales.
+- Prepara/reabre el periodo con fondo inicial de $132.00 y encargada Carmela Vicente Perez.
+- Si el dispositivo tiene ventas no anuladas del 6 de diciembre de 2026, el periodo se establece desde esa fecha para incluirlas. Si no hay venta esa fecha, respeta el periodo abierto existente o utiliza la fecha local actual cuando deba crear uno.
+- Si se reabre un periodo cerrado, el cierre previo queda guardado dentro del historial de cierres.
+- Se ejecuta una sola vez por navegador/dispositivo. Las instalaciones nuevas sin datos existentes no reciben esta apertura automática.
 
-DINERO EN CAJA — MIGRACIÓN HISTÓRICA v3
-- Si el saldo inicial de Dinero en Caja ya estaba registrado y su fecha de inicio era posterior al periodo que queda abierto, se amplía el inicio del cálculo a la fecha de apertura del periodo.
-- Se incorporan cobros y reembolsos del inventario principal ya registrados dentro del periodo abierto, además de los posteriores.
-- Si todavía no se ha registrado el saldo inicial de Dinero en Caja, al registrarlo se usa la fecha de apertura del periodo para incorporar movimientos históricos del periodo.
-- El inventario externo no participa.
-- El saldo base debe ser el importe previo a sumar los cobros históricos desde la apertura; no se deben introducir montos que ya incluyan esos mismos cobros, para evitar duplicación.
+DINERO EN CAJA — MIGRACIÓN HISTÓRICA v4
+- Usa una nueva clave v4 para revisar dispositivos que ya habían ejecutado el backfill v3.
+- Si Dinero en Caja ya está inicializado y la fecha de inicio es posterior al periodo abierto, amplía el cálculo hasta la fecha de apertura del periodo para incorporar cobros y reembolsos locales históricos elegibles.
+- Si el saldo de Dinero en Caja aún no está inicializado, al registrarlo se toma como fecha de inicio la apertura de caja vigente y se suman los cobros elegibles de ese periodo.
+- Solo se consideran movimientos del inventario principal; el inventario externo permanece separado.
+- El saldo base debe ser el dinero disponible antes de sumar los cobros del periodo. Si el saldo inicial ya incluye esos cobros, se debe ajustar la base para evitar duplicarlos.
 
 CÓMO ACTUALIZAR SIN PERDER DATOS
-1. En CADA celular, exporta un respaldo por separado desde la aplicación y guarda esos archivos en un lugar privado. No subas respaldos al repositorio público.
+1. En CADA celular, exporta un respaldo por separado y guárdalo en un lugar privado. No subas respaldos al repositorio público.
 2. Extrae este ZIP en la computadora.
 3. Entra al MISMO repositorio de GitHub ya publicado. No crees otro repositorio ni cambies la URL.
-4. En la raíz del repositorio usa Add file → Upload files y sube todos los archivos extraídos, reemplazando los existentes. index.html debe quedar directamente en la raíz.
+4. En la raíz del repositorio usa Add file → Upload files y sube todos los archivos, reemplazando los existentes. index.html debe quedar directamente en la raíz.
 5. Pulsa Commit changes. Conserva GitHub Pages en Deploy from a branch, main, /(root).
 6. Espera a que Pages publique; abre la misma URL en cada celular, recarga y vuelve a abrir la PWA. No desinstales ni borres los datos de Chrome.
-7. Actualiza primero el celular con ventas del 6-dic-2026 y verifica que sus ventas sigan visibles, periodo iniciado el 6-dic, fondo $132 y encargada Carmela Vicente Perez. Luego repite en el segundo celular.
+7. Actualiza primero el celular que tiene ventas del 6-dic-2026. Verifica ventas anteriores, periodo desde 6-dic, fondo $132 y encargada Carmela Vicente Perez. Después repite en el otro dispositivo.
 
-IMPORTANTE
-- GitHub Pages distribuye la aplicación, pero NO sincroniza ni combina datos entre celulares. Cada navegador/dispositivo conserva sus propios registros locales.
-- La migración de $132 se aplica una vez a cada navegador que tenga registros existentes y cargue v17 por primera vez. Cualquier otro dispositivo con registros también recibirá esa configuración. Los dispositivos nuevos/vacíos no reciben la apertura especial automática.
-- Si algún dispositivo contiene datos que ya no están disponibles localmente, el ZIP no puede recuperarlos; por eso es esencial exportar el respaldo de cada teléfono antes de actualizar.
-- El campo de dinero inicial de Dinero en Caja debe representar el saldo base antes de sumar cobros del periodo, para evitar contar dos veces ventas que ya se incluyeron.
+IMPORTANTE SOBRE LOS DATOS
+- GitHub Pages distribuye los archivos, pero NO sincroniza ni combina datos entre celulares. Cada navegador/dispositivo conserva su propio almacenamiento local.
+- La migración especial se aplica a cualquier dispositivo con registros que cargue v18 por primera vez, no solo a teléfonos identificados individualmente. Dispositivos nuevos/vacíos no reciben la apertura automática.
+- No desinstales la PWA, no borres los datos del sitio y no cambies de dominio/ruta antes de exportar respaldos.
+- El service worker cambia a caché v18 para solicitar los nuevos archivos; el almacenamiento local monteSionStore.v1 se mantiene.
 
 ARCHIVOS EN RAÍZ
 index.html, manifest.webmanifest, sw.js, icon-192.png, icon-512.png, jesus-cosmos.gif y LEEME.txt.
